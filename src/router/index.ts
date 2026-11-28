@@ -16,11 +16,8 @@ export const routes: RouteRecordRaw[] = [
     name: 'privacy',
     component: () => import('@/pages/PrivacyPage.vue'),
   },
-  {
-    path: '/terms',
-    name: 'terms',
-    component: () => import('@/pages/TermsPage.vue'),
-  },
+  // /terms is a 301 to the console's Terms in nginx.conf (the text
+  // people accept at signup); in-app links point there directly.
   {
     path: '/legal',
     name: 'legal',

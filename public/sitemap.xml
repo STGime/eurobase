@@ -6,7 +6,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://eurobase.app/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -71,12 +71,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://eurobase.app/terms</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://eurobase.app/legal</loc>
     <lastmod>2026-10-05</lastmod>
     <changefreq>yearly</changefreq>
@@ -84,13 +78,13 @@
   </url>
   <url>
     <loc>https://eurobase.app/llms.txt</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://eurobase.app/llms-full.txt</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
