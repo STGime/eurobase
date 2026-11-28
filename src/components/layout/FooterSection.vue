@@ -58,6 +58,7 @@
             <li><RouterLink to="/security" class="text-text-muted text-sm hover:text-text-white transition-colors">Security &amp; compliance</RouterLink></li>
             <li><RouterLink :to="{ path: '/security', hash: '#de-legaltech' }" class="text-text-muted text-sm hover:text-text-white transition-colors">Compliance dossier (DE)</RouterLink></li>
             <li><RouterLink to="/legal" class="text-text-muted text-sm hover:text-text-white transition-colors">Legal notice</RouterLink></li>
+            <li><RouterLink to="/abuse" class="text-text-muted text-sm hover:text-text-white transition-colors">Report abuse</RouterLink></li>
           </ul>
         </div>
       </div>

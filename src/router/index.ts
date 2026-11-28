@@ -98,6 +98,11 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/SecurityPage.vue'),
   },
   {
+    path: '/abuse',
+    name: 'abuse',
+    component: () => import('@/pages/AbusePage.vue'),
+  },
+  {
     path: '/founder',
     name: 'founder',
     component: () => import('@/pages/FounderPage.vue'),
