@@ -59,7 +59,7 @@ usePageTitle('Report abuse — Eurobase')
           <p>
             Eurobase hosts backends, databases, files and functions that our customers build and run.
             We don't monitor our customers' content in real time, and we don't have a general obligation
-            to do so. Our <RouterLink to="/terms" class="text-amber-ink hover:underline">Terms &amp; Conditions</RouterLink>
+            to do so. Our <a href="https://console.eurobase.app/legal/terms" class="text-amber-ink hover:underline">Terms of Service</a> and <a href="https://console.eurobase.app/legal/aup" class="text-amber-ink hover:underline">Acceptable Use Policy</a>
             forbid using Eurobase for illegal content or activities and for abuse of the platform or of others.
           </p>
           <p class="mt-3">
