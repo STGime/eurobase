@@ -113,7 +113,8 @@ usePageTitle('Report abuse — Eurobase')
             Our single point of contact under the EU Digital Services Act (Articles 11 and 12) is
             <a :href="`mailto:${ls.abuseEmail}`" class="text-amber-ink hover:underline">{{ ls.abuseEmail }}</a>.
             It is for authorities of EU countries, the European Commission, the European Board for
-            Digital Services, and users of our service. We communicate in English. Orders from authorities can also be sent to
+            Digital Services, and users of our service. We communicate in English. Authorities can
+            also write to us in Estonian. Orders from authorities can also be sent to
             {{ ls.legalEntity }}, {{ ls.registeredAddress }}, Estonia
             (see the <RouterLink to="/legal" class="text-amber-ink hover:underline">Legal notice</RouterLink>).
           </p>
