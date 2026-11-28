@@ -394,7 +394,7 @@ const nis2Rows: Nis2Row[] = [
         <ul class="space-y-3 text-slate">
           <li>▸ <a href="/legal" class="text-amber-ink hover:underline">Legal notice</a> — company details published under Estonian ISTS §4.</li>
           <li>▸ <a href="/privacy" class="text-amber-ink hover:underline">Privacy policy</a> — GDPR notice, sub-processor list, DSAR contact.</li>
-          <li>▸ <a href="/terms" class="text-amber-ink hover:underline">Terms &amp; conditions</a>.</li>
+          <li>▸ <a href="https://console.eurobase.app/legal/terms" class="text-amber-ink hover:underline">Terms of Service</a>.</li>
           <li>▸ <a href="/features/dsar" class="text-amber-ink hover:underline">One-click DSAR</a> — how the export works.</li>
           <li>▸ <a href="/faq" class="text-amber-ink hover:underline">FAQ</a> — sovereignty, migration, GDPR questions.</li>
         </ul>
