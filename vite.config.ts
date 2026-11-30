@@ -55,6 +55,9 @@ const config: UserConfig = {
       // Drop the /impressum redirect — pre-rendering a redirect route
       // would emit a shell page at that URL, defeating the 301.
       set.delete('/impressum')
+      // The catch-all route, rendered once as dist/404/index.html;
+      // nginx serves it for unknown paths (error_page 404).
+      set.add('/404')
       return [...set]
     },
     // Rewrite the shell's per-page meta before persisting each route.
@@ -62,6 +65,14 @@ const config: UserConfig = {
     // navigation; those writes idempotently overwrite what we set
     // here.
     onPageRendered(route, renderedHTML) {
+      if (route === '/404') {
+        // No canonical (the shell's points at the home page) and keep
+        // it out of search indexes.
+        return renderedHTML
+          .replace(/<link\s+rel="canonical"[^>]*>\s*/i, '')
+          .replace(/<title>[\s\S]*?<\/title>/i, '<title>Page not found — Eurobase</title>')
+          .replace(/<\/head>/i, '<meta name="robots" content="noindex"></head>')
+      }
       const meta = getRouteMeta(route)
       if (!meta) return renderedHTML
 
