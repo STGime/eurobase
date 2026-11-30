@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { dsar } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import AccentCard from '@/components/ui/AccentCard.vue'
 import StatCard from '@/components/ui/StatCard.vue'
+
+const { dsar, ui } = useContent()
 
 </script>
 
@@ -25,7 +27,7 @@ import StatCard from '@/components/ui/StatCard.vue'
       <!-- Cost of DIY DSAR -->
       <div class="mb-12">
         <div class="flex items-baseline gap-3 mb-2">
-          <span class="text-red-ink font-semibold text-xs uppercase tracking-wider">The Cost</span>
+          <span class="text-red-ink font-semibold text-xs uppercase tracking-wider">{{ ui.dsar.costKicker }}</span>
           <h3 class="text-ink font-bold text-xl font-heading">{{ dsar.cost.title }}</h3>
         </div>
         <p class="text-slate mb-6 max-w-3xl">{{ dsar.cost.description }}</p>
@@ -51,7 +53,7 @@ import StatCard from '@/components/ui/StatCard.vue'
       <!-- The Gap on other platforms -->
       <div class="mb-12">
         <div class="flex items-baseline gap-3 mb-2">
-          <span class="text-amber-ink font-semibold text-xs uppercase tracking-wider">The Gap</span>
+          <span class="text-amber-ink font-semibold text-xs uppercase tracking-wider">{{ ui.dsar.gapKicker }}</span>
           <h3 class="text-ink font-bold text-xl font-heading">{{ dsar.gap.title }}</h3>
         </div>
         <p class="text-slate mb-6 max-w-3xl">{{ dsar.gap.description }}</p>
@@ -59,9 +61,9 @@ import StatCard from '@/components/ui/StatCard.vue'
           <table class="w-full text-sm">
             <thead>
               <tr class="bg-mist">
-                <th class="text-left text-slate font-semibold px-4 py-3 w-1/4">Platform</th>
-                <th class="text-left text-slate font-semibold px-4 py-3 w-1/3">Built-in DSAR?</th>
-                <th class="text-left text-slate font-semibold px-4 py-3">What you do instead</th>
+                <th class="text-left text-slate font-semibold px-4 py-3 w-1/4">{{ ui.dsar.colPlatform }}</th>
+                <th class="text-left text-slate font-semibold px-4 py-3 w-1/3">{{ ui.dsar.colBuiltIn }}</th>
+                <th class="text-left text-slate font-semibold px-4 py-3">{{ ui.dsar.colInstead }}</th>
               </tr>
             </thead>
             <tbody>
@@ -93,7 +95,7 @@ import StatCard from '@/components/ui/StatCard.vue'
       <!-- Eurobase solution -->
       <div>
         <div class="flex items-baseline gap-3 mb-2">
-          <span class="text-amber-ink font-semibold text-xs uppercase tracking-wider">The Answer</span>
+          <span class="text-amber-ink font-semibold text-xs uppercase tracking-wider">{{ ui.dsar.answerKicker }}</span>
           <h3 class="text-ink font-bold text-xl font-heading">{{ dsar.solution.title }}</h3>
         </div>
         <p class="text-slate mb-6 max-w-3xl">{{ dsar.solution.description }}</p>

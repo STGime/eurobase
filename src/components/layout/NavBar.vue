@@ -3,13 +3,27 @@ import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useWindowScroll } from '@vueuse/core'
 import { useSmoothScroll } from '@/composables/useSmoothScroll'
-import { nav } from '@/data/content'
+import { computed } from 'vue'
+import { useContentReactive, routeLocale } from '@/composables/useContent'
 
 const route = useRoute()
 const router = useRouter()
 const { y } = useWindowScroll()
 const { scrollToSection } = useSmoothScroll()
 const mobileMenuOpen = ref(false)
+
+// Locale-aware content: NavBar sits outside the RouterView and never
+// remounts, so it tracks the route through the reactive variant.
+const C = useContentReactive()
+// Home path for the current locale — hash-navigation and the logo stay
+// on /et when the visitor is reading Estonian.
+const homePath = computed(() => (routeLocale(route.path) === 'et' ? '/et' : '/'))
+
+function switchLocale(target: 'en' | 'et') {
+  mobileMenuOpen.value = false
+  // Only the landing page exists in Estonian; EN always has a page.
+  router.push(target === 'et' ? '/et' : routeLocale(route.path) === 'et' ? '/' : route.fullPath)
+}
 
 function handleNav(event: MouseEvent, href: string) {
   mobileMenuOpen.value = false
@@ -24,16 +38,16 @@ function handleNav(event: MouseEvent, href: string) {
     return
   }
   const sectionId = href.replace('#', '')
-  if (route.path !== '/') {
-    router.push({ path: '/', hash: `#${sectionId}` })
+  if (route.path !== homePath.value) {
+    router.push({ path: homePath.value, hash: `#${sectionId}` })
   } else {
     scrollToSection(sectionId)
   }
 }
 
 function handleLogoClick() {
-  if (route.path !== '/') {
-    router.push('/')
+  if (route.path !== homePath.value) {
+    router.push(homePath.value)
   } else {
     scrollToSection('hero')
   }
@@ -60,7 +74,7 @@ function closeMobileMenu() {
              at lg (tighter gaps until xl); below that it is the menu. -->
         <div class="hidden lg:flex items-center gap-4 xl:gap-8 whitespace-nowrap">
           <a
-            v-for="link in nav.links"
+            v-for="link in C.nav.links"
             :key="link.href"
             :href="link.href"
             class="text-sm text-slate hover:text-ink transition-colors"
@@ -68,13 +82,27 @@ function closeMobileMenu() {
           >
             {{ link.label }}
           </a>
+          <div class="flex items-center gap-1 text-xs font-semibold border border-line rounded-full p-0.5" role="group" :aria-label="C.ui.nav.toggleAria">
+            <button
+              type="button"
+              class="px-2 py-1 rounded-full transition-colors"
+              :class="C.locale === 'en' ? 'bg-ink text-white' : 'text-slate hover:text-ink'"
+              @click="switchLocale('en')"
+            >EN</button>
+            <button
+              type="button"
+              class="px-2 py-1 rounded-full transition-colors"
+              :class="C.locale === 'et' ? 'bg-ink text-white' : 'text-slate hover:text-ink'"
+              @click="switchLocale('et')"
+            >ET</button>
+          </div>
           <a
             href="https://console.eurobase.app/login"
             target="_blank"
             rel="noopener"
             class="text-sm font-medium text-slate hover:text-ink transition-colors"
           >
-            Sign in
+            {{ C.ui.nav.signIn }}
           </a>
           <a
             href="https://console.eurobase.app/login?signup=1"
@@ -82,7 +110,7 @@ function closeMobileMenu() {
             rel="noopener"
             class="inline-flex items-center justify-center px-4 xl:px-6 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 cursor-pointer bg-amber text-ink hover:bg-amber-hover shadow-lg shadow-amber/30"
           >
-            Sign up free
+            {{ C.ui.nav.signUp }}
           </a>
         </div>
 
@@ -112,7 +140,7 @@ function closeMobileMenu() {
       <div v-if="mobileMenuOpen" class="lg:hidden bg-paper border-t border-line shadow-lg shadow-ink/5">
         <div class="px-4 py-4 space-y-3">
           <a
-            v-for="link in nav.links"
+            v-for="link in C.nav.links"
             :key="link.href"
             :href="link.href"
             class="block text-sm text-slate hover:text-ink transition-colors py-2"
@@ -120,6 +148,20 @@ function closeMobileMenu() {
           >
             {{ link.label }}
           </a>
+          <div class="flex items-center gap-2 py-2" role="group" :aria-label="C.ui.nav.toggleAria">
+            <button
+              type="button"
+              class="flex-1 px-3 py-2 rounded-lg text-sm font-semibold border transition-colors"
+              :class="C.locale === 'en' ? 'bg-ink text-white border-ink' : 'border-line text-slate'"
+              @click="switchLocale('en')"
+            >English</button>
+            <button
+              type="button"
+              class="flex-1 px-3 py-2 rounded-lg text-sm font-semibold border transition-colors"
+              :class="C.locale === 'et' ? 'bg-ink text-white border-ink' : 'border-line text-slate'"
+              @click="switchLocale('et')"
+            >Eesti</button>
+          </div>
           <a
             href="https://console.eurobase.app/login"
             target="_blank"
@@ -127,7 +169,7 @@ function closeMobileMenu() {
             class="w-full text-center mt-3 inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 cursor-pointer border border-line text-ink hover:bg-mist"
             @click="closeMobileMenu"
           >
-            Sign in
+            {{ C.ui.nav.signIn }}
           </a>
           <a
             href="https://console.eurobase.app/login?signup=1"
@@ -136,7 +178,7 @@ function closeMobileMenu() {
             class="w-full text-center inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 cursor-pointer bg-amber text-ink hover:bg-amber-hover shadow-lg shadow-amber/30"
             @click="closeMobileMenu"
           >
-            Sign up free
+            {{ C.ui.nav.signUp }}
           </a>
         </div>
       </div>

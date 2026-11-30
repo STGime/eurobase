@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { cta } from '@/data/content'
+import { useContent } from '@/composables/useContent'
+
+const { cta, ui } = useContent()
 
 </script>
 
@@ -29,7 +31,7 @@ import { cta } from '@/data/content'
       </div>
 
       <p class="mt-12 text-xs text-text-muted">
-        100% EU-owned · GDPR-native · no CLOUD Act exposure · Schrems II-safe
+        {{ ui.cta.trustLine }}
       </p>
     </div>
 

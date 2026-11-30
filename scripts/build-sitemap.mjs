@@ -74,6 +74,7 @@ function lastmodFor(route, paths) {
 // `src` lists the files whose last commit dates the route.
 const staticRoutes = [
   { path: '/', changefreq: 'weekly', priority: '1.0', src: ['src/pages/HomePage.vue', 'src/components/sections', 'index.html'] },
+  { path: '/et', changefreq: 'weekly', priority: '0.9', src: ['src/pages/HomePage.vue', 'src/components/sections', 'src/data/content-et.ts'] },
   { path: '/features/dsar', changefreq: 'monthly', priority: '0.95', src: ['src/pages/DsarFeaturePage.vue'] },
   { path: '/integrations/lovable', changefreq: 'monthly', priority: '0.9', src: ['src/pages/LovableIntegrationPage.vue'] },
   { path: '/gdpr-readiness', changefreq: 'monthly', priority: '0.95', src: ['src/pages/GdprReadinessPage.vue'] },

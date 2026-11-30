@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { news } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
+
+const { news, ui } = useContent()
 
 // Home page shows the two newest items that aren't archived, so the
 // section stays a teaser and "Meet Eurobase" is still close to the top.
@@ -10,7 +12,7 @@ const latest = news.items
   .slice(0, 2)
 
 function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  return new Date(dateStr).toLocaleDateString(ui.news.dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })
 }
 </script>
 

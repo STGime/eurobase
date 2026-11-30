@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { hero } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import HeroGlobe from '@/components/HeroGlobe.vue'
+
+const { hero, ui } = useContent()
 </script>
 
 <template>
@@ -27,7 +29,7 @@ import HeroGlobe from '@/components/HeroGlobe.vue'
                pages, blog canonical intros, /vs/*). Say it a hundred
                times. -->
           <p class="text-amber-ink font-semibold text-sm mb-4">
-            Firebase / Supabase EU region is not GDPR-safe
+            {{ ui.hero.eyebrow }}
           </p>
           <h1 id="hero-heading" class="font-bold leading-tight mb-6 font-heading">
             <span class="block text-4xl md:text-5xl lg:text-6xl text-ink">{{ hero.headline }}</span>
@@ -59,21 +61,21 @@ import HeroGlobe from '@/components/HeroGlobe.vue'
                answer the two adjacent questions that come up before a
                procurement conversation, so they sit next to each other. -->
           <p class="mt-4 text-sm text-slate">
-            Not ready to sign up? Try a free check first:
+            {{ ui.hero.checksLead }}
             <RouterLink
               to="/sovereignty-check"
               class="text-amber-ink hover:text-ink font-medium underline underline-offset-4 decoration-amber/60 hover:decoration-amber transition-colors"
             >
-              Which of your vendors can a US authority legally reach?
+              {{ ui.hero.check1 }}
             </RouterLink>
-            (60 seconds), or
+            {{ ui.hero.check1After }}
             <RouterLink
               to="/gdpr-readiness"
               class="text-amber-ink hover:text-ink font-medium underline underline-offset-4 decoration-amber/60 hover:decoration-amber transition-colors"
             >
-              score your backend's GDPR exposure
+              {{ ui.hero.check2 }}
             </RouterLink>
-            (3 minutes, 10 questions). No email required either way.
+            {{ ui.hero.check2After }}
           </p>
         </div>
 
@@ -86,19 +88,19 @@ import HeroGlobe from '@/components/HeroGlobe.vue'
           <div class="relative w-[420px] h-[420px] max-w-full">
             <HeroGlobe />
             <!-- 0° top -->
-            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="top: -6%; left: 50%; transform: translateX(-50%)">Auth</div>
+            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="top: -6%; left: 50%; transform: translateX(-50%)">{{ ui.hero.chips[0] }}</div>
             <!-- ~51° -->
-            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="top: 12%; right: -8%">Database</div>
+            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="top: 12%; right: -8%">{{ ui.hero.chips[1] }}</div>
             <!-- ~103° -->
-            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="top: 50%; right: -14%; transform: translateY(-50%)">Storage</div>
+            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="top: 50%; right: -14%; transform: translateY(-50%)">{{ ui.hero.chips[2] }}</div>
             <!-- ~154° -->
-            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="bottom: 6%; right: -4%">Realtime</div>
+            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="bottom: 6%; right: -4%">{{ ui.hero.chips[3] }}</div>
             <!-- ~206° -->
-            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="bottom: 6%; left: -4%">Functions</div>
+            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="bottom: 6%; left: -4%">{{ ui.hero.chips[4] }}</div>
             <!-- ~257° -->
-            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="top: 50%; left: -14%; transform: translateY(-50%)">Logging</div>
+            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="top: 50%; left: -14%; transform: translateY(-50%)">{{ ui.hero.chips[5] }}</div>
             <!-- ~309° -->
-            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="top: 12%; left: -8%">Dashboard</div>
+            <div class="absolute px-2.5 py-1 bg-paper rounded-full border border-line shadow-sm text-[11px] font-medium text-ink whitespace-nowrap" style="top: 12%; left: -8%">{{ ui.hero.chips[6] }}</div>
           </div>
         </div>
       </div>

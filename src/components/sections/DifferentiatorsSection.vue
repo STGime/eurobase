@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { differentiators } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import AccentCard from '@/components/ui/AccentCard.vue'
+
+const { differentiators } = useContent()
 
 </script>
 

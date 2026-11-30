@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { developer } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import CodeBlock from '@/components/ui/CodeBlock.vue'
 import CtaButton from '@/components/ui/CtaButton.vue'
 import LatestReleases from '@/components/ui/LatestReleases.vue'
+
+const { developer } = useContent()
 
 </script>
 

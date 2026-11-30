@@ -73,6 +73,22 @@ const config: UserConfig = {
           .replace(/<title>[\s\S]*?<\/title>/i, '<title>Page not found — Eurobase</title>')
           .replace(/<\/head>/i, '<meta name="robots" content="noindex"></head>')
       }
+      // Home-route language plumbing: / and /et are the same page in
+      // two languages. Both carry hreflang alternates; /et swaps the
+      // html lang attribute and og:locale.
+      const HREFLANGS =
+        '<link rel="alternate" hreflang="en" href="https://eurobase.app/" />' +
+        '<link rel="alternate" hreflang="et" href="https://eurobase.app/et" />' +
+        '<link rel="alternate" hreflang="x-default" href="https://eurobase.app/" />'
+      if (route === '/' || route === '/et') {
+        renderedHTML = renderedHTML.replace(/<\/head>/i, `  ${HREFLANGS}\n  </head>`)
+      }
+      if (route === '/et') {
+        renderedHTML = renderedHTML
+          .replace(/<html lang="en"/i, '<html lang="et"')
+          .replace(/<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/i, '<meta property="og:locale" content="et_EE" />')
+      }
+
       const meta = getRouteMeta(route)
       if (!meta) return renderedHTML
 

@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { howItWorks } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import AccentCard from '@/components/ui/AccentCard.vue'
+
+const { howItWorks, ui } = useContent()
 
 </script>
 
@@ -43,7 +45,7 @@ import AccentCard from '@/components/ui/AccentCard.vue'
 
       <!-- Platform layers -->
       <div>
-        <p class="text-slate text-sm mb-4">Under the hood, Eurobase provides:</p>
+        <p class="text-slate text-sm mb-4">{{ ui.howItWorks.underHood }}</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div
             v-for="layer in howItWorks.layers"

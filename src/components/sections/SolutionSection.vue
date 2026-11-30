@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { solution } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import AccentCard from '@/components/ui/AccentCard.vue'
+
+const { solution, ui } = useContent()
 
 </script>
 
@@ -32,7 +34,7 @@ import AccentCard from '@/components/ui/AccentCard.vue'
             v-if="'comingSoon' in feature && feature.comingSoon"
             class="absolute top-3 right-3 rounded-full bg-amber/15 text-amber-ink text-[10px] uppercase tracking-wide font-semibold px-2 py-0.5"
           >
-            Coming soon
+            {{ ui.solution.comingSoon }}
           </span>
           <!-- Cards with an href render their body as an anchor so the
                whole tile is clickable. Without this, the "Source on

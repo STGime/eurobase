@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { blog } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
+
+const { blog, ui } = useContent()
 
 
 // Strict newest-first ordering. We used to pin a specific slug on top
@@ -14,7 +16,7 @@ const sortedPosts = computed(() =>
 )
 
 function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  return new Date(dateStr).toLocaleDateString(ui.blog.dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })
 }
 </script>
 
@@ -50,7 +52,7 @@ function formatDate(dateStr: string) {
               {{ post.excerpt }}
             </p>
             <span class="text-amber-ink text-sm font-semibold group-hover:underline">
-              Read more &rarr;
+              {{ ui.blog.readMore }} &rarr;
             </span>
           </div>
         </RouterLink>

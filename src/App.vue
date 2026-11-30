@@ -6,7 +6,8 @@ import ContactWidget from '@/components/layout/ContactWidget.vue'
 
 <template>
   <NavBar />
-  <RouterView />
+  <!-- :key forces a remount when / <-> /et swap locales on the same component -->
+  <RouterView :key="$route.path" />
   <FooterSection />
   <ContactWidget />
 </template>

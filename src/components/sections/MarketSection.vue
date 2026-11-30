@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { market } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import StatCard from '@/components/ui/StatCard.vue'
+
+const { market, ui } = useContent()
 
 </script>
 
@@ -41,7 +43,7 @@ import StatCard from '@/components/ui/StatCard.vue'
       <div
         class="mt-10 pt-6 border-t border-line"
       >
-        <p class="text-amber-ink font-bold text-[10px] uppercase tracking-wider mb-3">Sources</p>
+        <p class="text-amber-ink font-bold text-[10px] uppercase tracking-wider mb-3">{{ ui.market.sourcesLabel }}</p>
         <ol class="space-y-1.5">
           <li
             v-for="source in market.sources"

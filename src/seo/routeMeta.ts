@@ -43,6 +43,17 @@ export interface RouteMeta {
 // values render unchanged. Legal-boilerplate pages (privacy/terms/
 // legal) inherit the shell too until they get their own copy.
 const staticRouteMeta: Record<string, Omit<RouteMeta, 'canonical' | 'ogType'>> = {
+  // Estonian landing page. Canonical /et; hreflang pairing with / is
+  // injected by vite.config.ts's onPageRendered for both home routes.
+  '/et': {
+    title: "Eurobase — GDPR-põhine Euroopa alternatiiv Supabase'ile ja Firebase'ile",
+    description:
+      "GDPR-põhine EL-i Supabase'i alternatiiv. Ühe klõpsuga DSAR, artikli 30 register, auditilogi. Postgres, autentimine, failihoidla, reaalaeg — majutatud Prantsusmaal. Tasuta pakett, Pro 25 €/kuus.",
+    ogTitle: "Eurobase — GDPR-põhine Euroopa alternatiiv Supabase'ile ja Firebase'ile",
+    ogDescription:
+      'Ühe klõpsuga DSAR, artikli 30 register, auditilogi. Postgres, autentimine, failihoidla, reaalaeg — majutatud Prantsusmaal.',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
   '/integrations/lovable': {
     title: 'Lovable with an EU backend: connect Lovable to Eurobase',
     description:

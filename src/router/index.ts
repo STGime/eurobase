@@ -11,6 +11,13 @@ export const routes: RouteRecordRaw[] = [
     name: 'home',
     component: () => import('@/pages/HomePage.vue'),
   },
+  // Estonian landing page — same HomePage; sections read translated
+  // content via useContent() keyed on the route (see useContent.ts).
+  {
+    path: '/et',
+    name: 'home-et',
+    component: () => import('@/pages/HomePage.vue'),
+  },
   {
     path: '/privacy',
     name: 'privacy',

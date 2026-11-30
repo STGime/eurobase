@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { pricing } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
+
+const { pricing, ui } = useContent()
 
 
 // Cell classes for the per-tier matrix. Beta = green italic;
@@ -10,10 +12,12 @@ import SectionHeading from '@/components/ui/SectionHeading.vue'
 // as text-white plain. Empty cells fall through to an em-dash.
 function cellClass(value: string | undefined): string {
   if (!value) return 'text-slate'
-  if (value === 'Beta' || value === 'Invite-only beta') {
+  // Beta-ish and coming-soon-ish values in both locales (content.ts /
+  // content-et.ts matrix cells).
+  if (['Beta', 'Invite-only beta', 'Beeta', 'Kutsetega beeta'].includes(value)) {
     return 'text-green-ink italic'
   }
-  if (value === 'Coming soon') return 'text-amber-ink italic'
+  if (value === 'Coming soon' || value === 'Peagi') return 'text-amber-ink italic'
   return 'text-ink'
 }
 
@@ -46,7 +50,7 @@ function cellText(value: string | undefined): string {
             tier.highlighted ? 'bg-paper ring-2 ring-amber shadow-xl shadow-amber/20' : 'bg-paper border border-line shadow-sm']"
         >
           <div v-if="tier.highlighted" class="bg-amber text-ink text-xs font-semibold text-center py-1.5">
-            Recommended
+            {{ ui.pricing.recommended }}
           </div>
           <!-- Coming-soon badge — mirrors the pattern used on the
                SolutionSection's "Supabase Migration" card so it reads
@@ -55,7 +59,7 @@ function cellText(value: string | undefined): string {
             v-if="'comingSoon' in tier && tier.comingSoon"
             class="absolute top-3 right-3 rounded-full bg-amber/15 text-amber-ink text-[10px] uppercase tracking-wide font-semibold px-2 py-0.5"
           >
-            Coming soon
+            {{ ui.pricing.comingSoon }}
           </span>
           <!-- Closed-beta badge — green rather than amber to
                visually differentiate "in customers' hands under a
@@ -64,7 +68,7 @@ function cellText(value: string | undefined): string {
             v-if="'closedBeta' in tier && tier.closedBeta"
             class="absolute top-3 right-3 rounded-full bg-green-ink/10 text-green-ink text-[10px] uppercase tracking-wide font-semibold px-2 py-0.5"
           >
-            Closed beta
+            {{ ui.pricing.closedBeta }}
           </span>
           <div class="p-6 flex flex-col items-center text-center flex-1">
             <h3 class="text-ink font-bold text-lg font-heading mb-1">{{ tier.name }}</h3>
@@ -77,7 +81,7 @@ function cellText(value: string | undefined): string {
               :to="tier.learnMoreHref"
               class="mt-4 text-amber-ink text-sm font-semibold hover:underline"
             >
-              {{ tier.learnMoreLabel ?? 'Learn more' }} →
+              {{ tier.learnMoreLabel ?? ui.pricing.learnMore }} →
             </RouterLink>
           </div>
         </div>
@@ -117,7 +121,7 @@ function cellText(value: string | undefined): string {
           <table class="w-full text-sm">
             <thead>
               <tr class="border-b border-line bg-mist">
-                <th class="text-left px-4 py-3 text-slate font-semibold min-w-[16rem]">Feature</th>
+                <th class="text-left px-4 py-3 text-slate font-semibold min-w-[16rem]">{{ ui.pricing.featureCol }}</th>
                 <th
                   v-for="tier in pricing.matrix.tiers"
                   :key="tier"
@@ -152,14 +156,14 @@ function cellText(value: string | undefined): string {
       </div>
 
       <div class="text-center mt-12">
-        <p class="text-slate text-sm mb-6">Free tier, no credit card required. Upgrade to Pro any time from the console.</p>
+        <p class="text-slate text-sm mb-6">{{ ui.pricing.closing }}</p>
         <a
           href="https://console.eurobase.app/login?signup=1"
           target="_blank"
           rel="noopener"
           class="inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 cursor-pointer bg-amber text-ink hover:bg-amber-hover shadow-lg shadow-amber/30"
         >
-          Sign up free
+          {{ ui.nav.signUp }}
         </a>
       </div>
     </div>

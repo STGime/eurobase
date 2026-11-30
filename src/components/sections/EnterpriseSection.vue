@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { enterprise } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import AccentCard from '@/components/ui/AccentCard.vue'
+
+const { enterprise, ui } = useContent()
 
 </script>
 
@@ -31,7 +33,7 @@ import AccentCard from '@/components/ui/AccentCard.vue'
           <p
             class="text-slate text-lg leading-relaxed mb-8"
           >
-            Modernize your applications while keeping sensitive data within European jurisdiction.
+            {{ ui.enterprise.modernize }}
           </p>
           <p
             class="text-amber-ink font-semibold text-lg"

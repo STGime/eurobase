@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { problem } from '@/data/content'
+import { useContent } from '@/composables/useContent'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import AccentCard from '@/components/ui/AccentCard.vue'
 import StatCard from '@/components/ui/StatCard.vue'
+
+const { problem, ui } = useContent()
 
 </script>
 
@@ -32,7 +34,7 @@ import StatCard from '@/components/ui/StatCard.vue'
         class="rounded-xl bg-paper border border-line shadow-sm p-6 md:p-8 mb-10"
       >
         <p class="text-sm font-semibold uppercase tracking-wide text-amber-ink mb-4">
-          Foreign jurisdiction is not theoretical — 2025 made that clear
+          {{ ui.problem.receiptsTitle }}
         </p>
         <div class="grid md:grid-cols-2 gap-6">
           <div v-for="(r, i) in problem.receipts" :key="i" class="flex gap-3">
@@ -65,7 +67,7 @@ import StatCard from '@/components/ui/StatCard.vue'
 
       <AccentCard
       >
-        <p class="text-slate mb-4">Every European team hits the same trade-off:</p>
+        <p class="text-slate mb-4">{{ ui.problem.tradeoffLead }}</p>
         <div class="grid md:grid-cols-2 gap-4 mb-6">
           <div v-for="(option, i) in problem.tradeoff" :key="i" class="flex items-start gap-3">
             <p class="text-slate">{{ option }}</p>
@@ -77,7 +79,7 @@ import StatCard from '@/components/ui/StatCard.vue'
       <div
         class="mt-12 pt-6 border-t border-line"
       >
-        <p class="text-xs uppercase tracking-wide text-slate mb-3 font-semibold">References</p>
+        <p class="text-xs uppercase tracking-wide text-slate mb-3 font-semibold">{{ ui.problem.referencesLabel }}</p>
         <ol class="space-y-1.5">
           <li
             v-for="ref in problem.references"

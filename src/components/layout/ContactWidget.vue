@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { useContentReactive } from '@/composables/useContent'
 
 // Floating "Contact" widget for the marketing site. Renders a small
 // pill in the bottom-right corner on every page (via App.vue); click
@@ -19,6 +20,9 @@ import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 const API_URL =
   (import.meta.env.VITE_CONTACT_API as string | undefined) ||
   'https://api.eurobase.app/platform/public/contact'
+
+// Locale-aware strings (widget never remounts; tracks the route).
+const C = useContentReactive()
 
 const open = ref(false)
 const submitting = ref(false)
@@ -94,7 +98,7 @@ async function submit(e: Event) {
   const trimmedMessage = message.value.trim()
 
   if (!trimmedEmail || !trimmedMessage) {
-    errorMsg.value = 'Email and message are both required.'
+    errorMsg.value = C.value.ui.widget.required
     return
   }
 
@@ -137,14 +141,14 @@ async function submit(e: Event) {
       /* body was not json; fall through */
     }
     if (res.status === 429) {
-      errorMsg.value = apiMsg || 'Too many messages — please try again later.'
+      errorMsg.value = apiMsg || C.value.ui.widget.rateLimited
     } else if (res.status === 400) {
-      errorMsg.value = apiMsg || 'Please check the form and try again.'
+      errorMsg.value = apiMsg || C.value.ui.widget.checkForm
     } else {
-      errorMsg.value = apiMsg || 'Something went wrong. Please try again.'
+      errorMsg.value = apiMsg || C.value.ui.widget.genericError
     }
   } catch {
-    errorMsg.value = 'Network error — please check your connection and try again.'
+    errorMsg.value = C.value.ui.widget.networkError
   } finally {
     submitting.value = false
   }
@@ -180,14 +184,14 @@ onBeforeUnmount(() => {
   <button
     v-show="!open"
     type="button"
-    aria-label="Contact us"
+    :aria-label="C.ui.widget.trigger"
     class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-amber px-5 py-3 text-sm font-semibold text-ink shadow-lg shadow-ink/20 hover:bg-amber-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
     @click="openWidget"
   >
     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
     </svg>
-    Contact us
+    {{ C.ui.widget.trigger }}
   </button>
 
   <!-- Modal — semi-opaque backdrop, closable by clicking outside,
@@ -206,15 +210,15 @@ onBeforeUnmount(() => {
       <div class="flex items-start justify-between gap-3">
         <div>
           <h2 id="contact-widget-title" class="text-lg font-semibold text-ink font-heading">
-            Send us a message
+            {{ C.ui.widget.title }}
           </h2>
           <p class="mt-1 text-xs text-slate">
-            Questions, feedback, procurement — we read every one.
+            {{ C.ui.widget.subtitle }}
           </p>
         </div>
         <button
           type="button"
-          aria-label="Close"
+          :aria-label="C.ui.widget.close"
           class="rounded-md p-1 text-slate hover:text-ink hover:bg-ink/5 transition-colors"
           @click="closeWidget"
         >
@@ -230,9 +234,9 @@ onBeforeUnmount(() => {
         class="rounded-lg border border-green-ink/30 bg-green-ink/5 p-4 text-sm text-green-ink"
         role="status"
       >
-        <p class="font-medium">Message sent — thanks.</p>
+        <p class="font-medium">{{ C.ui.widget.sentTitle }}</p>
         <p class="mt-1 text-green-ink/80">
-          We'll get back to you at the email you provided.
+          {{ C.ui.widget.sentBody }}
         </p>
       </div>
 
@@ -240,7 +244,7 @@ onBeforeUnmount(() => {
       <form v-else class="space-y-3" @submit="submit" novalidate>
         <div>
           <label for="cw-name" class="block text-xs font-medium text-slate mb-1">
-            Name <span class="text-slate/60 font-normal">(optional)</span>
+            {{ C.ui.widget.name }} <span class="text-slate/60 font-normal">{{ C.ui.widget.optional }}</span>
           </label>
           <input
             id="cw-name"
@@ -254,7 +258,7 @@ onBeforeUnmount(() => {
 
         <div>
           <label for="cw-email" class="block text-xs font-medium text-slate mb-1">
-            Email
+            {{ C.ui.widget.email }}
           </label>
           <input
             id="cw-email"
@@ -264,14 +268,14 @@ onBeforeUnmount(() => {
             required
             maxlength="254"
             autocomplete="email"
-            placeholder="you@company.eu"
+            :placeholder="C.ui.widget.emailPlaceholder"
             class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink placeholder:text-slate/50 focus:border-amber-ink focus:outline-none focus:ring-1 focus:ring-amber-ink/50"
           />
         </div>
 
         <div>
           <label for="cw-message" class="block text-xs font-medium text-slate mb-1">
-            Message
+            {{ C.ui.widget.message }}
           </label>
           <textarea
             id="cw-message"
@@ -279,7 +283,7 @@ onBeforeUnmount(() => {
             required
             rows="4"
             maxlength="5000"
-            placeholder="What's on your mind?"
+            :placeholder="C.ui.widget.messagePlaceholder"
             class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink placeholder:text-slate/50 focus:border-amber-ink focus:outline-none focus:ring-1 focus:ring-amber-ink/50 resize-none"
           ></textarea>
           <p class="mt-1 text-[10px] text-slate/60 text-right">
@@ -293,13 +297,13 @@ onBeforeUnmount(() => {
 
         <div class="flex items-center justify-between gap-3 pt-1">
           <p class="text-[10px] text-slate/80 leading-tight">
-            By sending you accept our
+            {{ C.ui.widget.privacyLead }}
             <a
               href="/privacy"
               target="_blank"
               rel="noopener"
               class="underline hover:text-ink"
-            >privacy notice</a>.
+            >{{ C.ui.widget.privacyLink }}</a>.
           </p>
           <button
             type="submit"
@@ -316,7 +320,7 @@ onBeforeUnmount(() => {
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
             </svg>
-            {{ submitting ? 'Sending…' : 'Send' }}
+            {{ submitting ? C.ui.widget.sending : C.ui.widget.send }}
           </button>
         </div>
       </form>
