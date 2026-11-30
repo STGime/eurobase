@@ -69,9 +69,9 @@ export const legalStrings: LegalStrings = {
   // v2.1 (effective 2 October 2026) narrows the Free tier to
   // non-commercial use — that's a material change that Section 12
   // of these Terms requires ≥30 days notice on, hence the future
-  // effective date. Both /terms and /privacy render this version
-  // stamp; /privacy content is unchanged in v2.1 but shares the
-  // stamp because they ship as one document set.
+  // effective date. Only /privacy renders this stamp now: /terms
+  // redirects to the console's Terms (the text accepted at signup),
+  // which carry their own version.
   effectiveDate: '2 October 2026',
 
   // Locked by jurisdiction choice — do not parameterise.

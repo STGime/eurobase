@@ -54,7 +54,8 @@
           <h4 class="text-text-white font-semibold text-sm mb-4">Legal</h4>
           <ul class="space-y-2">
             <li><RouterLink to="/privacy" class="text-text-muted text-sm hover:text-text-white transition-colors">Privacy Policy</RouterLink></li>
-            <li><RouterLink to="/terms" class="text-text-muted text-sm hover:text-text-white transition-colors">Terms &amp; Conditions</RouterLink></li>
+            <li><a href="https://console.eurobase.app/legal/terms" class="text-text-muted text-sm hover:text-text-white transition-colors">Terms of Service</a></li>
+            <li><a href="https://console.eurobase.app/legal/aup" class="text-text-muted text-sm hover:text-text-white transition-colors">Acceptable Use Policy</a></li>
             <li><RouterLink to="/security" class="text-text-muted text-sm hover:text-text-white transition-colors">Security &amp; compliance</RouterLink></li>
             <li><RouterLink :to="{ path: '/security', hash: '#de-legaltech' }" class="text-text-muted text-sm hover:text-text-white transition-colors">Compliance dossier (DE)</RouterLink></li>
             <li><RouterLink to="/legal" class="text-text-muted text-sm hover:text-text-white transition-colors">Legal notice</RouterLink></li>

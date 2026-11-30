@@ -85,7 +85,6 @@ const staticRoutes = [
   { path: '/security', changefreq: 'monthly', priority: '0.85', src: ['src/pages/SecurityPage.vue'] },
   { path: '/abuse', changefreq: 'yearly', priority: '0.3', src: ['src/pages/AbusePage.vue'] },
   { path: '/privacy', changefreq: 'yearly', priority: '0.6', src: ['src/pages/PrivacyPage.vue'] },
-  { path: '/terms', changefreq: 'yearly', priority: '0.6', src: ['src/pages/TermsPage.vue'] },
   { path: '/legal', changefreq: 'yearly', priority: '0.6', src: ['src/pages/LegalNoticePage.vue'] },
   // Static txt files served from public/ verbatim.
   { path: '/llms.txt', changefreq: 'weekly', priority: '0.7', src: ['public/llms.txt'] },
