@@ -104,6 +104,13 @@ export const routes: RouteRecordRaw[] = [
     name: 'founder',
     component: () => import('@/pages/FounderPage.vue'),
   },
+  // Must stay last. Pre-rendered as /404 (vite.config.ts), which nginx
+  // serves with status 404 for any path without a pre-rendered page.
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: () => import('@/pages/NotFoundPage.vue'),
+  },
 ]
 
 export const scrollBehavior: RouterScrollBehavior = (to) => {
