@@ -68,7 +68,9 @@ import { legalStrings as ls } from '@/data/legalStrings'
           <p>
             General inquiries: <a :href="`mailto:${ls.supportEmail}`" class="text-amber-ink hover:underline">{{ ls.supportEmail }}</a><br />
             Data protection: <a :href="`mailto:${ls.dpoEmail}`" class="text-amber-ink hover:underline">{{ ls.dpoEmail }}</a><br />
-            Formal notices: <a :href="`mailto:${ls.noticesEmail}`" class="text-amber-ink hover:underline">{{ ls.noticesEmail }}</a>
+            Formal notices: <a :href="`mailto:${ls.noticesEmail}`" class="text-amber-ink hover:underline">{{ ls.noticesEmail }}</a><br />
+            Abuse reports and EU Digital Services Act contact point: <a :href="`mailto:${ls.abuseEmail}`" class="text-amber-ink hover:underline">{{ ls.abuseEmail }}</a>
+            (see <RouterLink to="/abuse" class="text-amber-ink hover:underline">Report abuse</RouterLink>)
           </p>
         </section>
 

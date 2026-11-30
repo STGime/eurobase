@@ -113,4 +113,5 @@ const { ok, latency_ms } = await euro.status()
 - GitHub: https://github.com/STGime/euroback
 - Contact: contact@eurobase.app
 - Security disclosure: security@eurobase.app
+- Abuse reports / DSA contact point: abuse@eurobase.app (https://eurobase.app/abuse)
 - DPO: dpo@eurobase.app

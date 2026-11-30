@@ -38,6 +38,9 @@ export interface LegalStrings {
   withdrawalEmail: string
   dpoEmail: string
   securityEmail: string
+  /** Notice-and-action / abuse reports (EU Digital Services Act Art. 16)
+   *  and the DSA single point of contact (Art. 11 / 12). */
+  abuseEmail: string
   /** Estonian-law transparency additions (ISTS §4 / good-practice for
    *  e-residency companies). Not strictly required by ISTS but read as
    *  a positive signal by B2B contract reviewers. */
@@ -86,6 +89,9 @@ export const legalStrings: LegalStrings = {
   // monitored on the same schedule as dpo@; keep independent so
   // security researchers land in a triage queue.
   securityEmail: 'security@eurobase.app',
+  // Abuse reports and DSA notices (Art. 16), and the DSA single point of
+  // contact for authorities and users (Art. 11 / 12).
+  abuseEmail: 'abuse@eurobase.app',
 
   principalActivity: 'Software as a Service (SaaS) provider',
   shareCapital: '€1',

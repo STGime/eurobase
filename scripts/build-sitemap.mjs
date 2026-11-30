@@ -83,6 +83,7 @@ const staticRoutes = [
   { path: '/faq', changefreq: 'monthly', priority: '0.85', src: ['src/pages/FaqPage.vue', 'src/data/faq.ts', 'src/data/faq'] },
   { path: '/founder', changefreq: 'monthly', priority: '0.85', src: ['src/pages/FounderPage.vue'] },
   { path: '/security', changefreq: 'monthly', priority: '0.85', src: ['src/pages/SecurityPage.vue'] },
+  { path: '/abuse', changefreq: 'yearly', priority: '0.3', src: ['src/pages/AbusePage.vue'] },
   { path: '/privacy', changefreq: 'yearly', priority: '0.6', src: ['src/pages/PrivacyPage.vue'] },
   { path: '/terms', changefreq: 'yearly', priority: '0.6', src: ['src/pages/TermsPage.vue'] },
   { path: '/legal', changefreq: 'yearly', priority: '0.6', src: ['src/pages/LegalNoticePage.vue'] },

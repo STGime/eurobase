@@ -70,6 +70,15 @@ const staticRouteMeta: Record<string, Omit<RouteMeta, 'canonical' | 'ogType'>> =
       "Eurobase security model, coordinated vulnerability disclosure policy, and the German legal-tech dossier: §50 BRAO / §257 HGB / §147 AO retention, WORM per-prefix, GoBD, §203 StGB staff declarations, BSI C5 roadmap, ISO 27001 SoA, NIS-2 positioning.",
     ogImage: DEFAULT_OG_IMAGE,
   },
+  '/abuse': {
+    title: 'Report abuse — Eurobase',
+    description:
+      'How to report illegal content or misuse of a project hosted on Eurobase, what a report should include, and how we handle it under the EU Digital Services Act.',
+    ogTitle: 'Report abuse — Eurobase',
+    ogDescription:
+      'How to report illegal content or misuse of a project hosted on Eurobase, what a report should include, and how we handle it under the EU Digital Services Act.',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
   '/founder': {
     title: 'Stefan Gimeson — Founder, Eurobase | Eurobase',
     description:
