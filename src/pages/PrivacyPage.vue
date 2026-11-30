@@ -127,6 +127,7 @@ import { legalStrings as ls } from '@/data/legalStrings'
           </p>
           <ul class="list-disc list-inside mt-2 space-y-1 text-slate">
             <li>Scaleway SAS (France) — hosting, storage, transactional email, compute, Redis</li>
+            <li>Heinlein Hosting GmbH / mailbox.org (Germany) — our own mailboxes, including support and contact correspondence</li>
             <li>Mollie B.V. (Netherlands) — billing (once paid tiers are active)</li>
             <li>Google LLC (US) and GitHub Inc. (US) — OAuth identity verification, only if you choose to sign in via those providers; covered by the EU-US Data Privacy Framework</li>
           </ul>
