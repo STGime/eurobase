@@ -127,11 +127,13 @@ import { legalStrings as ls } from '@/data/legalStrings'
           </p>
           <ul class="list-disc list-inside mt-2 space-y-1 text-slate">
             <li>Scaleway SAS (France) — hosting, storage, transactional email, compute, Redis</li>
+            <li>mailbox.org / Heinlein Hosting GmbH (Germany) — Eurobase's own mailboxes, including support correspondence</li>
+            <li>GatewayAPI / OnlineCity ApS (Denmark) — SMS for phone sign-in, only if a project enables it</li>
             <li>Mollie B.V. (Netherlands) — billing (once paid tiers are active)</li>
-            <li>Google LLC (US) and GitHub Inc. (US) — OAuth identity verification, only if you choose to sign in via those providers; covered by the EU-US Data Privacy Framework</li>
+            <li>Google LLC (US) and GitHub, Inc. (US) — OAuth identity verification, only if you choose to sign in via those providers; covered by the EU-US Data Privacy Framework</li>
           </ul>
           <p class="mt-3">
-            The current sub-processor list is available on request from <a :href="`mailto:${ls.dpoEmail}`" class="text-amber-ink hover:underline">{{ ls.dpoEmail }}</a>; a self-service copy will be published at /sub-processors alongside the general-availability launch. We notify existing customers 30 days before adding or replacing a sub-processor.
+            The current list, with each provider's role and certifications, is published at <a href="https://console.eurobase.app/legal/sub-processors" class="text-amber-ink hover:underline">console.eurobase.app/legal/sub-processors</a>; questions to <a :href="`mailto:${ls.dpoEmail}`" class="text-amber-ink hover:underline">{{ ls.dpoEmail }}</a>. We notify existing customers 30 days before adding or replacing a sub-processor.
           </p>
         </section>
 
