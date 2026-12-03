@@ -179,7 +179,7 @@ export const assessmentQuestions: AssessmentQuestion[] = [
       { label: 'We do — Bring-Your-Own-Key with a KMS we control', points: 3 },
     ],
     eurobaseCovers:
-      'Eurobase Vault today uses per-tenant AES-256-GCM keys held in Scaleway KMS (an EU-owned KMS). Full BYOK against a customer-controlled Scaleway Key Manager key is on the roadmap for Team / Legal Team customers with strict regulator-mandated key sovereignty — see the SOC 2 / Legal Team documentation for the current shape and the roadmap.',
+      'Eurobase Vault today uses per-project AES-256-GCM keys derived from a platform master key, held on EU-owned infrastructure (Scaleway, France); Eurobase can derive them, so this is not customer-held keys. Full BYOK against a customer-controlled Scaleway Key Manager key is on the roadmap for Team / Legal Team customers with strict regulator-mandated key sovereignty — see the SOC 2 / Legal Team documentation for the current shape and the roadmap.',
     learnMoreHref: '/security#de-legaltech',
     learnMoreLabel: 'Legal Team tier',
   },

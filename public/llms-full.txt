@@ -548,7 +548,7 @@ Enterprise plan: custom limits, dedicated infrastructure, SLA, compliance toolin
 - **Database**: PostgreSQL with per-tenant schemas, row-level security
 - **Storage**: S3-compatible (Scaleway Object Storage)
 - **Edge Functions**: Deno runtime, managed by functions-runner service
-- **Vault**: AES-256-GCM encryption, keys stored in Scaleway KMS
+- **Vault**: AES-256-GCM encryption with a per-project key derived from a platform master key (kept in the platform's secret store in France)
 - **Realtime**: WebSocket hub with pub/sub event routing
 - **Infrastructure**: Scaleway Kubernetes (Paris, France)
 - **DNS**: EU-managed DNS

@@ -231,7 +231,7 @@ export const comparisons: Record<string, ComparisonData> = {
       {
         question: 'Is Supabase Vault the same as Eurobase Vault?',
         answer:
-          'Similar shape, different guarantees. Both give you a key-value secret store queryable from SQL. Eurobase Vault is AES-256-GCM encrypted at rest with a per-tenant key held in Scaleway KMS, and every read/write is emitted to the audit log with actor, IP, and timestamp. Supabase Vault is a newer feature and integrates with Supabase\'s auth surface; the sovereignty distinction is upstream (Scaleway KMS is EU-owned; AWS KMS is US-owned).',
+          'Similar shape, different guarantees. Both give you a key-value secret store queryable from SQL. Eurobase Vault is AES-256-GCM encrypted with a per-project key derived from a platform master key, and reads and changes made through the console, CLI and MCP are written to the audit log with actor, IP, and timestamp. Supabase Vault is a newer feature and integrates with Supabase\'s auth surface; the sovereignty distinction is upstream: Eurobase keeps the keys and the data on EU-owned infrastructure in France.',
       },
     ],
     ctaHeadline: 'Ready to build on sovereign infrastructure?',
@@ -570,7 +570,7 @@ export const comparisons: Record<string, ComparisonData> = {
       {
         question: 'Can I self-host Eurobase like I can self-host Appwrite?',
         answer:
-          'The source is public on GitHub (github.com/STGime/euroback). SDK + MCP server are MIT; the platform backend, console, migrations, and deploy manifests are BUSL-1.1 with an Additional Use Grant that permits self-hosting for your own apps and internal tools (the grant excludes offering it as a competing managed BaaS). Each backend commit auto-converts to Apache 2.0 four years after it lands. What we do not have yet is a supported self-host distribution — no packaged installer, no reference Terraform, no upgrade tooling — because most of the sovereignty and compliance guarantees (audit-log hash chaining, sub-processor registry, DSAR pipeline, per-tenant KMS key management) are operator-side properties that need operator-side runtime to deliver. If a supported self-host is a hard requirement today, self-hosted Appwrite on Scaleway or Hetzner is a legitimate answer — you own the operational burden, in exchange for a supported self-host path.',
+          'The source is public on GitHub (github.com/STGime/euroback). SDK + MCP server are MIT; the platform backend, console, migrations, and deploy manifests are BUSL-1.1 with an Additional Use Grant that permits self-hosting for your own apps and internal tools (the grant excludes offering it as a competing managed BaaS). Each backend commit auto-converts to Apache 2.0 four years after it lands. What we do not have yet is a supported self-host distribution — no packaged installer, no reference Terraform, no upgrade tooling — because most of the sovereignty and compliance guarantees (audit-log hash chaining, sub-processor registry, DSAR pipeline, per-project key management) are operator-side properties that need operator-side runtime to deliver. If a supported self-host is a hard requirement today, self-hosted Appwrite on Scaleway or Hetzner is a legitimate answer — you own the operational burden, in exchange for a supported self-host path.',
       },
       {
         question: 'Does Eurobase have Flutter or React Native SDKs like Appwrite?',
