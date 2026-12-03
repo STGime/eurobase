@@ -55,10 +55,10 @@ const staticRouteMeta: Record<string, Omit<RouteMeta, 'canonical' | 'ogType'>> =
   '/faq': {
     title: 'FAQ — Eurobase (EU-sovereign backend)',
     description:
-      'Frequently asked questions about Eurobase: GDPR, CLOUD Act, Supabase and Firebase comparison, pricing, migration, MCP server, auth methods, and the closed beta.',
+      'Frequently asked questions about Eurobase: GDPR, CLOUD Act, Supabase and Firebase comparison, pricing, migration, MCP server, auth methods, and dedicated Postgres.',
     ogTitle: 'FAQ — Eurobase (EU-sovereign backend)',
     ogDescription:
-      'Frequently asked questions about Eurobase: GDPR, CLOUD Act, Supabase and Firebase comparison, pricing, migration, MCP server, auth methods, and the closed beta.',
+      'Frequently asked questions about Eurobase: GDPR, CLOUD Act, Supabase and Firebase comparison, pricing, migration, MCP server, auth methods, and dedicated Postgres.',
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/security': {

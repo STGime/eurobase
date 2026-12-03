@@ -2185,9 +2185,9 @@ If you've spotted something we missed — about this class of issue or any other
 
 export const nav = {
   links: [
+    { label: 'Solution', href: '#solution' },
     { label: 'News', href: '#news' },
     { label: 'Problem', href: '#problem' },
-    { label: 'Solution', href: '#solution' },
     { label: 'For Developers', href: '#developers' },
     { label: 'Pricing', href: '#pricing' },
     { label: 'Blog', href: '#blog' },

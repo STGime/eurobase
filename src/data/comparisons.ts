@@ -56,7 +56,7 @@ export const comparisons: Record<string, ComparisonData> = {
     heroHeadline: 'Eurobase vs Supabase: the EU-sovereign Supabase alternative',
     heroSubheadline: 'Supabase EU region is not GDPR-safe — US-owned means CLOUD Act reach. Eurobase: same PostgreSQL, same DX, EU company, hosted in France, GDPR-native. Migrate off Supabase in an afternoon. €25/mo per project once you go live.',
     metaTitle: 'Supabase EU alternative — Eurobase (Scaleway, France, GDPR-native)',
-    metaDescription: 'Looking for a Supabase EU alternative? Eurobase runs the same Postgres + auth + storage + realtime stack on Scaleway (France) under Estonian law — no CLOUD Act, no US corporate parent. GDPR-native DPA + DSAR + audit log in every project. Free tier, €25/mo Pro. Migrate from Supabase with one CLI command.',
+    metaDescription: 'Looking for a Supabase EU alternative? Eurobase runs the same Postgres + auth + storage + realtime stack on Scaleway (France) under Estonian law — no CLOUD Act, no US corporate parent. GDPR-native DPA + DSAR + audit log in every project. Free tier, €25/mo Pro; Pro+ with dedicated Postgres coming soon. Migrate from Supabase with one CLI command.',
     sections: [
       {
         title: 'Same foundation, different jurisdiction',
@@ -168,7 +168,7 @@ export const comparisons: Record<string, ComparisonData> = {
       // Supabase — the differentiator is the days count and the
       // sub-second wake path, not the presence/absence of pause.
       { feature: 'Free-tier idle pause', eurobase: 'After 30 days idle; single request wakes it (~30 s). Never on Pro.', competitor: 'After 7 days idle. Never on Pro.', highlight: true },
-      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Team tier €149/mo per project (dedicated Postgres), €199/mo with high availability, coming soon.', competitor: '$25/mo per organization (Pro) + usage-based overages', highlight: true },
+      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €49/mo per project (dedicated Postgres) coming soon. Team tier €149/mo per project (dedicated Postgres), €199/mo with high availability, coming soon.', competitor: '$25/mo per organization (Pro) + usage-based overages', highlight: true },
       { feature: 'Cron jobs', eurobase: 'Built-in scheduler with execution log', competitor: 'pg_cron extension' },
       { feature: 'Webhooks', eurobase: 'Built-in with HMAC signing + retries', competitor: 'Database webhooks (newer)' },
       { feature: 'CLI', eurobase: '50+ commands (projects, DB, storage, vault, functions, migrations, cron, webhooks)', competitor: 'CLI available' },
@@ -243,7 +243,7 @@ export const comparisons: Record<string, ComparisonData> = {
     heroHeadline: 'Eurobase vs Firebase: the EU-sovereign SQL alternative',
     heroSubheadline: 'Firebase EU region is not GDPR-safe — Google-owned means CLOUD Act reach. Eurobase: SQL instead of NoSQL, open standards instead of lock-in, Scaleway (France) instead of Google Cloud, EU company. Migrate off Firebase in an afternoon. €25/mo per project once you go live.',
     metaTitle: 'Firebase EU alternative — Eurobase (Postgres, Scaleway, GDPR-native)',
-    metaDescription: 'Looking for a Firebase EU alternative? Eurobase runs PostgreSQL + auth + storage + realtime + edge functions on Scaleway (France) under Estonian law — no CLOUD Act, no Google Cloud dependency. GDPR-native DPA + DSAR + audit log in every project. Free tier, €25/mo Pro.',
+    metaDescription: 'Looking for a Firebase EU alternative? Eurobase runs PostgreSQL + auth + storage + realtime + edge functions on Scaleway (France) under Estonian law — no CLOUD Act, no Google Cloud dependency. GDPR-native DPA + DSAR + audit log in every project. Free tier, €25/mo Pro; Pro+ with dedicated Postgres coming soon.',
     sections: [
       {
         title: 'Same job, different architecture',
@@ -435,7 +435,7 @@ export const comparisons: Record<string, ComparisonData> = {
     heroHeadline: 'Eurobase vs Appwrite: PostgreSQL vs collections, EU-owned infra vs Appwrite Cloud on AWS',
     heroSubheadline: 'Same open-source spirit, different data model and different infrastructure — Postgres on Scaleway (France) instead of collections on AWS, GDPR-native primitives in every project, €25/mo per project once you go live.',
     metaTitle: 'Appwrite EU alternative — Eurobase (Postgres, Scaleway France, GDPR-native)',
-    metaDescription: 'Looking for an Appwrite EU alternative? Eurobase runs PostgreSQL + auth + storage + realtime + edge functions on Scaleway (France) instead of Appwrite Cloud on AWS. Real SQL instead of document collections. GDPR-native DPA + DSAR + audit log in every project. Free tier, €25/mo Pro.',
+    metaDescription: 'Looking for an Appwrite EU alternative? Eurobase runs PostgreSQL + auth + storage + realtime + edge functions on Scaleway (France) instead of Appwrite Cloud on AWS. Real SQL instead of document collections. GDPR-native DPA + DSAR + audit log in every project. Free tier, €25/mo Pro; Pro+ with dedicated Postgres coming soon.',
     sections: [
       {
         title: 'Two open-ish, developer-first stacks — two very different jurisdictional shapes',
@@ -534,7 +534,7 @@ export const comparisons: Record<string, ComparisonData> = {
       { feature: 'First-party mobile SDKs', eurobase: 'JS/TS today (Flutter / React Native / native iOS / native Android can call the REST endpoints; direct postgres:// wire access is Team only today and not intended for mobile clients).', competitor: 'Flutter, React Native, Android, iOS, Apple platforms — first-class', highlight: true },
       { feature: 'Vault / Secrets', eurobase: 'AES-256-GCM, per-tenant key, built-in with audit log', competitor: 'Environment variables per function' },
       { feature: 'Free-tier idle pause', eurobase: 'After 30 days idle; single request wakes it (~30 s). Never on Pro.', competitor: 'No idle pause on Appwrite Cloud Free — different constraint model (usage caps).' },
-      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Team €149/mo per project (dedicated Postgres, invite-only beta today); €199/mo with high availability coming soon.', competitor: '$25/mo per project (Pro, post-Sep 2025) + usage-based overages. Scale is custom-priced.', highlight: true },
+      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €49/mo per project (dedicated Postgres) coming soon. Team €149/mo per project (dedicated Postgres, invite-only beta today); €199/mo with high availability coming soon.', competitor: '$25/mo per project (Pro, post-Sep 2025) + usage-based overages. Scale is custom-priced.', highlight: true },
       { feature: 'Cron jobs', eurobase: 'Built-in scheduler with execution log', competitor: 'Function schedules (cron expression on functions)' },
       { feature: 'Webhooks', eurobase: 'Built-in with HMAC signing + retries', competitor: 'Webhooks for events on collections + auth' },
       { feature: 'CLI', eurobase: '50+ commands (projects, DB, storage, vault, functions, migrations, cron, webhooks)', competitor: 'CLI available' },
