@@ -25,7 +25,7 @@ import CtaSection from '@/components/sections/CtaSection.vue'
 const HOME_TITLE = 'Eurobase — GDPR-Native EU Alternative to Supabase & Firebase'
 // Same text as <meta name="description"> in index.html.
 const HOME_DESC =
-  'Supabase and Firebase EU regions still mean CLOUD Act reach. Eurobase is EU-owned and GDPR-native. Free, €25/mo Pro; Pro+ with dedicated Postgres coming soon.'
+  'Supabase and Firebase EU regions still mean CLOUD Act reach. Eurobase is EU-owned and GDPR-native. Free, €25/mo Pro, €49/mo Pro+ with dedicated Postgres.'
 
 onMounted(() => {
   document.title = HOME_TITLE
