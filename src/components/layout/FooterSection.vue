@@ -57,7 +57,7 @@
             <li><a href="https://console.eurobase.app/legal/terms" class="text-text-muted text-sm hover:text-text-white transition-colors">Terms of Service</a></li>
             <li><a href="https://console.eurobase.app/legal/aup" class="text-text-muted text-sm hover:text-text-white transition-colors">Acceptable Use Policy</a></li>
             <li><RouterLink to="/security" class="text-text-muted text-sm hover:text-text-white transition-colors">Security &amp; compliance</RouterLink></li>
-            <li><RouterLink :to="{ path: '/security', hash: '#de-legaltech' }" class="text-text-muted text-sm hover:text-text-white transition-colors">Compliance dossier (DE)</RouterLink></li>
+            <li><RouterLink :to="{ path: '/security', hash: '#compliance' }" class="text-text-muted text-sm hover:text-text-white transition-colors">Compliance documents</RouterLink></li>
             <li><RouterLink to="/legal" class="text-text-muted text-sm hover:text-text-white transition-colors">Legal notice</RouterLink></li>
             <li><RouterLink to="/abuse" class="text-text-muted text-sm hover:text-text-white transition-colors">Report abuse</RouterLink></li>
           </ul>

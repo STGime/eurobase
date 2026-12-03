@@ -801,7 +801,6 @@ export const comparisons: Record<string, ComparisonData> = {
           'Consumer SaaS, US-first, EU users welcome — Supabase DPA + SCCs + EU region is typically enough. Ship it.',
           'B2B SaaS selling to European SMBs, no regulated data — same as above, usually.',
           'Health/legal/fintech/defence/gov-tech — the DPO usually flags "EU parent" as a hard requirement, and no DPA closes the CLOUD Act vector. Eurobase or an EU-parent alternative is the honest recommendation.',
-          'German legal-tech (Kanzlei, RA-Micro adjacent) — §203 StGB, §43e BRAO, §257 HGB, §147 AO all layer sectoral requirements that go beyond GDPR. Neither a DPA nor EU hosting alone covers these; check each one with every vendor, including us.',
         ],
       },
     ],

@@ -62,12 +62,12 @@ const staticRouteMeta: Record<string, Omit<RouteMeta, 'canonical' | 'ogType'>> =
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/security': {
-    title: 'Security, vulnerability disclosure & German legal-tech — Eurobase',
+    title: 'Security, vulnerability disclosure & compliance — Eurobase',
     description:
-      "Eurobase security model, coordinated vulnerability disclosure policy, and the German legal-tech dossier: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS-2 and AI Act positioning.",
-    ogTitle: 'Security, vulnerability disclosure & German legal-tech — Eurobase',
+      "Eurobase security model, coordinated vulnerability disclosure policy, and compliance documents: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS-2 and AI Act positioning.",
+    ogTitle: 'Security, vulnerability disclosure & compliance — Eurobase',
     ogDescription:
-      "Eurobase security model, coordinated vulnerability disclosure policy, and the German legal-tech dossier: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS-2 and AI Act positioning.",
+      "Eurobase security model, coordinated vulnerability disclosure policy, and compliance documents: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS-2 and AI Act positioning.",
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/abuse': {

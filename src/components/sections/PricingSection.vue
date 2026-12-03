@@ -83,7 +83,7 @@ function cellText(value: string | undefined): string {
       </div>
 
       <!-- Built-for line. The last link goes to the dossier
-           at /security#de-legaltech; see comment in content.ts.
+           at /security#compliance; see comment in content.ts.
            RouterLink so the SPA scroll-to-hash behaviour kicks in. -->
       <p
         class="text-center text-slate text-sm mt-10"

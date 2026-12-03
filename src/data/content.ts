@@ -435,7 +435,7 @@ export const pricing = {
       { label: 'indie devs' },
       { label: 'startups' },
       { label: 'agencies' },
-      { label: 'teams shipping regulated software', href: '/security#de-legaltech' },
+      { label: 'teams shipping regulated software', href: '/security#compliance' },
     ],
   },
   // Per-tier feature matrix rendered under the tier cards. Beta cells
@@ -2196,7 +2196,7 @@ export const nav = {
     // navigation (Docs), a leading '/' routes via vue-router, '#' scrolls
     // to a homepage section.
     //
-    // "Trust" surfaces /security (security + German legal-tech
+    // "Trust" surfaces /security (security + compliance
     // dossier) into the top nav — matches the competitor
     // convention (Supabase, PlanetScale, Neon all have a
     // top-nav Trust/Security link). A "compliance" label was
