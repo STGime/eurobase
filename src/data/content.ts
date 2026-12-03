@@ -1111,7 +1111,7 @@ Some of the "how Eurobase handles it" answers are the strong ones you would expe
 
 Others are honest about where we are:
 
-- Full BYOK against a customer-controlled KMS is on the roadmap for Team / Legal Team, not shipped today. The current answer is per-tenant AES-256-GCM keys held in an EU-owned KMS (Scaleway) — good, but the report says "on the roadmap" for teams whose regulator specifies BYOK.
+- Full BYOK against a customer-controlled KMS is on the roadmap for Team / Legal Team, not shipped today. The current answer is per-project AES-256-GCM keys derived from a platform master key on EU-owned infrastructure (Scaleway, France) — good, but the report says "on the roadmap" for teams whose regulator specifies BYOK.
 - Breach-detection runbook is being formalised as part of the SOC 2 track; the audit-log and Grafana/Prometheus surfaces are there, the formal runbook is 2026-2027.
 
 If a DPO reads the report and cross-checks it against our [/privacy](/privacy) sub-processor list and [/security](/security) dossier, the language matches. That was the design goal — a compliance page a compliance person cannot flag as marketing spin.
