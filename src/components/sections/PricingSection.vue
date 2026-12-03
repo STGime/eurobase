@@ -2,6 +2,10 @@
 import { pricing } from '@/data/content'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 
+// The home page renders this section twice; each needs its own id.
+// "#pricing" (nav, footer, /pricing redirect) is the default one.
+const { sectionId = 'pricing' } = defineProps<{ sectionId?: string }>()
+
 
 // Cell classes for the per-tier matrix. Beta = green italic;
 // "Coming soon" = amber italic; "Invite-only beta" reuses the
@@ -29,11 +33,11 @@ function cellText(value: string | undefined): string {
 </script>
 
 <template>
-  <section id="pricing" aria-labelledby="heading-pricing" class="py-24 bg-mist">
+  <section :id="sectionId" :aria-labelledby="`heading-${sectionId}`" class="py-24 bg-mist">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mx-auto">
         <SectionHeading
-          id="heading-pricing"
+          :id="`heading-${sectionId}`"
           :heading="pricing.headline"
           :description="pricing.description"
           class="mx-auto"

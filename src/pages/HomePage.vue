@@ -44,6 +44,7 @@ onMounted(() => {
          Problem section stays in the flow one down for the "why this
          matters" beat after the reader sees the surface. -->
     <SolutionSection />
+    <PricingSection section-id="pricing-overview" />
     <ProblemSection />
     <DsarSection />
     <DifferentiatorsSection />
