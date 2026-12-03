@@ -64,10 +64,10 @@ const staticRouteMeta: Record<string, Omit<RouteMeta, 'canonical' | 'ogType'>> =
   '/security': {
     title: 'Security, vulnerability disclosure & German legal-tech — Eurobase',
     description:
-      "Eurobase security model, coordinated vulnerability disclosure policy, and the German legal-tech dossier: §50 BRAO / §257 HGB / §147 AO retention, WORM per-prefix, GoBD, §203 StGB staff declarations, BSI C5 roadmap, ISO 27001 SoA, NIS-2 positioning.",
+      "Eurobase security model, coordinated vulnerability disclosure policy, and the German legal-tech dossier: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS-2 and AI Act positioning.",
     ogTitle: 'Security, vulnerability disclosure & German legal-tech — Eurobase',
     ogDescription:
-      "Eurobase security model, coordinated vulnerability disclosure policy, and the German legal-tech dossier: §50 BRAO / §257 HGB / §147 AO retention, WORM per-prefix, GoBD, §203 StGB staff declarations, BSI C5 roadmap, ISO 27001 SoA, NIS-2 positioning.",
+      "Eurobase security model, coordinated vulnerability disclosure policy, and the German legal-tech dossier: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS-2 and AI Act positioning.",
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/abuse': {

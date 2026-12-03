@@ -390,7 +390,7 @@ export const howItWorks = {
 
 export const pricing = {
   headline: 'Free to start, predictable as you grow',
-  description: 'Free for personal projects, learning, and development. €25/mo per project for commercial use. Team tier for the SMB stack. No surprises, no bait-and-switch.',
+  description: 'Free for personal projects, learning, and development. €25/mo per project for commercial use. Pro+ with your own dedicated Postgres is coming soon. Team tier for the SMB stack. No surprises, no bait-and-switch.',
   tiers: [
     {
       name: 'Free',
@@ -406,56 +406,45 @@ export const pricing = {
       icon: '\u26A1',
       highlighted: true,
     },
+    // Pro+ is announced, not purchasable yet (euroback#1057). Quotas are
+    // not final, so the copy names only the locked decisions.
+    {
+      name: 'Pro+',
+      price: '€49/mo',
+      description: 'Everything in Pro, on your own dedicated Postgres (2 vCPU / 2 GB RAM, France) instead of the shared cluster. Direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups + on-demand snapshots, and self-serve Postgres extensions from a supported list (pgvector, PostGIS and more). Priced per project. For production apps that need their own database, without the SSO and organisation features of Team.',
+      icon: '\uD83D\uDDC4\uFE0F',
+      highlighted: false,
+      comingSoon: true,
+    },
     {
       name: 'Team',
       price: '€149/mo',
-      description: 'Priced per organisation: SSO (OIDC) with org-level SSO-only switch (members sent to your IdP to reach org projects), organisations + email-notified invites, org-level admin / member roles, priority support, and one bundled Team-tier project with dedicated Postgres (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 50 GB Scaleway Block Storage 5k IOPS, France) and direct DATABASE_URL. Additional projects attach at their per-project rate (€25/mo Pro shared cluster, €89/mo extra Team dedicated PG, €0 Free) under one org. 7-day retention on daily scheduled backups + on-demand snapshots + 1 restore/month included. Per-project RBAC, consolidated org invoicing and SAML SSO coming soon. For teams shipping regulated SMB software.',
+      // HA is priced but not provisionable yet (euroback#1055).
+      priceNote: '€199/mo with high availability (coming soon)',
+      description: 'Dedicated Postgres for production (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 50 GB Scaleway Block Storage 5k IOPS, France) with direct DATABASE_URL and an optional high-availability standby. 7-day retention on daily scheduled backups + on-demand snapshots + 1 restore/month included. SSO (OIDC) with org-level SSO-only switch, organisations + email-notified invites, org-level admin / member roles, priority support. Priced per project; Free, Pro and Team projects can share one org. Per-project RBAC, consolidated org invoicing and SAML SSO coming soon. For teams shipping regulated SMB software.',
       icon: '\uD83C\uDFE2',
       highlighted: false,
       closedBeta: true,
     },
-    // Legal Team is closed beta — priced on request while paperwork
-    // (§203 StGB / §43e BRAO staff declarations, GoBD Verfahrens-
-    // dokumentation) firms up with the first paying customer. CTA
-    // points at /security#de-legaltech, which is where the German
-    // legal-tech dossier lives in this repo (Vue project chose that
-    // location over /legal because /legal is the Estonian Impressum).
-    {
-      name: 'Legal Team',
-      price: 'Contact us',
-      description: 'Everything in Team + §50 BRAO / §257 HGB / §147 AO retention (WORM per-prefix, ad-hoc holds, 10-year audit-log window), signed §203 StGB staff declarations, GoBD Verfahrensdokumentation. Closed beta with hand-picked German legal-tech customers.',
-      icon: '\u2696\uFE0F',
-      highlighted: false,
-      closedBeta: true,
-      learnMoreHref: '/security#de-legaltech',
-      learnMoreLabel: 'Learn more',
-    },
   ],
-  // Rendered under the tier cards. The legal-tech link goes to the
-  // dossier at /security#de-legaltech (the Vue project keeps the
-  // Impressum at /legal, so the dossier consolidated onto /security
-  // in #316 rather than living at /legal).
+  // Rendered under the tier cards. The last audience links to the
+  // compliance dossier on /security (/legal is the Impressum).
   builtFor: {
     lead: 'Built for',
     audiences: [
       { label: 'indie devs' },
       { label: 'startups' },
       { label: 'agencies' },
-      { label: 'legal-tech startups in Germany', href: '/security#de-legaltech' },
+      { label: 'teams shipping regulated software', href: '/security#de-legaltech' },
     ],
   },
   // Per-tier feature matrix rendered under the tier cards. Beta cells
   // render green italic; "Coming soon" cells amber italic; empty cells
   // (undefined) render as an em-dash. Kept data-driven so the copy
   // audit for the closed beta doesn't require component edits.
-  //
-  // §257 HGB is split (10y for books/invoices/annual accounts;
-  // 6y for commercial letters). §147 AO mirrors that split;
-  // §50 BRAO is a flat 6y. Do not lump commercial letters into
-  // 10y — a fact-checking legal buyer will notice.
   matrix: {
     heading: 'Feature matrix',
-    tiers: ['Free', 'Pro', 'Team', 'Legal Team'] as const,
+    tiers: ['Free', 'Pro', 'Pro+', 'Team'] as const,
     categories: [
       {
         title: 'Core platform',
@@ -463,39 +452,37 @@ export const pricing = {
           { feature: 'Postgres, Auth, Storage, Realtime, Functions', values: ['\u2713', '\u2713', '\u2713', '\u2713'] },
           { feature: 'DSAR export (Article 15 + 20)', values: ['\u2713', '\u2713', '\u2713', '\u2713'] },
           { feature: 'Article 30 RoPA + hash-chained audit log', values: ['\u2713', '\u2713', '\u2713', '\u2713'] },
+          { feature: 'Audit-log retention', values: ['90 days', '90 days', '90 days', '90 days'] },
           { feature: 'BYO SMTP, priority support', values: [undefined, '\u2713', '\u2713', '\u2713'] },
           { feature: 'Email usage alerts (80% / 90% / 100% of quota)', values: [undefined, '\u2713', '\u2713', '\u2713'] },
           { feature: 'Slack / webhook quota alerts', values: [undefined, 'Coming soon', 'Coming soon', 'Coming soon'] },
         ],
       },
       {
+        title: 'Dedicated database',
+        rows: [
+          { feature: 'Dedicated Postgres (direct DATABASE_URL)', values: [undefined, undefined, 'Coming soon', 'Invite-only beta'] },
+          { feature: 'Daily backups + on-demand snapshots', values: [undefined, undefined, 'Coming soon', '7-day retention'] },
+          { feature: 'High availability (standby with automatic failover)', values: [undefined, undefined, undefined, 'Coming soon (€199/mo)'] },
+          { feature: 'Self-serve Postgres extensions (supported list: pgvector, PostGIS, \u2026)', values: [undefined, undefined, 'Coming soon', 'Coming soon'] },
+        ],
+      },
+      {
         title: 'Team',
         rows: [
-          { feature: 'Dedicated Postgres (direct DATABASE_URL)', values: [undefined, undefined, 'Invite-only beta', 'Invite-only beta'] },
-          { feature: 'Daily backups + on-demand snapshots', values: [undefined, undefined, '7-day retention', '30-day retention'] },
           // SSO / orgs split intentionally into one row per capability
           // — the previous single "SSO, RBAC, org-level roles" row read
           // as "per-project RBAC lives on Team today", which it doesn't
           // (that stays Coming soon; only org-level roles ship).
-          { feature: 'SSO (OIDC) \u2014 Google Workspace, Microsoft Entra ID, Okta, Authentik', values: [undefined, undefined, '\u2713', '\u2713'] },
-          { feature: 'Enforce SSO for org members (password sessions cannot reach org projects)', values: [undefined, undefined, '\u2713', '\u2713'] },
-          { feature: 'Organizations + invites (email-notified)', values: [undefined, undefined, '\u2713', '\u2713'] },
-          { feature: 'Org-level roles (admin / member)', values: [undefined, undefined, '\u2713', '\u2713'] },
-          { feature: 'Mix Team / Pro / Free projects under one org', values: [undefined, undefined, '\u2713', '\u2713'] },
-          { feature: 'Consolidated per-org invoicing', values: [undefined, undefined, 'Coming soon', 'Coming soon'] },
-          { feature: 'SSO (SAML)', values: [undefined, undefined, 'Coming soon', 'Coming soon'] },
-          { feature: 'Per-project RBAC (Owner / Admin / Developer / Read-only)', values: [undefined, undefined, 'Coming soon', 'Coming soon'] },
-          { feature: 'SOC 2 Type II', values: [undefined, undefined, 'Coming soon', 'Coming soon'] },
-        ],
-      },
-      {
-        title: 'German legal-tech retention',
-        rows: [
-          { feature: 'WORM per-prefix (object-storage lock)', values: [undefined, undefined, undefined, 'Beta'] },
-          { feature: 'Ad-hoc retention holds (per record / per prefix)', values: [undefined, undefined, undefined, 'Beta'] },
-          { feature: 'DSAR erasure respects legal holds', values: [undefined, undefined, undefined, 'Beta'] },
-          { feature: 'Audit-log retention', values: ['90 days', '90 days', '90 days', '10 years'] },
-          { feature: '§50 BRAO (6y) / §257 HGB (10y books, 6y letters) / §147 AO ready', values: [undefined, undefined, undefined, 'Beta'] },
+          { feature: 'SSO (OIDC) \u2014 Google Workspace, Microsoft Entra ID, Okta, Authentik', values: [undefined, undefined, undefined, '\u2713'] },
+          { feature: 'Enforce SSO for org members (password sessions cannot reach org projects)', values: [undefined, undefined, undefined, '\u2713'] },
+          { feature: 'Organizations + invites (email-notified)', values: [undefined, undefined, undefined, '\u2713'] },
+          { feature: 'Org-level roles (admin / member)', values: [undefined, undefined, undefined, '\u2713'] },
+          { feature: 'Mix Team / Pro / Free projects under one org', values: [undefined, undefined, undefined, '\u2713'] },
+          { feature: 'Consolidated per-org invoicing', values: [undefined, undefined, undefined, 'Coming soon'] },
+          { feature: 'SSO (SAML)', values: [undefined, undefined, undefined, 'Coming soon'] },
+          { feature: 'Per-project RBAC (Owner / Admin / Developer / Read-only)', values: [undefined, undefined, undefined, 'Coming soon'] },
+          { feature: 'SOC 2 Type II', values: [undefined, undefined, undefined, 'Coming soon'] },
         ],
       },
     ],
@@ -1046,7 +1033,7 @@ If you want to see the specific GDPR obligations each option covers, we ship a f
 
 ## Console
 
-**Project create page** now shows all four tiers in a clean 2×2 grid (Free / Pro / Team / Legal Team) when you have access to the paid tiers.
+**Project create page** now shows all tiers in a clean grid when you have access to the paid tiers.
 
 **Less audit-log noise** — the periodic \`402\` entries that used to appear on Free and Pro projects are gone. They were harmless internal poll requests but looked like real errors and were reported as such by a couple of you. Thanks for the noise report.
 
@@ -1111,7 +1098,7 @@ Some of the "how Eurobase handles it" answers are the strong ones you would expe
 
 Others are honest about where we are:
 
-- Full BYOK against a customer-controlled KMS is on the roadmap for Team / Legal Team, not shipped today. The current answer is per-project AES-256-GCM keys derived from a platform master key on EU-owned infrastructure (Scaleway, France) — good, but the report says "on the roadmap" for teams whose regulator specifies BYOK.
+- Full BYOK against a customer-controlled KMS is on the roadmap for Team, not shipped today. The current answer is per-project AES-256-GCM keys derived from a platform master key on EU-owned infrastructure (Scaleway, France) — good, but the report says "on the roadmap" for teams whose regulator specifies BYOK.
 - Breach-detection runbook is being formalised as part of the SOC 2 track; the audit-log and Grafana/Prometheus surfaces are there, the formal runbook is 2026-2027.
 
 If a DPO reads the report and cross-checks it against our [/privacy](/privacy) sub-processor list and [/security](/security) dossier, the language matches. That was the design goal — a compliance page a compliance person cannot flag as marketing spin.
@@ -1158,13 +1145,13 @@ Payments through [Mollie](https://mollie.com) (Dutch, EU-headquartered, already 
 
 Overages don't blackout your users. If you cross 100 GB storage or 250 GB egress on Pro, you get **email alerts to the project owner at 80%, 90%, and 100%** of any quota (re-armed when usage drops back below the threshold), a 14-day soft-grace window where writes keep working while you decide, and only then a hard cap on the affected module — and even then reads always continue. No overnight blackout. No per-GB metering surprises. If you're heading past those caps regularly, Team is the tier for you. (Slack / webhook alerts are on the roadmap for teams that route ops elsewhere than email.)
 
-## Team — €149/mo per organisation
+## Team — €149/mo per project
 
-Priced per organisation, not per project. €149/mo buys an org with SSO (OIDC — Google Workspace, Microsoft Entra ID, Okta, Authentik, or any OIDC IdP), organisations + invites, RBAC, priority support, and **one bundled Team-tier project** with dedicated Postgres (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 50 GB Scaleway Block Storage 5k IOPS, France) and direct \`DATABASE_URL\` for [Payload](https://payloadcms.com) / [Prisma](https://www.prisma.io) / [Drizzle](https://orm.drizzle.team) stacks. Attach additional projects at their per-project rate: **€25/mo Pro** (shared cluster — plenty for internal tooling up to 100 k MAU), **€89/mo extra Team** (dedicated Postgres — only for apps that need it), **€0 Free** (staging, scratch). The [infrastructure is built and running](/blog/legaltech-backend-what-a-german-kanzlei-actually-needs); pricing is now locked at €149/mo per organisation.
+*Updated 2026-12: Team is priced per project, not per organisation as this post first said. A high-availability option at €199/mo per project is coming soon.*
+
+€149/mo per project buys a dedicated Postgres (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 50 GB Scaleway Block Storage 5k IOPS, France) with a direct \`DATABASE_URL\` for [Payload](https://payloadcms.com) / [Prisma](https://www.prisma.io) / [Drizzle](https://orm.drizzle.team) stacks, plus SSO (OIDC — Google Workspace, Microsoft Entra ID, Okta, Authentik, or any OIDC IdP), organisations + invites, org-level roles and priority support. Other projects in the same org keep their own per-project rate: **€25/mo Pro** (shared cluster — plenty for internal tooling up to 100 k MAU) or **€0 Free** (staging, scratch).
 
 **Data guarantees.** Scaleway RDB native scheduled backups (daily, 7-day retention), plus on-demand snapshots the customer can take before risky migrations. **1 restore per calendar month is included** — from either a scheduled backup or an on-demand snapshot, either counts against the same cap. Additional restores are a support conversation until we roll out usage-based billing.
-
-The higher-retention story lives on the [Legal Team](#legal-team) tier for compliance customers — 30-day scheduled backup retention alongside WORM object storage, retention holds, and 10-year audit-log retention.
 
 ## What "EU-sovereign backend" means, concretely
 
@@ -1206,12 +1193,14 @@ The reversibility story is deliberate: standard formats (Postgres, S3-compatible
     {
       slug: 'legaltech-backend-what-a-german-kanzlei-actually-needs',
       title: 'What a German LegalTech Startup Actually Needs From Its Backend',
-      excerpt: 'A German legal-tech founder cannot ship the product without §203 StGB paperwork, §43e BRAO staff secrecy declarations, GoBD-conformant exports, and 10-year WORM retention. None of that is on the roadmap of the usual EU-region Firebase alternative. Here is exactly what a Kanzlei-facing backend has to solve — what Eurobase already does today, and what is landing in the "Legal Team" tier over the next weeks.',
+      excerpt: 'A German legal-tech founder cannot ship the product without §203 StGB paperwork, §43e BRAO staff secrecy declarations, GoBD-conformant exports, and 10-year WORM retention. None of that is on the roadmap of the usual EU-region Firebase alternative. Here is exactly what a Kanzlei-facing backend has to solve — what Eurobase already does today, and what it does not cover yet.',
       date: '2026-08-05',
       author: 'Stefan Gimeson',
       readTime: '7 min read',
       image: '/blog-legaltech-backend.png',
-      content: `One of our closed-beta customers is a German legal-tech startup. They are the reason a new premium tier — working name **Legal Team** — is being built alongside the base Team tier. This post is the honest ledger of what a Kanzlei-facing backend has to do, what Eurobase does today, and what is landing over the next few weeks.
+      content: `*Updated 2026-12: an earlier version of this post announced legal-tech-specific features as landing within weeks. That work is postponed and has no release date. The checklist below still applies; the sections on Eurobase now describe only what you can use today.*
+
+One of our closed-beta customers is a German legal-tech startup. This post is the honest ledger of what a Kanzlei-facing backend has to do, what Eurobase does today, and what it does not cover yet.
 
 If you are thinking of building a product for lawyers, Steuerberater, notaries, or legal-ops teams in Germany, treat this as the checklist we wish we had been handed on day one.
 
@@ -1242,21 +1231,14 @@ The compliance primitives that *every* GDPR-serious backend needs are in the bas
 
 That gets a general SaaS to a GDPR-defensible posture. It does not, by itself, meet the four hard legal-tech blockers.
 
-## What is landing in the Legal Team tier (weeks, not quarters)
+## What Eurobase does not cover yet
 
-The base Team tier ships a dedicated Postgres instance per project, daily scheduled backups with on-demand snapshots, and a direct \`DATABASE_URL\` for Payload / Prisma / Drizzle stacks — the last of those [merged this morning](https://github.com/STGime/euroback/pull/336). On top of that, the **Legal Team** tier layers the four blockers above:
+None of these four is part of a plan you can buy today. If you build for law firms now, plan to solve them in your own application and contracts:
 
-**§203 / §43e paperwork surface.** A signed *de-legal-tech-addendum* extends the DPA with §43e BRAO clauses and a §203 StGB Verschwiegenheitsverpflichtung template. Every Eurobase staff member with data access signs an individual declaration; the register is queryable via a public read endpoint so your firm can pull it into its own §43e audit file. A signed staff registry means your customer's compliance officer does not have to trust our marketing.
-
-**Object-lock / WORM on tenant storage** (GoBD Unveränderbarkeit). Scaleway Object Storage supports S3 Object Lock in both compliance and governance modes. Team-tier buckets are created with object-lock enabled; a per-prefix policy UI lets you pin \`/invoices/*\`, \`/mandant/*\`, \`/tax/*\` to a ten-year retention by default. Immutable at the storage layer, not just enforced by app code.
-
-**Legal-hold-aware erasure.** A \`retention_holds\` table records legal basis + expiry per row / per object / per table. The DSAR path checks it on every erase, skips held items, and returns them in the response as *"retained under &lt;legal_basis&gt;, purgeable after &lt;expires_at&gt;"* — so the requester and the DPO see the exact reason and the exact date. A daily worker sweeps expired holds so the erasure surface reopens automatically.
-
-**GoBD export endpoint.** A dedicated endpoint that returns \`INDEX.XML\` (BMF DTD-conformant) + one CSV per table + a Verfahrensdokumentation template alongside. Uses the same River queue + S3-signed-URL delivery mechanism as the existing DSAR export, so the audit trail is identical.
-
-**10-year audit-log retention.** The audit-log retention worker on Legal Team is pinned to 3,650 days so the tamper-evident chain itself is queryable inside the full statutory window, without falling back to the off-box WORM archive.
-
-Under the hood these are Milestone M2b on the Team-tier roadmap, tracked in a stacked series of PRs against \`main\`. The addendum text sits open pending German + Estonian legal signoff (issue #333).
+- **§203 / §43e paperwork.** You need a DPA addendum with §43e BRAO clauses, plus an individually signed Verschwiegenheitsverpflichtung from every person at every provider with access to client data.
+- **Immutable storage (GoBD Unveränderbarkeit).** You need object lock / WORM on the prefixes that hold invoices, client files and tax records, enforced at the storage layer and not just by app code.
+- **Legal-hold-aware erasure.** You need a record of legal basis + expiry per held item, an erasure path that checks it, and a response that tells the requester what was retained and until when.
+- **GoBD export and long retention.** You need \`INDEX.XML\` + one CSV per table with a Verfahrensdokumentation alongside, and an audit trail kept for the full statutory window.
 
 ## What we deliberately do not do
 
@@ -1264,7 +1246,7 @@ Every honest sales conversation should include a list of things the product does
 
 - **beA integration.** The BRAK's electronic-lawyer inbox is an app-layer concern. We do not sit in that flow and do not intend to.
 - **TR-ESOR / BSI TR-03125.** The German long-term-preservation profile expects dedicated middleware from Governikus or the ArchiSafe ecosystem. We integrate with those, we do not try to replace them.
-- **DATEV / ELSTER.** Steuerberater tooling for accounting export and tax filing is app-side. Our GoBD export produces the raw structured records; the last-mile format-conversion into DATEV or ELSTER-XML lives in your app.
+- **DATEV / ELSTER.** Steuerberater tooling for accounting export and tax filing is app-side. You can export the raw records as JSON or CSV; the format conversion into DATEV or ELSTER-XML lives in your app.
 - **Formal ISO 27001 / BSI C5 certification.** On the roadmap post-beta with a target date documented in the trust center. Not certified today. If your customer requires a paper certificate before signature, we are not ready; if they will accept a Grundschutz self-declaration + a scheduled certification, we are.
 
 ## Concrete positioning for a legal-tech founder
@@ -1273,9 +1255,9 @@ If you are picking a backend for a legal-tech product aimed at the German or wid
 
 - **Bare managed Postgres from an EU provider** (Scaleway, OVHcloud, Aiven) solves the region + jurisdiction question. It does not solve DSAR, audit log, retention holds, GoBD export, or §203 paperwork — those are hundreds of hours of app-layer engineering per team.
 - **Firebase or Supabase EU-region** solves the developer-experience question. It does not solve any of the four hard blockers, and adds a US-parent CLOUD Act exposure your customer will notice on the second call.
-- **Eurobase** solves the region + jurisdiction question on day one (Free tier), the compliance-primitive question on every tier, and — once the Legal Team tier ships in the coming weeks — the four legal-tech-specific blockers. The trade-off is the price step (Legal Team carries a large premium over base Team, and the number is deliberately not published until the closed beta lands its first paid conversion), and the ISO/BSI paper certificates that are on the roadmap rather than in hand today.
+- **Eurobase** solves the region + jurisdiction question on day one (Free tier) and the compliance-primitive question on every tier. It does not solve the four legal-tech-specific blockers today, and the ISO/BSI paper certificates are on the roadmap rather than in hand.
 
-If any of the above sounds like your product, the closed beta is where the actual product feedback loop is happening. The Legal Team tier will open with hand-picked customers first, at zero cost while we lock in the price and the paperwork. If you want to be one of them, open an issue on the public tracker or reach out — the door is open, small enough that we know our customers by name.`,
+If you are building in this space, tell us which of the four matters most to you: open an issue on the public tracker or reach out.`,
       references: [
         { label: '§203 StGB — Verletzung von Privatgeheimnissen', url: 'https://www.gesetze-im-internet.de/stgb/__203.html' },
         { label: '§43e BRAO — Inanspruchnahme von Dienstleistungen', url: 'https://www.gesetze-im-internet.de/brao/__43e.html' },

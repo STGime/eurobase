@@ -376,16 +376,6 @@ const nis2Rows: Nis2Row[] = [
             </span>
           </li>
         </ul>
-        <h3 class="text-lg font-semibold text-ink mb-2 mt-6">Legal Team tier backing docs</h3>
-        <ul class="space-y-3 text-slate mb-6">
-          <li v-for="doc in germanLegalTechDocs.backing" :key="doc.slug" class="flex gap-2">
-            <span class="text-amber-ink shrink-0">▸</span>
-            <span>
-              <a :href="`${legalDocsBase}/${doc.slug}`" target="_blank" rel="noopener" class="text-amber-ink hover:underline">{{ doc.label }}</a>
-              — {{ doc.note }}
-            </span>
-          </li>
-        </ul>
       </section>
 
       <!-- Sub-processors + related -->

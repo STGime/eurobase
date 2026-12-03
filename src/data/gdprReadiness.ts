@@ -124,9 +124,9 @@ export const assessmentQuestions: AssessmentQuestion[] = [
       { label: 'Retention policies per table with soft-delete + purge, plus WORM for the records that must not be deletable', points: 3 },
     ],
     eurobaseCovers:
-      'Eurobase supports per-table retention policies (auto-delete after N days, soft-delete + purge, WORM per-prefix for records that must not be deletable — used by the Legal Team tier for BRAO / HGB / AO retention). Retention configuration is versioned and audit-logged.',
-    learnMoreHref: '/security#de-legaltech',
-    learnMoreLabel: 'Retention + WORM',
+      'Eurobase supports per-table retention policies (auto-delete after N days, soft-delete + purge). Retention configuration is versioned and audit-logged.',
+    learnMoreHref: '/security',
+    learnMoreLabel: 'Security overview',
   },
   {
     id: 'breach',
@@ -179,9 +179,9 @@ export const assessmentQuestions: AssessmentQuestion[] = [
       { label: 'We do — Bring-Your-Own-Key with a KMS we control', points: 3 },
     ],
     eurobaseCovers:
-      'Eurobase Vault today uses per-project AES-256-GCM keys derived from a platform master key, held on EU-owned infrastructure (Scaleway, France); Eurobase can derive them, so this is not customer-held keys. Full BYOK against a customer-controlled Scaleway Key Manager key is on the roadmap for Team / Legal Team customers with strict regulator-mandated key sovereignty — see the SOC 2 / Legal Team documentation for the current shape and the roadmap.',
-    learnMoreHref: '/security#de-legaltech',
-    learnMoreLabel: 'Legal Team tier',
+      'Eurobase Vault today uses per-project AES-256-GCM keys derived from a platform master key, held on EU-owned infrastructure (Scaleway, France); Eurobase can derive them, so this is not customer-held keys. Full BYOK against a customer-controlled Scaleway Key Manager key is on the roadmap for Team customers with strict regulator-mandated key sovereignty.',
+    learnMoreHref: '/security',
+    learnMoreLabel: 'Security overview',
   },
 ]
 

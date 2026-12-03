@@ -142,7 +142,7 @@ export const comparisons: Record<string, ComparisonData> = {
         bullets: [
           'Free tier — Supabase: 50k MAU, 500 MB DB, 1 GB storage, 5 GB bandwidth, 200 realtime, pause after 7 days idle. Eurobase: 5k MAU, 512 MB DB, 512 MB storage, 2 GB bandwidth, 50 realtime, pause after 30 days idle. Every feature included; the tighter caps trade for a longer idle window and every-tier GDPR primitives.',
           'Paid tier — Supabase Pro: $25/mo per org, usage-based over 100k MAU / 8 GB DB / 100 GB storage / 250 GB bandwidth. Eurobase Pro: €25/mo per project, fixed 100k MAU / 100 GB storage / 250 GB bandwidth / 10k realtime.',
-          'Team tier — Supabase Team: $599/mo per org (SSO, log retention). Eurobase Team: €149/mo per project (dedicated PostgreSQL 16 on 2 vCPU / 4 GB RAM / 50 GB SSD, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon). Coming soon.',
+          'Team tier — Supabase Team: $599/mo per org (SSO, log retention). Eurobase Team: €149/mo per project, or €199/mo with high availability coming soon (dedicated PostgreSQL 16 on 2 vCPU / 4 GB RAM / 50 GB SSD, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon). Coming soon.',
           'Billing entity — Supabase: Supabase Inc. (Delaware). Eurobase: Eurobase OÜ (Estonia). Some EU procurement teams treat this as a hard requirement for VAT-reverse-charge simplicity.',
         ],
         paragraphs: [
@@ -152,7 +152,7 @@ export const comparisons: Record<string, ComparisonData> = {
     ],
     rows: [
       { feature: 'Database', eurobase: 'PostgreSQL 16 (managed, Scaleway RDB)', competitor: 'PostgreSQL (managed)' },
-      { feature: 'Direct Postgres connection', eurobase: 'Team & Legal Team tiers (invite-only beta today) — dedicated Postgres with a rotatable postgres:// URL for Payload, Prisma, Drizzle, Directus, psql. SDK/REST-only on Free & Pro (shared cluster).', competitor: 'All tiers — shared or dedicated Postgres URL exposed by default' },
+      { feature: 'Direct Postgres connection', eurobase: 'Team tier (invite-only beta today; Pro+ coming soon) — dedicated Postgres with a rotatable postgres:// URL for Payload, Prisma, Drizzle, Directus, psql. SDK/REST-only on Free & Pro (shared cluster).', competitor: 'All tiers — shared or dedicated Postgres URL exposed by default' },
       { feature: 'Infrastructure', eurobase: 'Scaleway, France (EU-owned)', competitor: 'AWS (US-owned)', highlight: true },
       { feature: 'Corporate parent', eurobase: 'Estonian OÜ', competitor: 'US corporation (Delaware)', highlight: true },
       { feature: 'CLOUD Act exposure', eurobase: 'None', competitor: 'Yes — US jurisdiction applies globally', highlight: true },
@@ -168,7 +168,7 @@ export const comparisons: Record<string, ComparisonData> = {
       // Supabase — the differentiator is the days count and the
       // sub-second wake path, not the presence/absence of pause.
       { feature: 'Free-tier idle pause', eurobase: 'After 30 days idle; single request wakes it (~30 s). Never on Pro.', competitor: 'After 7 days idle. Never on Pro.', highlight: true },
-      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Team tier €149/mo (dedicated Postgres) coming soon.', competitor: '$25/mo per organization (Pro) + usage-based overages', highlight: true },
+      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Team tier €149/mo per project (dedicated Postgres), €199/mo with high availability, coming soon.', competitor: '$25/mo per organization (Pro) + usage-based overages', highlight: true },
       { feature: 'Cron jobs', eurobase: 'Built-in scheduler with execution log', competitor: 'pg_cron extension' },
       { feature: 'Webhooks', eurobase: 'Built-in with HMAC signing + retries', competitor: 'Database webhooks (newer)' },
       { feature: 'CLI', eurobase: '50+ commands (projects, DB, storage, vault, functions, migrations, cron, webhooks)', competitor: 'CLI available' },
@@ -216,7 +216,7 @@ export const comparisons: Record<string, ComparisonData> = {
       {
         question: 'How much does Supabase cost compared to Eurobase?',
         answer:
-          'Supabase Pro is $25/mo per organization with usage-based overages on database size, storage, and bandwidth. Eurobase Pro is €25/mo per project with fixed Pro-tier caps (100k MAU, 100 GB storage, 250 GB bandwidth, 10k realtime connections). Supabase Team is $599/mo per org; Eurobase Team is €149/mo per project (coming soon, includes dedicated Postgres + SSO + RBAC). The Free tier compares roughly: Supabase 50k MAU / 500 MB DB with 7-day pause; Eurobase 5k MAU / 512 MB DB with 30-day pause plus every-tier GDPR primitives included free.',
+          'Supabase Pro is $25/mo per organization with usage-based overages on database size, storage, and bandwidth. Eurobase Pro is €25/mo per project with fixed Pro-tier caps (100k MAU, 100 GB storage, 250 GB bandwidth, 10k realtime connections). Supabase Team is $599/mo per org; Eurobase Team is €149/mo per project, or €199/mo with high availability (coming soon, includes dedicated Postgres + SSO + RBAC). The Free tier compares roughly: Supabase 50k MAU / 500 MB DB with 7-day pause; Eurobase 5k MAU / 512 MB DB with 30-day pause plus every-tier GDPR primitives included free.',
       },
       {
         question: 'Can I migrate from Supabase to Eurobase?',
@@ -328,7 +328,7 @@ export const comparisons: Record<string, ComparisonData> = {
         bullets: [
           'Free tier — Firebase Spark: 50k Firestore reads/day, 20k writes/day, 1 GB storage, 10 GB bandwidth. Eurobase: 5k MAU, 512 MB DB, 512 MB storage, 2 GB bandwidth, 50 realtime, every-tier GDPR primitives included.',
           'Paid tier — Firebase Blaze: pay-per-read/write/storage/bandwidth/invocation, no fixed base. Eurobase Pro: €25/mo per project, fixed 100k MAU / 100 GB storage / 250 GB bandwidth / 10k realtime.',
-          'Team / enterprise — Firebase: no fixed enterprise tier; you scale via GCP support contracts. Eurobase Team: €149/mo per project (dedicated PostgreSQL 16 on 2 vCPU / 4 GB RAM / 50 GB SSD, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon). Coming soon.',
+          'Team / enterprise — Firebase: no fixed enterprise tier; you scale via GCP support contracts. Eurobase Team: €149/mo per project, or €199/mo with high availability coming soon (dedicated PostgreSQL 16 on 2 vCPU / 4 GB RAM / 50 GB SSD, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon). Coming soon.',
           'Billing entity — Firebase: Google Ireland Limited or Google LLC depending on region. Eurobase: Eurobase OÜ (Estonia). Some EU procurement teams treat this as a hard requirement for VAT-reverse-charge simplicity.',
         ],
         paragraphs: [
@@ -353,7 +353,7 @@ export const comparisons: Record<string, ComparisonData> = {
     rows: [
       { feature: 'Database', eurobase: 'PostgreSQL 16 (managed, Scaleway RDB)', competitor: 'Firestore (NoSQL, document)', highlight: true },
       { feature: 'Query Language', eurobase: 'Standard SQL + SDK', competitor: 'Proprietary Firestore SDK only', highlight: true },
-      { feature: 'Direct Postgres connection', eurobase: 'Team & Legal Team tiers (invite-only beta today) — dedicated Postgres with a rotatable postgres:// URL for Payload, Prisma, Drizzle, Directus, psql', competitor: 'No direct DB access — Firestore SDK only', highlight: true },
+      { feature: 'Direct Postgres connection', eurobase: 'Team tier (invite-only beta today; Pro+ coming soon) — dedicated Postgres with a rotatable postgres:// URL for Payload, Prisma, Drizzle, Directus, psql', competitor: 'No direct DB access — Firestore SDK only', highlight: true },
       { feature: 'Infrastructure', eurobase: 'Scaleway, France (EU-owned)', competitor: 'Google Cloud (US-owned)', highlight: true },
       { feature: 'Corporate parent', eurobase: 'Estonian OÜ', competitor: 'US corporation (Google LLC, Delaware)', highlight: true },
       { feature: 'CLOUD Act exposure', eurobase: 'None', competitor: 'Yes — US jurisdiction applies globally', highlight: true },
@@ -461,7 +461,7 @@ export const comparisons: Record<string, ComparisonData> = {
           'Multi-record transactions — Appwrite: multi-record ACID Transactions API (since 1.8, Oct 2025). Eurobase: BEGIN/COMMIT across any tables, plus serialisable isolation.',
           'Advanced Postgres — Appwrite: not exposed (CTEs, window functions, extensions live outside the SDK surface). Eurobase: full Postgres surface including pgvector on Team-tier.',
           'Ecosystem — Appwrite: platform-specific SDKs and a growing tool list. Eurobase: every Postgres-native tool works (Metabase, dbt, Grafana, PostgREST, psql).',
-          'Direct DB access — Appwrite: not exposed on Cloud (SDK/REST only). Eurobase: Team & Legal Team tiers ship a rotatable postgres:// URL for Prisma / Drizzle / Payload / Directus; SDK/REST-only on Free & Pro.',
+          'Direct DB access — Appwrite: not exposed on Cloud (SDK/REST only). Eurobase: the Team tier ships a rotatable postgres:// URL for Prisma / Drizzle / Payload / Directus (Pro+ coming soon); SDK/REST-only on Free & Pro.',
         ],
       },
       {
@@ -514,14 +514,14 @@ export const comparisons: Record<string, ComparisonData> = {
           'Self-hosted — Appwrite: BSD-3-Clause, run it yourself (Docker Compose, MariaDB + Redis + optional components). Eurobase: source is public on GitHub under BUSL-1.1 with an Additional Use Grant permitting self-hosting for your own apps and internal tools (backend converts to Apache 2.0 four years after each commit; SDK + MCP server are MIT). We do not offer a supported self-host distribution today, but the code is not a black box.',
           'Free tier — Appwrite Cloud: generous limits (250 concurrent realtime connections, 5 GB bandwidth) alongside functions, storage, and MAU caps. Eurobase: 5k MAU, 512 MB DB, 512 MB storage, 2 GB bandwidth, 50 realtime connections, pause after 30 days idle.',
           'Paid tier — Appwrite Pro: $25/mo per project with usage-based overages. Eurobase Pro: €25/mo per project with fixed caps (100k MAU, 100 GB storage, 250 GB bandwidth, 10k realtime).',
-          'Enterprise / Team tier — Appwrite Scale is a custom-priced tier for higher usage and support. Eurobase Team: €149/mo per project (dedicated Postgres, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon — invite-only beta today).',
+          'Enterprise / Team tier — Appwrite Scale is a custom-priced tier for higher usage and support. Eurobase Team: €149/mo per project, or €199/mo with high availability coming soon (dedicated Postgres, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon — invite-only beta today).',
           'Billing entity — Appwrite Cloud: Appwrite Code Ltd (Israel). Eurobase: Eurobase OÜ (Estonia). Both count per project post-Sep 2025.',
         ],
       },
     ],
     rows: [
       { feature: 'Data model', eurobase: 'PostgreSQL (tables, joins, transactions, SQL, JSONB when a row wants document shape)', competitor: 'Collections (documents) + TablesDB (relational rows/columns) — dual surface as of 2025', highlight: true },
-      { feature: 'Direct database access', eurobase: 'Team & Legal Team tiers — rotatable postgres:// URL for Prisma, Drizzle, Payload, Directus, psql. Not exposed on Free/Pro (shared cluster).', competitor: 'Not exposed — access via SDK / REST only', highlight: true },
+      { feature: 'Direct database access', eurobase: 'Team tier (Pro+ coming soon) — rotatable postgres:// URL for Prisma, Drizzle, Payload, Directus, psql. Not exposed on Free/Pro (shared cluster).', competitor: 'Not exposed — access via SDK / REST only', highlight: true },
       { feature: 'Infrastructure (managed)', eurobase: 'Scaleway, France (EU-owned)', competitor: 'AWS eu-central-1 (US-owned, Frankfurt region)', highlight: true },
       { feature: 'Self-hosted option', eurobase: 'Source public on GitHub (BUSL-1.1, Additional Use Grant permits own-app / internal-tool self-hosting; auto-converts to Apache 2.0 after 4y). No supported self-host distribution yet.', competitor: 'BSD-3-Clause, Docker Compose (MariaDB + Redis + optional components)' },
       { feature: 'Corporate parent (managed)', eurobase: 'Estonian OÜ (EU member state)', competitor: 'Appwrite Code Ltd (Tel Aviv, Israel — EU adequacy decision applies); AWS = Delaware corporation', highlight: true },
@@ -531,10 +531,10 @@ export const comparisons: Record<string, ComparisonData> = {
       { feature: 'Row / document permissions', eurobase: 'PostgreSQL RLS with preset shapes (owner_access, service_only, read_only, …)', competitor: 'Per-document permissions (read / write / update / delete)' },
       { feature: 'Realtime', eurobase: 'WebSocket subscriptions on Postgres changes with row-filter', competitor: 'WebSocket subscriptions on collection events' },
       { feature: 'Edge functions', eurobase: 'Deno runtime, hosted in France (fr-par)', competitor: 'Functions runtime, hosted on AWS' },
-      { feature: 'First-party mobile SDKs', eurobase: 'JS/TS today (Flutter / React Native / native iOS / native Android can call the REST endpoints; direct postgres:// wire access is Team/Legal Team only and not intended for mobile clients).', competitor: 'Flutter, React Native, Android, iOS, Apple platforms — first-class', highlight: true },
+      { feature: 'First-party mobile SDKs', eurobase: 'JS/TS today (Flutter / React Native / native iOS / native Android can call the REST endpoints; direct postgres:// wire access is Team only today and not intended for mobile clients).', competitor: 'Flutter, React Native, Android, iOS, Apple platforms — first-class', highlight: true },
       { feature: 'Vault / Secrets', eurobase: 'AES-256-GCM, per-tenant key, built-in with audit log', competitor: 'Environment variables per function' },
       { feature: 'Free-tier idle pause', eurobase: 'After 30 days idle; single request wakes it (~30 s). Never on Pro.', competitor: 'No idle pause on Appwrite Cloud Free — different constraint model (usage caps).' },
-      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Team €149/mo (dedicated Postgres, invite-only beta today).', competitor: '$25/mo per project (Pro, post-Sep 2025) + usage-based overages. Scale is custom-priced.', highlight: true },
+      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Team €149/mo per project (dedicated Postgres, invite-only beta today); €199/mo with high availability coming soon.', competitor: '$25/mo per project (Pro, post-Sep 2025) + usage-based overages. Scale is custom-priced.', highlight: true },
       { feature: 'Cron jobs', eurobase: 'Built-in scheduler with execution log', competitor: 'Function schedules (cron expression on functions)' },
       { feature: 'Webhooks', eurobase: 'Built-in with HMAC signing + retries', competitor: 'Webhooks for events on collections + auth' },
       { feature: 'CLI', eurobase: '50+ commands (projects, DB, storage, vault, functions, migrations, cron, webhooks)', competitor: 'CLI available' },
@@ -575,7 +575,7 @@ export const comparisons: Record<string, ComparisonData> = {
       {
         question: 'Does Eurobase have Flutter or React Native SDKs like Appwrite?',
         answer:
-          'Not first-party today — JavaScript/TypeScript is the primary Eurobase SDK. Flutter and React Native apps use Eurobase via the REST endpoints and, for direct Postgres access on Team/Legal Team, via any Postgres client library. Appwrite has invested heavily in Flutter and native-mobile SDKs, and if that developer experience is the top decision factor, that is a legitimate reason to prefer Appwrite. If SQL and EU-owned infrastructure are the top factors, Eurobase is the correct trade-off.',
+          'Not first-party today — JavaScript/TypeScript is the primary Eurobase SDK. Flutter and React Native apps use Eurobase via the REST endpoints and, for direct Postgres access on Team, via any Postgres client library. Appwrite has invested heavily in Flutter and native-mobile SDKs, and if that developer experience is the top decision factor, that is a legitimate reason to prefer Appwrite. If SQL and EU-owned infrastructure are the top factors, Eurobase is the correct trade-off.',
       },
       {
         question: 'Can I migrate from Appwrite to Eurobase?',
@@ -801,7 +801,7 @@ export const comparisons: Record<string, ComparisonData> = {
           'Consumer SaaS, US-first, EU users welcome — Supabase DPA + SCCs + EU region is typically enough. Ship it.',
           'B2B SaaS selling to European SMBs, no regulated data — same as above, usually.',
           'Health/legal/fintech/defence/gov-tech — the DPO usually flags "EU parent" as a hard requirement, and no DPA closes the CLOUD Act vector. Eurobase or an EU-parent alternative is the honest recommendation.',
-          'German legal-tech (Kanzlei, RA-Micro adjacent) — §203 StGB, §43e BRAO, §257 HGB, §147 AO all layer sectoral requirements that go beyond GDPR. Eurobase Legal Team tier is in closed beta specifically for this segment.',
+          'German legal-tech (Kanzlei, RA-Micro adjacent) — §203 StGB, §43e BRAO, §257 HGB, §147 AO all layer sectoral requirements that go beyond GDPR. Neither a DPA nor EU hosting alone covers these; check each one with every vendor, including us.',
         ],
       },
     ],
