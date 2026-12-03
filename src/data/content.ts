@@ -390,7 +390,7 @@ export const howItWorks = {
 
 export const pricing = {
   headline: 'Free to start, predictable as you grow',
-  description: 'Free for personal projects, learning, and development. €25/mo per project for commercial use. Pro+ with your own dedicated Postgres is coming soon. Team tier for the SMB stack. No surprises, no bait-and-switch.',
+  description: 'Free for personal projects, learning, and development. €25/mo per project for commercial use. €49/mo for Pro+ with your own dedicated Postgres. Team tier for the SMB stack. No surprises, no bait-and-switch.',
   tiers: [
     {
       name: 'Free',
@@ -406,15 +406,12 @@ export const pricing = {
       icon: '\u26A1',
       highlighted: true,
     },
-    // Pro+ is announced, not purchasable yet (euroback#1057). Quotas are
-    // not final, so the copy names only the locked decisions.
     {
       name: 'Pro+',
       price: '€49/mo',
-      description: 'Everything in Pro, on your own dedicated Postgres (2 vCPU / 2 GB RAM, France) instead of the shared cluster. Direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups + on-demand snapshots, and self-serve Postgres extensions from a supported list (pgvector, PostGIS and more). Priced per project. For production apps that need their own database, without the SSO and organisation features of Team.',
+      description: 'Everything in Pro, on your own dedicated Postgres (2 vCPU / 2 GB RAM, France) instead of the shared cluster. Direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, plus daily backups + on-demand snapshots. Self-serve Postgres extensions from a supported list (pgvector, PostGIS and more) coming soon. Priced per project. For production apps that need their own database, without the SSO and organisation features of Team.',
       icon: '\uD83D\uDDC4\uFE0F',
       highlighted: false,
-      comingSoon: true,
     },
     {
       name: 'Team',
@@ -461,8 +458,8 @@ export const pricing = {
       {
         title: 'Dedicated database',
         rows: [
-          { feature: 'Dedicated Postgres (direct DATABASE_URL)', values: [undefined, undefined, 'Coming soon', 'Invite-only beta'] },
-          { feature: 'Daily backups + on-demand snapshots', values: [undefined, undefined, 'Coming soon', '7-day retention'] },
+          { feature: 'Dedicated Postgres (direct DATABASE_URL)', values: [undefined, undefined, '\u2713', 'Invite-only beta'] },
+          { feature: 'Daily backups + on-demand snapshots', values: [undefined, undefined, '\u2713', '7-day retention'] },
           { feature: 'High availability (standby with automatic failover)', values: [undefined, undefined, undefined, 'Coming soon (€199/mo)'] },
           { feature: 'Self-serve Postgres extensions (supported list: pgvector, PostGIS, \u2026)', values: [undefined, undefined, 'Coming soon', 'Coming soon'] },
         ],

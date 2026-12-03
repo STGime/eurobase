@@ -56,7 +56,7 @@ export const comparisons: Record<string, ComparisonData> = {
     heroHeadline: 'Eurobase vs Supabase: the EU-sovereign Supabase alternative',
     heroSubheadline: 'Supabase EU region is not GDPR-safe — US-owned means CLOUD Act reach. Eurobase: same PostgreSQL, same DX, EU company, hosted in France, GDPR-native. Migrate off Supabase in an afternoon. €25/mo per project once you go live.',
     metaTitle: 'Supabase EU alternative — Eurobase (Scaleway, France, GDPR-native)',
-    metaDescription: 'Supabase EU alternative: Postgres, auth, storage and realtime, EU-owned and hosted in France. Free, €25/mo Pro; Pro+ with dedicated Postgres coming soon.',
+    metaDescription: 'Supabase EU alternative: Postgres, auth, storage and realtime, EU-owned and hosted in France. Free, €25/mo Pro, €49/mo Pro+ with dedicated Postgres.',
     sections: [
       {
         title: 'Same foundation, different jurisdiction',
@@ -152,7 +152,7 @@ export const comparisons: Record<string, ComparisonData> = {
     ],
     rows: [
       { feature: 'Database', eurobase: 'PostgreSQL 16 (managed, Scaleway RDB)', competitor: 'PostgreSQL (managed)' },
-      { feature: 'Direct Postgres connection', eurobase: 'Team tier (invite-only beta today; Pro+ coming soon) — dedicated Postgres with a rotatable postgres:// URL for Payload, Prisma, Drizzle, Directus, psql. SDK/REST-only on Free & Pro (shared cluster).', competitor: 'All tiers — shared or dedicated Postgres URL exposed by default' },
+      { feature: 'Direct Postgres connection', eurobase: 'Pro+ (€49/mo) and Team (invite-only beta today) — dedicated Postgres with a rotatable postgres:// URL for Payload, Prisma, Drizzle, Directus, psql. SDK/REST-only on Free & Pro (shared cluster).', competitor: 'All tiers — shared or dedicated Postgres URL exposed by default' },
       { feature: 'Infrastructure', eurobase: 'Scaleway, France (EU-owned)', competitor: 'AWS (US-owned)', highlight: true },
       { feature: 'Corporate parent', eurobase: 'Estonian OÜ', competitor: 'US corporation (Delaware)', highlight: true },
       { feature: 'CLOUD Act exposure', eurobase: 'None', competitor: 'Yes — US jurisdiction applies globally', highlight: true },
@@ -168,7 +168,7 @@ export const comparisons: Record<string, ComparisonData> = {
       // Supabase — the differentiator is the days count and the
       // sub-second wake path, not the presence/absence of pause.
       { feature: 'Free-tier idle pause', eurobase: 'After 30 days idle; single request wakes it (~30 s). Never on Pro.', competitor: 'After 7 days idle. Never on Pro.', highlight: true },
-      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €49/mo per project (dedicated Postgres) coming soon. Team tier €149/mo per project (dedicated Postgres), €199/mo with high availability, coming soon.', competitor: '$25/mo per organization (Pro) + usage-based overages', highlight: true },
+      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €49/mo per project (dedicated Postgres). Team tier €149/mo per project (dedicated Postgres), €199/mo with high availability, coming soon.', competitor: '$25/mo per organization (Pro) + usage-based overages', highlight: true },
       { feature: 'Cron jobs', eurobase: 'Built-in scheduler with execution log', competitor: 'pg_cron extension' },
       { feature: 'Webhooks', eurobase: 'Built-in with HMAC signing + retries', competitor: 'Database webhooks (newer)' },
       { feature: 'CLI', eurobase: '50+ commands (projects, DB, storage, vault, functions, migrations, cron, webhooks)', competitor: 'CLI available' },
@@ -243,7 +243,7 @@ export const comparisons: Record<string, ComparisonData> = {
     heroHeadline: 'Eurobase vs Firebase: the EU-sovereign SQL alternative',
     heroSubheadline: 'Firebase EU region is not GDPR-safe — Google-owned means CLOUD Act reach. Eurobase: SQL instead of NoSQL, open standards instead of lock-in, Scaleway (France) instead of Google Cloud, EU company. Migrate off Firebase in an afternoon. €25/mo per project once you go live.',
     metaTitle: 'Firebase EU alternative — Eurobase (Postgres, Scaleway, GDPR-native)',
-    metaDescription: 'Firebase EU alternative: Postgres, auth, storage and realtime, EU-owned and hosted in France. Free, €25/mo Pro; Pro+ with dedicated Postgres coming soon.',
+    metaDescription: 'Firebase EU alternative: Postgres, auth, storage and realtime, EU-owned and hosted in France. Free, €25/mo Pro, €49/mo Pro+ with dedicated Postgres.',
     sections: [
       {
         title: 'Same job, different architecture',
@@ -353,7 +353,7 @@ export const comparisons: Record<string, ComparisonData> = {
     rows: [
       { feature: 'Database', eurobase: 'PostgreSQL 16 (managed, Scaleway RDB)', competitor: 'Firestore (NoSQL, document)', highlight: true },
       { feature: 'Query Language', eurobase: 'Standard SQL + SDK', competitor: 'Proprietary Firestore SDK only', highlight: true },
-      { feature: 'Direct Postgres connection', eurobase: 'Team tier (invite-only beta today; Pro+ coming soon) — dedicated Postgres with a rotatable postgres:// URL for Payload, Prisma, Drizzle, Directus, psql', competitor: 'No direct DB access — Firestore SDK only', highlight: true },
+      { feature: 'Direct Postgres connection', eurobase: 'Pro+ (€49/mo) and Team (invite-only beta today) — dedicated Postgres with a rotatable postgres:// URL for Payload, Prisma, Drizzle, Directus, psql', competitor: 'No direct DB access — Firestore SDK only', highlight: true },
       { feature: 'Infrastructure', eurobase: 'Scaleway, France (EU-owned)', competitor: 'Google Cloud (US-owned)', highlight: true },
       { feature: 'Corporate parent', eurobase: 'Estonian OÜ', competitor: 'US corporation (Google LLC, Delaware)', highlight: true },
       { feature: 'CLOUD Act exposure', eurobase: 'None', competitor: 'Yes — US jurisdiction applies globally', highlight: true },
@@ -435,7 +435,7 @@ export const comparisons: Record<string, ComparisonData> = {
     heroHeadline: 'Eurobase vs Appwrite: PostgreSQL vs collections, EU-owned infra vs Appwrite Cloud on AWS',
     heroSubheadline: 'Same open-source spirit, different data model and different infrastructure — Postgres on Scaleway (France) instead of collections on AWS, GDPR-native primitives in every project, €25/mo per project once you go live.',
     metaTitle: 'Appwrite EU alternative — Eurobase (Postgres, Scaleway France, GDPR-native)',
-    metaDescription: 'Appwrite EU alternative: real SQL on Postgres, EU-owned and hosted in France, not AWS. Free, €25/mo Pro; Pro+ with dedicated Postgres coming soon.',
+    metaDescription: 'Appwrite EU alternative: real SQL on Postgres, EU-owned and hosted in France, not AWS. Free, €25/mo Pro, €49/mo Pro+ with dedicated Postgres.',
     sections: [
       {
         title: 'Two open-ish, developer-first stacks — two very different jurisdictional shapes',
@@ -453,7 +453,7 @@ export const comparisons: Record<string, ComparisonData> = {
         paragraphs: [
           'Appwrite gives you both worlds now: the document metaphor for hierarchical data (Collections) and the relational metaphor for classic joined-tables workloads (TablesDB). The multi-record Transactions API removes the previous "single-document only" constraint. For a lot of app shapes this is genuinely convenient.',
           'PostgreSQL is still a better fit when you need the depth of the mature Postgres surface — window functions with frames, CTEs, materialised views, generated columns, GIN/GiST/BRIN indexes on JSONB, foreign-key cascades with deferrable constraints, serialisable isolation, listen/notify, extensions (pgcrypto, pg_trgm, PostGIS, pgvector on Team-tier). It is also where the majority of open-source data tooling lives natively: Metabase, Superset, dbt, Grafana, PostgREST, Hasura, Directus all speak Postgres without an export step.',
-          'The concrete question is whether the additional Postgres depth is load-bearing for your product. If you use CTEs and window functions in analytics queries, if you rely on Postgres-native tooling in your data pipeline, or if a Team-tier customer wants direct psql/postgres:// access for Prisma/Drizzle/Payload/Directus, Eurobase\'s Postgres-first surface is the right fit. If TablesDB\'s relational shape covers your needs and you value the Flutter-first SDK story, Appwrite is a reasonable pick — and the sovereignty conversation reduces to the AWS-underneath-Cloud question.',
+          'The concrete question is whether the additional Postgres depth is load-bearing for your product. If you use CTEs and window functions in analytics queries, if you rely on Postgres-native tooling in your data pipeline, or if a Pro+ or Team customer wants direct psql/postgres:// access for Prisma/Drizzle/Payload/Directus, Eurobase\'s Postgres-first surface is the right fit. If TablesDB\'s relational shape covers your needs and you value the Flutter-first SDK story, Appwrite is a reasonable pick — and the sovereignty conversation reduces to the AWS-underneath-Cloud question.',
         ],
         bullets: [
           'Data model — Appwrite: Collections (documents) + TablesDB (relational rows/columns). Eurobase: PostgreSQL tables, JSONB when you want document-shape inside a row.',
@@ -461,7 +461,7 @@ export const comparisons: Record<string, ComparisonData> = {
           'Multi-record transactions — Appwrite: multi-record ACID Transactions API (since 1.8, Oct 2025). Eurobase: BEGIN/COMMIT across any tables, plus serialisable isolation.',
           'Advanced Postgres — Appwrite: not exposed (CTEs, window functions, extensions live outside the SDK surface). Eurobase: full Postgres surface including pgvector on Team-tier.',
           'Ecosystem — Appwrite: platform-specific SDKs and a growing tool list. Eurobase: every Postgres-native tool works (Metabase, dbt, Grafana, PostgREST, psql).',
-          'Direct DB access — Appwrite: not exposed on Cloud (SDK/REST only). Eurobase: the Team tier ships a rotatable postgres:// URL for Prisma / Drizzle / Payload / Directus (Pro+ coming soon); SDK/REST-only on Free & Pro.',
+          'Direct DB access — Appwrite: not exposed on Cloud (SDK/REST only). Eurobase: Pro+ and Team ship a rotatable postgres:// URL for Prisma / Drizzle / Payload / Directus; SDK/REST-only on Free & Pro.',
         ],
       },
       {
@@ -521,7 +521,7 @@ export const comparisons: Record<string, ComparisonData> = {
     ],
     rows: [
       { feature: 'Data model', eurobase: 'PostgreSQL (tables, joins, transactions, SQL, JSONB when a row wants document shape)', competitor: 'Collections (documents) + TablesDB (relational rows/columns) — dual surface as of 2025', highlight: true },
-      { feature: 'Direct database access', eurobase: 'Team tier (Pro+ coming soon) — rotatable postgres:// URL for Prisma, Drizzle, Payload, Directus, psql. Not exposed on Free/Pro (shared cluster).', competitor: 'Not exposed — access via SDK / REST only', highlight: true },
+      { feature: 'Direct database access', eurobase: 'Pro+ and Team — rotatable postgres:// URL for Prisma, Drizzle, Payload, Directus, psql. Not exposed on Free/Pro (shared cluster).', competitor: 'Not exposed — access via SDK / REST only', highlight: true },
       { feature: 'Infrastructure (managed)', eurobase: 'Scaleway, France (EU-owned)', competitor: 'AWS eu-central-1 (US-owned, Frankfurt region)', highlight: true },
       { feature: 'Self-hosted option', eurobase: 'Source public on GitHub (BUSL-1.1, Additional Use Grant permits own-app / internal-tool self-hosting; auto-converts to Apache 2.0 after 4y). No supported self-host distribution yet.', competitor: 'BSD-3-Clause, Docker Compose (MariaDB + Redis + optional components)' },
       { feature: 'Corporate parent (managed)', eurobase: 'Estonian OÜ (EU member state)', competitor: 'Appwrite Code Ltd (Tel Aviv, Israel — EU adequacy decision applies); AWS = Delaware corporation', highlight: true },
@@ -531,10 +531,10 @@ export const comparisons: Record<string, ComparisonData> = {
       { feature: 'Row / document permissions', eurobase: 'PostgreSQL RLS with preset shapes (owner_access, service_only, read_only, …)', competitor: 'Per-document permissions (read / write / update / delete)' },
       { feature: 'Realtime', eurobase: 'WebSocket subscriptions on Postgres changes with row-filter', competitor: 'WebSocket subscriptions on collection events' },
       { feature: 'Edge functions', eurobase: 'Deno runtime, hosted in France (fr-par)', competitor: 'Functions runtime, hosted on AWS' },
-      { feature: 'First-party mobile SDKs', eurobase: 'JS/TS today (Flutter / React Native / native iOS / native Android can call the REST endpoints; direct postgres:// wire access is Team only today and not intended for mobile clients).', competitor: 'Flutter, React Native, Android, iOS, Apple platforms — first-class', highlight: true },
+      { feature: 'First-party mobile SDKs', eurobase: 'JS/TS today (Flutter / React Native / native iOS / native Android can call the REST endpoints; direct postgres:// wire access is Pro+ and Team only and not intended for mobile clients).', competitor: 'Flutter, React Native, Android, iOS, Apple platforms — first-class', highlight: true },
       { feature: 'Vault / Secrets', eurobase: 'AES-256-GCM, per-tenant key, built-in with audit log', competitor: 'Environment variables per function' },
       { feature: 'Free-tier idle pause', eurobase: 'After 30 days idle; single request wakes it (~30 s). Never on Pro.', competitor: 'No idle pause on Appwrite Cloud Free — different constraint model (usage caps).' },
-      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €49/mo per project (dedicated Postgres) coming soon. Team €149/mo per project (dedicated Postgres, invite-only beta today); €199/mo with high availability coming soon.', competitor: '$25/mo per project (Pro, post-Sep 2025) + usage-based overages. Scale is custom-priced.', highlight: true },
+      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €49/mo per project (dedicated Postgres). Team €149/mo per project (dedicated Postgres, invite-only beta today); €199/mo with high availability coming soon.', competitor: '$25/mo per project (Pro, post-Sep 2025) + usage-based overages. Scale is custom-priced.', highlight: true },
       { feature: 'Cron jobs', eurobase: 'Built-in scheduler with execution log', competitor: 'Function schedules (cron expression on functions)' },
       { feature: 'Webhooks', eurobase: 'Built-in with HMAC signing + retries', competitor: 'Webhooks for events on collections + auth' },
       { feature: 'CLI', eurobase: '50+ commands (projects, DB, storage, vault, functions, migrations, cron, webhooks)', competitor: 'CLI available' },
@@ -575,7 +575,7 @@ export const comparisons: Record<string, ComparisonData> = {
       {
         question: 'Does Eurobase have Flutter or React Native SDKs like Appwrite?',
         answer:
-          'Not first-party today — JavaScript/TypeScript is the primary Eurobase SDK. Flutter and React Native apps use Eurobase via the REST endpoints and, for direct Postgres access on Team, via any Postgres client library. Appwrite has invested heavily in Flutter and native-mobile SDKs, and if that developer experience is the top decision factor, that is a legitimate reason to prefer Appwrite. If SQL and EU-owned infrastructure are the top factors, Eurobase is the correct trade-off.',
+          'Not first-party today — JavaScript/TypeScript is the primary Eurobase SDK. Flutter and React Native apps use Eurobase via the REST endpoints and, for direct Postgres access on Pro+ and Team, via any Postgres client library. Appwrite has invested heavily in Flutter and native-mobile SDKs, and if that developer experience is the top decision factor, that is a legitimate reason to prefer Appwrite. If SQL and EU-owned infrastructure are the top factors, Eurobase is the correct trade-off.',
       },
       {
         question: 'Can I migrate from Appwrite to Eurobase?',

@@ -147,14 +147,14 @@ export const faq: FaqEntry[] = [
     category: 'Product & pricing',
     question: 'How much does Eurobase cost?',
     answer:
-      'Free for personal projects, learning, and development — non-commercial use only (5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections, every feature). €25/mo per project on Pro for commercial use (100,000 MAU, 100 GB storage, 250 GB bandwidth, 10,000 realtime cxns, BYO SMTP, quota alerts, never pauses). Pro+ with a dedicated Postgres (2 vCPU / 2 GB RAM), direct database URL and self-serve extensions is coming soon at €49/mo per project. A Team tier with dedicated Postgres per project is €149/mo per project, or €199/mo with high availability (coming soon).',
+      'Free for personal projects, learning, and development — non-commercial use only (5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections, every feature). €25/mo per project on Pro for commercial use (100,000 MAU, 100 GB storage, 250 GB bandwidth, 10,000 realtime cxns, BYO SMTP, quota alerts, never pauses). Pro+ with a dedicated Postgres (2 vCPU / 2 GB RAM) and direct database URL is €49/mo per project; self-serve extensions are coming soon. A Team tier with dedicated Postgres per project is €149/mo per project, or €199/mo with high availability (coming soon).',
   },
   {
     id: 'dedicated-postgres',
     category: 'Product & pricing',
     question: 'Can I get my own dedicated Postgres database on Eurobase?',
     answer:
-      'Yes, on two plans. Pro+ (coming soon, €49/mo per project) runs your project on its own Postgres instance (2 vCPU / 2 GB RAM, France) with a direct <code class="text-amber-ink">DATABASE_URL</code> for Prisma, Drizzle, Payload, Directus and psql, daily backups, on-demand snapshots and self-serve extensions from a supported list. Team (€149/mo per project, invite-only today) has a larger instance (2 vCPU / 4 GB RAM), SSO and organisations, with a high-availability option at €199/mo coming soon. Free and Pro projects share a Postgres cluster.',
+      'Yes, on two plans. Pro+ (€49/mo per project) runs your project on its own Postgres instance (2 vCPU / 2 GB RAM, France) with a direct <code class="text-amber-ink">DATABASE_URL</code> for Prisma, Drizzle, Payload, Directus and psql, daily backups and on-demand snapshots. Self-serve extensions from a supported list are coming soon. Team (€149/mo per project, invite-only today) has a larger instance (2 vCPU / 4 GB RAM), SSO and organisations, with a high-availability option at €199/mo coming soon. Free and Pro projects share a Postgres cluster.',
   },
   {
     id: 'free-tier-noncommercial',
@@ -210,7 +210,7 @@ export const faq: FaqEntry[] = [
     category: 'Product & pricing',
     question: 'Are automatic backups included?',
     answer:
-      'Free and Pro projects share a pooled Postgres cluster (Scaleway Managed Database, France) with cluster-level snapshots (daily, 7-day retention). Restores go through support. <strong>Per-project restore-from-backup and on-demand snapshots land on the Team tier</strong> (and on Pro+, coming soon) — Team gets dedicated Postgres per project with daily scheduled backups (7-day retention) plus customer-triggered on-demand snapshots (take one before a risky migration, tag it, restore it later), and 1 self-service restore per calendar month included (from either source — either counts against the same cap). On every tier you can pull all your data out yourself at any time: the <a href="/faq#project-export" class="text-amber-ink hover:underline">compliance export</a> gives you every table as JSON or CSV in a ZIP, and <code class="text-amber-ink">eurobase db dump</code> prints the schema. Team-tier projects also get a direct <code class="text-amber-ink">DATABASE_URL</code> for a real <code class="text-amber-ink">pg_dump</code>. That reversibility is the first-line guarantee independent of us.',
+      'Free and Pro projects share a pooled Postgres cluster (Scaleway Managed Database, France) with cluster-level snapshots (daily, 7-day retention). Restores go through support. <strong>Per-project restore-from-backup and on-demand snapshots come with Pro+ and Team</strong>, which run on a dedicated Postgres. Team gets dedicated Postgres per project with daily scheduled backups (7-day retention) plus customer-triggered on-demand snapshots (take one before a risky migration, tag it, restore it later), and 1 self-service restore per calendar month included (from either source — either counts against the same cap). On every tier you can pull all your data out yourself at any time: the <a href="/faq#project-export" class="text-amber-ink hover:underline">compliance export</a> gives you every table as JSON or CSV in a ZIP, and <code class="text-amber-ink">eurobase db dump</code> prints the schema. Pro+ and Team projects also get a direct <code class="text-amber-ink">DATABASE_URL</code> for a real <code class="text-amber-ink">pg_dump</code>. That reversibility is the first-line guarantee independent of us.',
   },
   {
     id: 'overage-pricing',
@@ -268,7 +268,7 @@ export const faq: FaqEntry[] = [
     category: 'Getting started',
     question: 'How do I sign up?',
     answer:
-      'Instant signup at <a href="https://console.eurobase.app" class="text-amber-ink hover:underline">console.eurobase.app</a> — no credit card required for Free, €25/mo per project for Pro. Pro+ (€49/mo per project, dedicated Postgres) is coming soon. The Team tier is invite-only for now.',
+      'Instant signup at <a href="https://console.eurobase.app" class="text-amber-ink hover:underline">console.eurobase.app</a> — no credit card required for Free, €25/mo per project for Pro, €49/mo per project for Pro+ with a dedicated Postgres. The Team tier is invite-only for now.',
   },
   {
     id: 'sdk-languages',
