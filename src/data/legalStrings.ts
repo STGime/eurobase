@@ -127,7 +127,7 @@ export interface LegalDoc {
 export const complianceDocs = {
   dossier: [
     { label: 'BSI C5 roadmap', slug: 'bsi-c5-roadmap.md',
-      note: 'target Type-1 attestation 12 months post-launch, phase plan + assessor shortlist.' },
+      note: 'work planned for 2027; phase plan + assessor shortlist.' },
     { label: 'ISO 27001 — Statement of Applicability (draft)', slug: 'iso-27001-soa.md',
       note: '2022 Annex A control coverage, path to certificate.' },
     { label: 'BSI IT-Grundschutz self-declaration', slug: 'grundschutz-self-declaration.md',
