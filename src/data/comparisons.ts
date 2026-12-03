@@ -56,7 +56,7 @@ export const comparisons: Record<string, ComparisonData> = {
     heroHeadline: 'Eurobase vs Supabase: the EU-sovereign Supabase alternative',
     heroSubheadline: 'Supabase EU region is not GDPR-safe — US-owned means CLOUD Act reach. Eurobase: same PostgreSQL, same DX, EU company, hosted in France, GDPR-native. Migrate off Supabase in an afternoon. €25/mo per project once you go live.',
     metaTitle: 'Supabase EU alternative — Eurobase (Scaleway, France, GDPR-native)',
-    metaDescription: 'Looking for a Supabase EU alternative? Eurobase runs the same Postgres + auth + storage + realtime stack on Scaleway (France) under Estonian law — no CLOUD Act, no US corporate parent. GDPR-native DPA + DSAR + audit log in every project. Free tier, €25/mo Pro; Pro+ with dedicated Postgres coming soon. Migrate from Supabase with one CLI command.',
+    metaDescription: 'Supabase EU alternative: Postgres, auth, storage and realtime, EU-owned and hosted in France. Free, €25/mo Pro; Pro+ with dedicated Postgres coming soon.',
     sections: [
       {
         title: 'Same foundation, different jurisdiction',
@@ -243,7 +243,7 @@ export const comparisons: Record<string, ComparisonData> = {
     heroHeadline: 'Eurobase vs Firebase: the EU-sovereign SQL alternative',
     heroSubheadline: 'Firebase EU region is not GDPR-safe — Google-owned means CLOUD Act reach. Eurobase: SQL instead of NoSQL, open standards instead of lock-in, Scaleway (France) instead of Google Cloud, EU company. Migrate off Firebase in an afternoon. €25/mo per project once you go live.',
     metaTitle: 'Firebase EU alternative — Eurobase (Postgres, Scaleway, GDPR-native)',
-    metaDescription: 'Looking for a Firebase EU alternative? Eurobase runs PostgreSQL + auth + storage + realtime + edge functions on Scaleway (France) under Estonian law — no CLOUD Act, no Google Cloud dependency. GDPR-native DPA + DSAR + audit log in every project. Free tier, €25/mo Pro; Pro+ with dedicated Postgres coming soon.',
+    metaDescription: 'Firebase EU alternative: Postgres, auth, storage and realtime, EU-owned and hosted in France. Free, €25/mo Pro; Pro+ with dedicated Postgres coming soon.',
     sections: [
       {
         title: 'Same job, different architecture',
@@ -435,7 +435,7 @@ export const comparisons: Record<string, ComparisonData> = {
     heroHeadline: 'Eurobase vs Appwrite: PostgreSQL vs collections, EU-owned infra vs Appwrite Cloud on AWS',
     heroSubheadline: 'Same open-source spirit, different data model and different infrastructure — Postgres on Scaleway (France) instead of collections on AWS, GDPR-native primitives in every project, €25/mo per project once you go live.',
     metaTitle: 'Appwrite EU alternative — Eurobase (Postgres, Scaleway France, GDPR-native)',
-    metaDescription: 'Looking for an Appwrite EU alternative? Eurobase runs PostgreSQL + auth + storage + realtime + edge functions on Scaleway (France) instead of Appwrite Cloud on AWS. Real SQL instead of document collections. GDPR-native DPA + DSAR + audit log in every project. Free tier, €25/mo Pro; Pro+ with dedicated Postgres coming soon.',
+    metaDescription: 'Appwrite EU alternative: real SQL on Postgres, EU-owned and hosted in France, not AWS. Free, €25/mo Pro; Pro+ with dedicated Postgres coming soon.',
     sections: [
       {
         title: 'Two open-ish, developer-first stacks — two very different jurisdictional shapes',
