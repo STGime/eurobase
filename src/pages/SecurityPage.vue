@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { watchEffect, onBeforeUnmount } from 'vue'
-import { legalDocsBase, germanLegalTechDocs } from '@/data/legalStrings'
+import { legalDocsBase, complianceDocs } from '@/data/legalStrings'
 
 // Static page — same SEO / head-management pattern as LegalNoticePage
 // and FaqPage. Sets a per-page title, description, canonical, OG /
@@ -11,17 +11,17 @@ const SITE_ORIGIN = 'https://eurobase.app'
 // Title keeps "vulnerability disclosure" because .well-known/
 // security.txt (RFC 9116) publishes /security as the CVD policy URL
 // — dropping the phrase would leave researchers landing on a tab
-// titled "German legal-tech" with no CVD indication, and Google
+// titled "compliance" with no CVD indication, and Google
 // tends to rewrite a title back to the H1 when the two diverge.
-const PAGE_TITLE = 'Security, vulnerability disclosure & German legal-tech — Eurobase'
+const PAGE_TITLE = 'Security, vulnerability disclosure & compliance — Eurobase'
 // Kept ≤160 chars (Google SERP cap ~155-160, social cards cut ~200)
 // with dossier keywords in the first half so the audience this
 // targets sees them in the truncated preview. Long-form goes into
 // PAGE_DESC_LONG below for the JSON-LD Article node.
 const PAGE_DESC =
-  'Eurobase security & German legal-tech dossier: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz, NIS2 + AI Act positioning, CVD policy, sub-processor list.'
+  'Eurobase security & compliance documents: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz, NIS2 + AI Act positioning, CVD policy, sub-processor list.'
 const PAGE_DESC_LONG =
-  'How Eurobase secures customer data: sub-processor list, encryption, incident-response SLAs, Coordinated Vulnerability Disclosure policy, ISMS-lite aligned to NIS2 Article 21 and GDPR Article 32. German legal-tech dossier: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS2 + AI Act positioning.'
+  'How Eurobase secures customer data: sub-processor list, encryption, incident-response SLAs, Coordinated Vulnerability Disclosure policy, ISMS-lite aligned to NIS2 Article 21 and GDPR Article 32. Compliance documents: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS2 + AI Act positioning.'
 const PAGE_URL = `${SITE_ORIGIN}/security`
 
 // Bumped when the page content materially changes so crawlers
@@ -89,7 +89,7 @@ watchEffect(() => {
       },
       {
         '@type': 'Article',
-        headline: 'Eurobase security & German legal-tech dossier',
+        headline: 'Eurobase security & compliance documents',
         description: PAGE_DESC_LONG,
         datePublished: '2026-07-22',
         dateModified: PAGE_MODIFIED,
@@ -165,9 +165,9 @@ const nis2Rows: Nis2Row[] = [
       <!-- Hero -->
       <section class="mb-16">
         <RouterLink to="/" class="text-amber-ink text-sm hover:underline mb-6 inline-block">&larr; Back to home</RouterLink>
-        <h1 class="text-4xl md:text-5xl font-bold text-ink mb-4 font-heading leading-tight">Security, vulnerability disclosure &amp; German legal-tech</h1>
+        <h1 class="text-4xl md:text-5xl font-bold text-ink mb-4 font-heading leading-tight">Security, vulnerability disclosure &amp; compliance</h1>
         <p class="text-xl text-amber-ink max-w-3xl">
-          How we secure the platform, where our controls sit against EU NIS2 Article 21 and GDPR Article 32, how to responsibly report a security issue, and the dated <RouterLink :to="{ hash: '#de-legaltech' }" class="text-amber-ink underline underline-offset-4 hover:text-amber-ink">German legal-tech dossier</RouterLink> (BSI C5 / ISO 27001 / IT-Grundschutz / NIS2 / AI Act).
+          How we secure the platform, where our controls sit against EU NIS2 Article 21 and GDPR Article 32, how to responsibly report a security issue, and our <RouterLink :to="{ hash: '#compliance' }" class="text-amber-ink underline underline-offset-4 hover:text-amber-ink">compliance documents</RouterLink> (BSI C5 / ISO 27001 / IT-Grundschutz / NIS2 / AI Act).
         </p>
       </section>
 
@@ -199,7 +199,7 @@ const nis2Rows: Nis2Row[] = [
           GDPR compliance is not conditional on the size threshold. GDPR Articles 32 (security of processing) and 33 (breach notification) apply from day one, and are governed by our published <a href="/legal" class="text-amber-ink hover:underline">Privacy Policy</a>, <a href="/faq" class="text-amber-ink hover:underline">FAQ</a>, and DPA.
         </p>
         <p class="text-slate leading-relaxed">
-          German legal-tech / Steuerberater / regulated-industry customers: see the <RouterLink :to="{ hash: '#de-legaltech' }" class="text-amber-ink hover:underline">German legal-tech dossier</RouterLink> for BSI C5 / ISO 27001 / IT-Grundschutz / NIS2 / AI Act positioning.
+          Regulated-industry customers: see the <RouterLink :to="{ hash: '#compliance' }" class="text-amber-ink hover:underline">compliance documents</RouterLink> for BSI C5 / ISO 27001 / IT-Grundschutz / NIS2 / AI Act positioning.
         </p>
       </section>
 
@@ -361,24 +361,16 @@ const nis2Rows: Nis2Row[] = [
         </p>
       </section>
 
-      <!-- German legal-tech (#316) — data-driven from legalStrings so
+      <!-- Compliance documents (#316) — data-driven from legalStrings so
            a doc added / removed can't leave the "five documents" prose
            lying. scroll-mt-20 keeps the H2 clear of the fixed 64px
-           navbar when arrived at via #de-legaltech. -->
-      <section id="de-legaltech" class="mb-16 scroll-mt-20">
-        <h2 class="text-2xl font-bold text-ink mb-4 font-heading">German legal-tech</h2>
+           navbar when arrived at via #compliance. The empty
+           span keeps older #de-legaltech links working. -->
+      <section id="compliance" class="mb-16 scroll-mt-20">
+        <span id="de-legaltech" class="block scroll-mt-20" aria-hidden="true"></span>
+        <h2 class="text-2xl font-bold text-ink mb-4 font-heading">Compliance documents</h2>
         <ul class="space-y-3 text-slate mb-6">
-          <li v-for="doc in germanLegalTechDocs.dossier" :key="doc.slug" class="flex gap-2">
-            <span class="text-amber-ink shrink-0">▸</span>
-            <span>
-              <a :href="`${legalDocsBase}/${doc.slug}`" target="_blank" rel="noopener" class="text-amber-ink hover:underline">{{ doc.label }}</a>
-              — {{ doc.note }}
-            </span>
-          </li>
-        </ul>
-        <h3 class="text-lg font-semibold text-ink mb-2 mt-6">Legal Team tier backing docs</h3>
-        <ul class="space-y-3 text-slate mb-6">
-          <li v-for="doc in germanLegalTechDocs.backing" :key="doc.slug" class="flex gap-2">
+          <li v-for="doc in complianceDocs.dossier" :key="doc.slug" class="flex gap-2">
             <span class="text-amber-ink shrink-0">▸</span>
             <span>
               <a :href="`${legalDocsBase}/${doc.slug}`" target="_blank" rel="noopener" class="text-amber-ink hover:underline">{{ doc.label }}</a>

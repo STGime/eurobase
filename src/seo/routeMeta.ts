@@ -55,19 +55,19 @@ const staticRouteMeta: Record<string, Omit<RouteMeta, 'canonical' | 'ogType'>> =
   '/faq': {
     title: 'FAQ — Eurobase (EU-sovereign backend)',
     description:
-      'Frequently asked questions about Eurobase: GDPR, CLOUD Act, Supabase and Firebase comparison, pricing, migration, MCP server, auth methods, and the closed beta.',
+      'Frequently asked questions about Eurobase: GDPR, CLOUD Act, Supabase and Firebase comparison, pricing, migration, MCP server, auth methods, and dedicated Postgres.',
     ogTitle: 'FAQ — Eurobase (EU-sovereign backend)',
     ogDescription:
-      'Frequently asked questions about Eurobase: GDPR, CLOUD Act, Supabase and Firebase comparison, pricing, migration, MCP server, auth methods, and the closed beta.',
+      'Frequently asked questions about Eurobase: GDPR, CLOUD Act, Supabase and Firebase comparison, pricing, migration, MCP server, auth methods, and dedicated Postgres.',
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/security': {
-    title: 'Security, vulnerability disclosure & German legal-tech — Eurobase',
+    title: 'Security, vulnerability disclosure & compliance — Eurobase',
     description:
-      "Eurobase security model, coordinated vulnerability disclosure policy, and the German legal-tech dossier: §50 BRAO / §257 HGB / §147 AO retention, WORM per-prefix, GoBD, §203 StGB staff declarations, BSI C5 roadmap, ISO 27001 SoA, NIS-2 positioning.",
-    ogTitle: 'Security, vulnerability disclosure & German legal-tech — Eurobase',
+      "Eurobase security model, coordinated vulnerability disclosure policy, and compliance documents: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS-2 and AI Act positioning.",
+    ogTitle: 'Security, vulnerability disclosure & compliance — Eurobase',
     ogDescription:
-      "Eurobase security model, coordinated vulnerability disclosure policy, and the German legal-tech dossier: §50 BRAO / §257 HGB / §147 AO retention, WORM per-prefix, GoBD, §203 StGB staff declarations, BSI C5 roadmap, ISO 27001 SoA, NIS-2 positioning.",
+      "Eurobase security model, coordinated vulnerability disclosure policy, and compliance documents: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS-2 and AI Act positioning.",
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/abuse': {

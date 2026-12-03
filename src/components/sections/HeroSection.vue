@@ -6,7 +6,7 @@ import HeroGlobe from '@/components/HeroGlobe.vue'
 <template>
   <!-- Dropped `min-h-screen flex items-center` — was reserving a full viewport and
        vertically centering content, which left large dark padding between the CTA row
-       and the next section on tall displays. Inner div's py-32 keeps the hero visually
+       and the next section on tall displays. Inner div's pt-32 keeps the hero visually
        generous without wasting viewport. -->
   <section id="hero" aria-labelledby="hero-heading" class="relative overflow-hidden bg-paper">
     <!-- Light ground + a faint amber radial wash behind the globe column.
@@ -15,7 +15,7 @@ import HeroGlobe from '@/components/HeroGlobe.vue'
     <div class="absolute inset-0 bg-paper" />
     <div class="absolute inset-0" style="background: radial-gradient(640px 360px at 82% 12%, rgba(255, 179, 0, 0.10), transparent 65%)" />
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 w-full">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-12 w-full">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <!-- Positioning eyebrow — the fear before the fix. Replaces

@@ -10,12 +10,10 @@
     <!-- Primary SEO — homepage now leads with the Supabase/Firebase
          alternative positioning, which matches the actual buyer intent
          showing up in Search Console (supabase eu / supabase europe /
-         supabase gdpr are the top-impression queries). The Legal Team
-         tier signal lives on /security and /legal-team where the
-         targeted buyer arrives via those direct URLs. -->
+         supabase gdpr are the top-impression queries). -->
     <title>Eurobase — GDPR-Native EU Alternative to Supabase & Firebase</title>
-    <meta name="description" content="Firebase / Supabase EU region is not GDPR-safe — US-owned means CLOUD Act reach. Eurobase: EU company, EU-hosted, EU payments. Migrate in an afternoon. Free tier, €25/mo Pro." />
-    <meta name="keywords" content="Supabase alternative Europe, Firebase alternative Europe, EU Supabase alternative, GDPR Postgres backend, European backend as a service, EU-hosted Postgres, GDPR-compliant BaaS, European Firebase alternative, EU managed PostgreSQL, sovereign cloud Europe, EU-native database, GDPR backend platform, one-click DSAR GDPR, Article 15 export API, RoPA automation, EU hosted backend, Schrems II compliant backend, European serverless platform, backend for teams Europe, German legal-tech backend, Kanzlei backend" />
+    <meta name="description" content="Supabase and Firebase EU regions still mean CLOUD Act reach. Eurobase is EU-owned and GDPR-native. Free, €25/mo Pro; Pro+ with dedicated Postgres coming soon." />
+    <meta name="keywords" content="Supabase alternative Europe, Firebase alternative Europe, EU Supabase alternative, GDPR Postgres backend, European backend as a service, EU-hosted Postgres, GDPR-compliant BaaS, European Firebase alternative, EU managed PostgreSQL, sovereign cloud Europe, EU-native database, GDPR backend platform, one-click DSAR GDPR, Article 15 export API, RoPA automation, EU hosted backend, Schrems II compliant backend, European serverless platform, backend for teams Europe, dedicated Postgres Europe, managed Postgres with direct DATABASE_URL" />
     <meta name="author" content="Eurobase" />
     <link rel="canonical" href="https://eurobase.app/" />
 
@@ -23,21 +21,18 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://eurobase.app/" />
     <meta property="og:title" content="Eurobase — The Sovereign, GDPR-Native BaaS for Europe" />
-    <meta property="og:description" content="Firebase / Supabase EU region is not GDPR-safe — US-owned means CLOUD Act reach, and your DPA is theater until the vendor leaves US jurisdiction. Eurobase: EU company, EU-hosted, EU-native payments. Migrate off Supabase or Firebase in an afternoon. Free, €25/mo Pro." />
+    <meta property="og:description" content="Firebase / Supabase EU region is not GDPR-safe — US-owned means CLOUD Act reach, and your DPA is theater until the vendor leaves US jurisdiction. Eurobase: EU company, EU-hosted, EU-native payments. Migrate off Supabase or Firebase in an afternoon. Free, €25/mo Pro. Pro+ with dedicated Postgres coming soon at €49/mo." />
     <meta property="og:image" content="https://eurobase.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Eurobase — The Sovereign, GDPR-Native BaaS for Europe" />
     <meta property="og:site_name" content="Eurobase" />
     <meta property="og:locale" content="en_US" />
-    <!-- Secondary locale — signals the German-market relevance of the
-         Legal Team dossier without forking the page to a /de/ tree. -->
-    <meta property="og:locale:alternate" content="de_DE" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Eurobase — The Sovereign, GDPR-Native BaaS for Europe" />
-    <meta name="twitter:description" content="Firebase / Supabase EU region is not GDPR-safe. US-owned means CLOUD Act reach. Eurobase: EU company, EU-hosted, EU payments. Migrate in an afternoon. Free tier, €25/mo Pro." />
+    <meta name="twitter:description" content="Supabase and Firebase EU regions still mean CLOUD Act reach. Eurobase is EU-owned and GDPR-native. Free, €25/mo Pro; Pro+ with dedicated Postgres coming soon." />
     <meta name="twitter:image" content="https://eurobase.app/og-image.png" />
 
     <!-- Structured Data (JSON-LD) -->
@@ -70,18 +65,19 @@
         },
         {
           "@type": "Offer",
+          "name": "Pro+",
+          "priceCurrency": "EUR",
+          "price": "49",
+          "availability": "https://schema.org/PreOrder",
+          "description": "€49/mo per project (coming soon). Everything in Pro on a dedicated PostgreSQL instance (2 vCPU / 2 GB RAM, France), direct DATABASE_URL, daily backups + on-demand snapshots, self-serve Postgres extensions from a supported list."
+        },
+        {
+          "@type": "Offer",
           "name": "Team",
           "priceCurrency": "EUR",
           "price": "149",
           "availability": "https://schema.org/PreOrder",
-          "description": "€149/mo per project (coming soon). Dedicated PostgreSQL 16 (2 vCPU / 4 GB RAM / 50 GB SSD, France), daily backups + on-demand snapshots (7-day retention) with 1 restore/month included, SSO, RBAC, audit trail. SOC 2 Type II coming soon. For teams shipping regulated SMB software."
-        },
-        {
-          "@type": "Offer",
-          "name": "Legal Team",
-          "priceCurrency": "EUR",
-          "availability": "https://schema.org/LimitedAvailability",
-          "description": "Closed beta. Everything in Team plus §50 BRAO / §257 HGB (10y books, 6y letters) / §147 AO retention, WORM per-prefix object storage, ad-hoc retention holds, DSAR erasure that respects legal holds, 10-year audit-log window, signed §203 StGB staff declarations, GoBD Verfahrensdokumentation. For German legal-tech founders (Kanzlei-facing software). Price on request."
+          "description": "€149/mo per project, or €199/mo with high availability (coming soon). Dedicated PostgreSQL 16 (2 vCPU / 4 GB RAM / 50 GB SSD, France), daily backups + on-demand snapshots (7-day retention) with 1 restore/month included, SSO, RBAC, audit trail. SOC 2 Type II coming soon. For teams shipping regulated SMB software."
         }
       ],
       "featureList": [
@@ -92,6 +88,7 @@
         "EU-Sovereign Infrastructure (Scaleway, France) — zero CLOUD Act exposure, Schrems II-safe",
         "6 Auth Methods: Email, Magic Links, OAuth (Google, GitHub, LinkedIn, Apple), Phone SMS OTP",
         "Managed PostgreSQL with REST API, SQL Editor, and Row-Level Security",
+        "Dedicated PostgreSQL with direct DATABASE_URL (Pro+ coming soon, Team invite-only)",
         "S3-Compatible Object Storage with Signed URLs",
         "Realtime WebSocket Subscriptions",
         "Deno Edge Functions with DB Triggers and Scheduling",
@@ -206,16 +203,6 @@
         "CLOUD Act",
         "Schrems II",
         "Estonian OÜ",
-        "German legal-tech backend",
-        "Kanzlei backend infrastructure",
-        "§50 BRAO (Aufbewahrungspflicht Rechtsanwälte)",
-        "§257 HGB retention (Handelsbücher 10 Jahre, Handelsbriefe 6 Jahre)",
-        "§147 AO Aufbewahrungsfristen",
-        "§203 StGB Verschwiegenheitspflicht",
-        "§43e BRAO staff secrecy declarations",
-        "GoBD Verfahrensdokumentation",
-        "WORM object storage",
-        "Legal-hold-aware DSAR erasure",
         "BSI C5 roadmap",
         "BSI IT-Grundschutz Basis-Absicherung",
         "ISO 27001 Statement of Applicability",
@@ -229,7 +216,7 @@
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Eurobase — The Sovereign, GDPR-Native BaaS for Europe",
-      "description": "GDPR-native backend-as-a-service with one-click DSAR export, Article 30 RoPA, and tamper-evident audit trail — the compliance primitives no other Supabase/Firebase alternative ships. PostgreSQL, 6 auth methods, storage, realtime, edge functions, vault, cron, webhooks and CLI, fully EU-hosted on Scaleway in France. Legal Team tier available in closed beta for German legal-tech (BRAO / HGB / AO / GoBD retention, WORM per-prefix, 10-year audit-log window, §203 StGB staff declarations, GoBD Verfahrensdokumentation).",
+      "description": "GDPR-native backend-as-a-service with one-click DSAR export, Article 30 RoPA, and tamper-evident audit trail — the compliance primitives no other Supabase/Firebase alternative ships. PostgreSQL, 6 auth methods, storage, realtime, edge functions, vault, cron, webhooks and CLI, fully EU-hosted on Scaleway in France.",
       "url": "https://eurobase.app",
       "mainEntity": { "@id": "https://eurobase.app/#software" },
       "breadcrumb": {
@@ -293,7 +280,7 @@
           "name": "Is Eurobase free to use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The Free tier includes 5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections, and every feature — no credit card required. Projects auto-pause after 30 days idle and wake on the first request. Pro is €25/mo per project (no pausing, custom email templates, BYO SMTP, quota alerts, 100,000 MAU). A Team tier with dedicated PostgreSQL 16 (2 vCPU / 4 GB RAM / 50 GB SSD, France) is €149/mo per project (coming soon). A Legal Team tier for German legal-tech is in closed beta — pricing on request."
+            "text": "Yes. The Free tier includes 5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections, and every feature — no credit card required. Projects auto-pause after 30 days idle and wake on the first request. Pro is €25/mo per project (no pausing, custom email templates, BYO SMTP, quota alerts, 100,000 MAU). Pro+ with a dedicated Postgres (2 vCPU / 2 GB RAM), direct database URL and self-serve extensions is coming soon at €49/mo per project. A Team tier with dedicated PostgreSQL 16 (2 vCPU / 4 GB RAM / 50 GB SSD, France) is €149/mo per project, or €199/mo with high availability (coming soon)."
           }
         },
         {
@@ -322,26 +309,10 @@
         },
         {
           "@type": "Question",
-          "name": "Does Eurobase support German legal-tech retention (§50 BRAO / §257 HGB / §147 AO)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, on the Legal Team tier (closed beta). §50 BRAO Aufbewahrungspflicht is 6 years flat; §257 HGB is split (10 years for Handelsbücher / Rechnungen / Jahresabschlüsse, 6 years for Handelsbriefe); §147 AO mirrors the §257 HGB split. Legal Team ships WORM per-prefix object-storage locks, ad-hoc retention holds (per record / per prefix), DSAR erasure that respects legal holds, a 10-year audit-log retention window, signed §203 StGB Verschwiegenheitsverpflichtungen from every staff member with data access, and a GoBD Verfahrensdokumentation. See eurobase.app/security#de-legaltech for the full dossier and the linked v2 legal documents."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What backend does a German legal-tech / Kanzlei-facing product actually need?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Four hard blockers you cannot solve with a plain EU-region Firebase or Supabase deployment: (1) §203 StGB / §43e BRAO staff-secrecy paperwork — signed declarations from every staff member with data access; (2) statutory retention with WORM enforcement — §50 BRAO 6y, §257 HGB 10y books / 6y letters, §147 AO mirror; (3) GoBD-conformant exports plus a Verfahrensdokumentation; (4) 10-year tamper-evident audit-log retention. Eurobase closes all four on the Legal Team tier (closed beta) via an addendum to the DPA. Region-only EU hosting does not satisfy any of them."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Does Eurobase have BSI C5, ISO 27001, and IT-Grundschutz coverage?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Actual certificates are on the post-beta roadmap. Today the dossier at eurobase.app/security#de-legaltech includes a dated BSI C5 roadmap (target Type-1 attestation 12 months post-launch), an ISO 27001 Statement of Applicability draft covering 2022 Annex A controls, a BSI IT-Grundschutz self-declaration under the Basis-Absicherung profile for SME, a NIS-2 positioning document (below employee/revenue thresholds today, voluntary cascade-obligation compliance, commitment to register on crossing), and an AI Act positioning document (Eurobase is infrastructure, not an AI system; the Customer is the deployer for any high-risk build)."
+            "text": "Actual certificates are on the post-beta roadmap. Today the compliance section at eurobase.app/security#compliance includes a BSI C5 roadmap (work planned for 2027), an ISO 27001 Statement of Applicability draft covering 2022 Annex A controls, a BSI IT-Grundschutz self-declaration under the Basis-Absicherung profile for SME, a NIS-2 positioning document (below employee/revenue thresholds today, voluntary cascade-obligation compliance, commitment to register on crossing), and an AI Act positioning document (Eurobase is infrastructure, not an AI system; the Customer is the deployer for any high-risk build)."
           }
         },
         {
@@ -402,10 +373,18 @@
         },
         {
           "@type": "Question",
+          "name": "Can I get my own dedicated Postgres database on Eurobase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, on two plans. Pro+ (coming soon, €49/mo per project) runs your project on its own Postgres instance (2 vCPU / 2 GB RAM, France) with a direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups, on-demand snapshots and self-serve extensions from a supported list. Team (€149/mo per project, invite-only today) has a larger instance (2 vCPU / 4 GB RAM), SSO and organisations, with a high-availability option at €199/mo coming soon. Free and Pro projects share a Postgres cluster."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Are automatic backups included?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Free and Pro projects share a pooled Postgres cluster (Scaleway Managed Database, France) with cluster-level snapshots (daily, 7-day retention). Restores go through support. Team tier gets dedicated Postgres per project with daily scheduled backups (7-day retention) plus customer-triggered on-demand snapshots and 1 self-service restore per calendar month — from either source, either counts against the same cap. On every tier, `eurobase db dump` produces a standard pg_dump you can export anywhere at any time — the first-line reversibility guarantee independent of us."
+            "text": "Free and Pro projects share a pooled Postgres cluster (Scaleway Managed Database, France) with cluster-level snapshots (daily, 7-day retention). Restores go through support. Pro+ (coming soon) and Team get dedicated Postgres per project. Team includes daily scheduled backups (7-day retention) plus customer-triggered on-demand snapshots and 1 self-service restore per calendar month — from either source, either counts against the same cap. On every tier, `eurobase db dump` produces a standard pg_dump you can export anywhere at any time — the first-line reversibility guarantee independent of us."
           }
         },
         {
@@ -813,7 +792,8 @@
         <ul>
           <li><strong>Free</strong> — 5,000 MAU, 512 MB storage, 2 GB bandwidth, 50 realtime connections, every feature. Projects auto-pause after 30 days idle. No credit card required.</li>
           <li><strong>Pro (€25/mo per project)</strong> — 100,000 MAU, 100 GB storage, 250 GB bandwidth, 10,000 realtime connections. BYO SMTP, quota alerts, priority support. Never pauses.</li>
-          <li><strong>Team (€149/mo — coming soon)</strong> — Dedicated PostgreSQL 16 per project (2 vCPU / 4 GB RAM / 50 GB SSD, France), daily backups + on-demand snapshots (7-day retention) with 1 restore/month included, SSO, RBAC, audit trail. SOC 2 Type II coming soon.</li>
+          <li><strong>Pro+ (€49/mo per project — coming soon)</strong> — Everything in Pro on a dedicated PostgreSQL instance (2 vCPU / 2 GB RAM, France), direct DATABASE_URL, daily backups + on-demand snapshots, self-serve Postgres extensions from a supported list.</li>
+          <li><strong>Team (€149/mo per project, €199/mo with high availability — coming soon)</strong> — Dedicated PostgreSQL 16 per project (2 vCPU / 4 GB RAM / 50 GB SSD, France), daily backups + on-demand snapshots (7-day retention) with 1 restore/month included, SSO, RBAC, audit trail. SOC 2 Type II coming soon.</li>
         </ul>
         <p>Closed-beta testers get founder-friendly pricing locked in when the Pro tier opens.</p>
 

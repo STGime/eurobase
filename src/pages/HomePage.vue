@@ -23,8 +23,9 @@ import CtaSection from '@/components/sections/CtaSection.vue'
 // shell defaults on mount, so /-nav always converges on the right
 // title regardless of entry point.
 const HOME_TITLE = 'Eurobase — GDPR-Native EU Alternative to Supabase & Firebase'
+// Same text as <meta name="description"> in index.html.
 const HOME_DESC =
-  'GDPR-native EU Supabase alternative. One-click DSAR, Article 30 RoPA, audit trail. Postgres, auth, storage, realtime, edge functions — hosted in France. Free tier, €25/mo Pro.'
+  'Supabase and Firebase EU regions still mean CLOUD Act reach. Eurobase is EU-owned and GDPR-native. Free, €25/mo Pro; Pro+ with dedicated Postgres coming soon.'
 
 onMounted(() => {
   document.title = HOME_TITLE
@@ -38,12 +39,13 @@ onMounted(() => {
 <template>
   <main>
     <HeroSection />
-    <NewsSection />
     <!-- SolutionSection moved to slot 2 so first-scroll shows features
          (Postgres, auth, storage, realtime, edge functions, vault…) —
          Problem section stays in the flow one down for the "why this
          matters" beat after the reader sees the surface. -->
     <SolutionSection />
+    <PricingSection section-id="pricing-overview" class="pt-8" />
+    <NewsSection />
     <ProblemSection />
     <DsarSection />
     <DifferentiatorsSection />

@@ -50,7 +50,7 @@ onMounted(() => {
 const SITE_ORIGIN = 'https://eurobase.app'
 const PAGE_TITLE = 'FAQ — Eurobase (EU-sovereign backend)'
 const PAGE_DESC =
-  'Frequently asked questions about Eurobase: GDPR, CLOUD Act, Supabase and Firebase comparison, pricing, migration, MCP server, auth methods, and the closed beta.'
+  'Frequently asked questions about Eurobase: GDPR, CLOUD Act, Supabase and Firebase comparison, pricing, migration, MCP server, auth methods, and dedicated Postgres.'
 const PAGE_URL = `${SITE_ORIGIN}/faq`
 
 function findOrCreateMeta(attr: 'name' | 'property', key: string): HTMLMetaElement {

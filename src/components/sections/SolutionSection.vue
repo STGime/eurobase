@@ -6,7 +6,7 @@ import AccentCard from '@/components/ui/AccentCard.vue'
 </script>
 
 <template>
-  <section id="solution" aria-labelledby="heading-solution" class="pt-12 pb-24 bg-mist">
+  <section id="solution" aria-labelledby="heading-solution" class="pt-12 pb-8 bg-mist">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div>
         <SectionHeading

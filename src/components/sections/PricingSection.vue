@@ -2,6 +2,10 @@
 import { pricing } from '@/data/content'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 
+// The home page renders this section twice; each needs its own id.
+// "#pricing" (nav, footer, /pricing redirect) is the default one.
+const { sectionId = 'pricing' } = defineProps<{ sectionId?: string }>()
+
 
 // Cell classes for the per-tier matrix. Beta = green italic;
 // "Coming soon" = amber italic; "Invite-only beta" reuses the
@@ -13,8 +17,14 @@ function cellClass(value: string | undefined): string {
   if (value === 'Beta' || value === 'Invite-only beta') {
     return 'text-green-ink italic'
   }
-  if (value === 'Coming soon') return 'text-amber-ink italic'
+  if (value.startsWith('Coming soon')) return 'text-amber-ink italic'
   return 'text-ink'
+}
+
+// Flags a not-yet-purchasable tier in the matrix header, so the ticks
+// in its column don't read as available today.
+function isComingSoon(name: string): boolean {
+  return pricing.tiers.some((t) => t.name === name && 'comingSoon' in t && t.comingSoon)
 }
 
 function cellText(value: string | undefined): string {
@@ -23,20 +33,19 @@ function cellText(value: string | undefined): string {
 </script>
 
 <template>
-  <section id="pricing" aria-labelledby="heading-pricing" class="py-24 bg-mist">
+  <section :id="sectionId" :aria-labelledby="`heading-${sectionId}`" class="py-24 bg-mist">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mx-auto">
         <SectionHeading
-          id="heading-pricing"
+          :id="`heading-${sectionId}`"
           :heading="pricing.headline"
           :description="pricing.description"
           class="mx-auto"
         />
       </div>
 
-      <!-- Tier cards. Grid keeps 3-col at md and steps to 4-col at
-           lg once Legal Team lands as the 4th tier — 4 cards at
-           md is too cramped for the description copy. -->
+      <!-- Tier cards. Grid is 2-col at md and 4-col at lg — 4 cards
+           at md is too cramped for the description copy. -->
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
         <div
           v-for="(tier, i) in pricing.tiers"
@@ -70,21 +79,15 @@ function cellText(value: string | undefined): string {
             <h3 class="text-ink font-bold text-lg font-heading mb-1">{{ tier.name }}</h3>
             <div class="mb-4">
               <span class="text-2xl font-bold font-heading" :class="tier.price === 'Free' ? 'text-amber-ink' : 'text-ink'">{{ tier.price }}</span>
+              <p v-if="'priceNote' in tier && tier.priceNote" class="text-slate text-xs mt-1">{{ tier.priceNote }}</p>
             </div>
             <p class="text-slate text-sm leading-relaxed">{{ tier.description }}</p>
-            <RouterLink
-              v-if="'learnMoreHref' in tier && tier.learnMoreHref"
-              :to="tier.learnMoreHref"
-              class="mt-4 text-amber-ink text-sm font-semibold hover:underline"
-            >
-              {{ tier.learnMoreLabel ?? 'Learn more' }} →
-            </RouterLink>
           </div>
         </div>
       </div>
 
-      <!-- Built-for line. The legal-tech link goes to the dossier
-           at /security#de-legaltech; see comment in content.ts.
+      <!-- Built-for line. The last link goes to the dossier
+           at /security#compliance; see comment in content.ts.
            RouterLink so the SPA scroll-to-hash behaviour kicks in. -->
       <p
         class="text-center text-slate text-sm mt-10"
@@ -92,7 +95,7 @@ function cellText(value: string | undefined): string {
         <span class="text-ink font-semibold">{{ pricing.builtFor.lead }}</span>
         <template v-for="(a, i) in pricing.builtFor.audiences" :key="a.label">
           <template v-if="i > 0">{{ i === pricing.builtFor.audiences.length - 1 ? ', and ' : ', ' }}</template>
-          <template v-else> </template>
+          <template v-else>{{ ' ' }}</template>
           <RouterLink
             v-if="a.href"
             :to="a.href"
@@ -105,10 +108,7 @@ function cellText(value: string | undefined): string {
       <!-- Per-tier feature matrix. Beta cells render green italic;
            "Coming soon" cells render amber italic — matches the
            source-of-truth SvelteKit pricing table so a customer
-           comparing the two doesn't see visual drift. Legal-tech
-           retention rows are the German-market copy the sales
-           conversation with a Kanzlei buyer needs; §257 HGB /
-           §147 AO split (10y books, 6y letters) is preserved. -->
+           comparing the two doesn't see visual drift. -->
       <div
         class="mt-14 max-w-6xl mx-auto"
       >
@@ -122,7 +122,10 @@ function cellText(value: string | undefined): string {
                   v-for="tier in pricing.matrix.tiers"
                   :key="tier"
                   class="px-4 py-3 text-center text-ink font-heading font-bold"
-                >{{ tier }}</th>
+                >
+                  {{ tier }}
+                  <span v-if="isComingSoon(tier)" class="block text-amber-ink text-xs font-normal italic whitespace-nowrap">Coming soon</span>
+                </th>
               </tr>
             </thead>
             <tbody>

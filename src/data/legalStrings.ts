@@ -101,7 +101,7 @@ export const legalStrings: LegalStrings = {
 
 // Central source for the versioned-legal-docs base URL. Derived
 // from `documentVersion` so a bump to v3 flips every consumer at
-// once — SecurityPage's German legal-tech dossier links, any
+// once — SecurityPage's compliance document links, any
 // future page that references the same doc set, and the blog
 // posts that link a specific doc. Reduces the ~22× hardcoded
 // STGime/euroback/.../v2/ occurrences to one edit-point.
@@ -120,15 +120,14 @@ export interface LegalDoc {
   note: string
 }
 
-// German legal-tech dossier + the two Legal-Team-tier backing
-// docs. Single source of truth — the SecurityPage lists derive
+// Compliance documents. Single source of truth — the SecurityPage lists derive
 // their count from `.length`, so a doc added or removed can't
 // silently disagree with the surrounding prose ("the five
 // documents…").
-export const germanLegalTechDocs = {
+export const complianceDocs = {
   dossier: [
     { label: 'BSI C5 roadmap', slug: 'bsi-c5-roadmap.md',
-      note: 'target Type-1 attestation 12 months post-launch, phase plan + assessor shortlist.' },
+      note: 'work planned for 2027; phase plan + assessor shortlist.' },
     { label: 'ISO 27001 — Statement of Applicability (draft)', slug: 'iso-27001-soa.md',
       note: '2022 Annex A control coverage, path to certificate.' },
     { label: 'BSI IT-Grundschutz self-declaration', slug: 'grundschutz-self-declaration.md',
@@ -137,11 +136,5 @@ export const germanLegalTechDocs = {
       note: 'below employee/revenue thresholds today; voluntary compliance to cascaded obligations; commitment to register on crossing.' },
     { label: 'AI Act positioning', slug: 'ai-act-positioning.md',
       note: 'Eurobase is infrastructure, not an AI system; Customer is the deployer for any high-risk build.' },
-  ] as LegalDoc[],
-  backing: [
-    { label: 'Legal-tech DPA addendum', slug: 'de-legal-tech-addendum.md',
-      note: '§203 StGB / §43e BRAO staff-secrecy, §50 BRAO / §257 HGB / §147 AO retention holds, GoBD export.' },
-    { label: 'GoBD Verfahrensdokumentation', slug: 'de-gobd-verfahrensdokumentation.md',
-      note: 'the process documentation §146 AO expects.' },
   ] as LegalDoc[],
 }
