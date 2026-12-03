@@ -503,6 +503,38 @@
             "@type": "Answer",
             "text": "This is a Postgres RLS gotcha, not a gateway bug. The SDK executes every insert as INSERT ... RETURNING * so it can return the created row. On RETURNING, Postgres applies RLS twice: the INSERT policy's WITH CHECK when writing, then the SELECT policy's USING when reading the row back. If you have an INSERT policy but no matching SELECT policy, the write rolls back with the same error text as a real INSERT failure — misleading, which is why WITH CHECK (true) did not help. Fix: add a matching SELECT policy, usually with the same predicate. If your INSERT is WITH CHECK (user_id = auth_uid()), add FOR SELECT USING (user_id = auth_uid()). The Table Editor works because it goes through the elevated is_service_role() branch, so tenant RLS does not apply there. Full guide: console.eurobase.app/docs/rls."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does is_service_role() fail with 'function does not exist' (42883) in an edge function but work in the SQL editor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each way into your database has its own search path. Edge function SQL (ctx.db.sql), SDK SQL, scheduled jobs and migrations look up names in your project schema (and ext_pgcrypto) only; the data API, RPC and the SQL editor also search public. auth_uid(), auth_email() and auth_role() live in your project schema and work everywhere, but is_service_role() and current_end_user_id() live in public. Write them qualified, public.is_service_role(), also inside function bodies, which resolve names with the caller's search path. The table per path: How your SQL runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I test concurrent transactions and lock waits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A transaction can't stay open across requests on Eurobase, and pg_sleep() isn't available, so for step-by-step lock tests use a local PostgreSQL 16 (the same version) with two psql sessions. On Eurobase, test the outcome under real concurrency: send many parallel requests (for example 20 RPC calls on the same row) and check that your invariants hold. FOR UPDATE NOWAIT and SKIP LOCKED make contention show up immediately. A lock wait counts towards the time limit of the path it runs on; see How your SQL runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there staging, database branching or point-in-time recovery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on Free or Pro: there is no branching or cloning of a project, and no point-in-time recovery. For staging, keep your schema as migration files and apply them to a second project with eurobase migrations up (Migrations); it gets your structure without your users or data. Before a big change, take a full-project export: one consistent snapshot of your schema and data. For what we back up, see automatic backups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use pgcrypto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, on every Free and Pro project and on every path: SQL editor, migrations, data API and RPC, SDK SQL, edge functions and scheduled jobs. Call its functions by their plain name, for example digest(), hmac(), gen_random_bytes(), crypt() with gen_salt('bf', 10), or pgp_sym_encrypt(). If you qualify a call, write ext_pgcrypto.digest(…). gen_random_uuid() and sha256() are built into PostgreSQL and need nothing. Details: Postgres extensions."
+          }
         }
       ]
     }
