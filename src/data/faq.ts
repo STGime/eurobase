@@ -284,6 +284,34 @@ export const faq: FaqEntry[] = [
     answer:
       'This is a Postgres RLS gotcha, not a gateway bug. The SDK executes every insert as <code class="text-amber-ink">INSERT ... RETURNING *</code> so it can return the created row. On <code class="text-amber-ink">RETURNING</code>, Postgres applies RLS <strong>twice</strong>: the INSERT policy\'s <code class="text-amber-ink">WITH CHECK</code> when writing, then the SELECT policy\'s <code class="text-amber-ink">USING</code> when reading the row back. If you have an INSERT policy but no matching SELECT policy, the write rolls back with the same error text as a real INSERT failure — misleading, which is why <code class="text-amber-ink">WITH CHECK (true)</code> did not help. Fix: add a matching SELECT policy, usually with the same predicate. If your INSERT is <code class="text-amber-ink">WITH CHECK (user_id = auth_uid())</code>, add <code class="text-amber-ink">FOR SELECT USING (user_id = auth_uid())</code>. The Table Editor works because it goes through the elevated <code class="text-amber-ink">is_service_role()</code> branch, so tenant RLS does not apply there. Full guide: <a href="https://console.eurobase.app/docs/rls" class="text-amber-ink hover:underline">console.eurobase.app/docs/rls</a>.',
   },
+  {
+    id: 'is-service-role-42883',
+    category: 'Getting started',
+    question: 'Why does is_service_role() fail with "function does not exist" (42883) in an edge function but work in the SQL editor?',
+    answer:
+      'Each way into your database has its own search path. Edge function SQL (<code class="text-amber-ink">ctx.db.sql</code>), SDK SQL, scheduled jobs and migrations look up names in your project schema (and <code class="text-amber-ink">ext_pgcrypto</code>) only; the data API, RPC and the SQL editor also search <code class="text-amber-ink">public</code>. <code class="text-amber-ink">auth_uid()</code>, <code class="text-amber-ink">auth_email()</code> and <code class="text-amber-ink">auth_role()</code> live in your project schema and work everywhere, but <code class="text-amber-ink">is_service_role()</code> and <code class="text-amber-ink">current_end_user_id()</code> live in <code class="text-amber-ink">public</code>. Write them qualified, <code class="text-amber-ink">public.is_service_role()</code>, also inside function bodies, which resolve names with the caller\'s search path. The table per path: <a href="https://console.eurobase.app/docs/database#how-sql-runs" class="text-amber-ink hover:underline">How your SQL runs</a>.',
+  },
+  {
+    id: 'test-concurrency',
+    category: 'Getting started',
+    question: 'How do I test concurrent transactions and lock waits?',
+    answer:
+      'A transaction can\'t stay open across requests on Eurobase, and <code class="text-amber-ink">pg_sleep()</code> isn\'t available, so for step-by-step lock tests use a local PostgreSQL 16 (the same version) with two <code class="text-amber-ink">psql</code> sessions. On Eurobase, test the outcome under real concurrency: send many parallel requests (for example 20 RPC calls on the same row) and check that your invariants hold. <code class="text-amber-ink">FOR UPDATE NOWAIT</code> and <code class="text-amber-ink">SKIP LOCKED</code> make contention show up immediately. A lock wait counts towards the time limit of the path it runs on; see <a href="https://console.eurobase.app/docs/database#how-sql-runs" class="text-amber-ink hover:underline">How your SQL runs</a>.',
+  },
+  {
+    id: 'staging-branching',
+    category: 'Getting started',
+    question: 'Is there staging, database branching or point-in-time recovery?',
+    answer:
+      'Not on Free or Pro: there is no branching or cloning of a project, and no point-in-time recovery. For staging, keep your schema as migration files and apply them to a second project with <code class="text-amber-ink">eurobase migrations up</code> (<a href="https://console.eurobase.app/docs/migrations" class="text-amber-ink hover:underline">Migrations</a>); it gets your structure without your users or data. Before a big change, take a <a href="/faq#project-export" class="text-amber-ink hover:underline">full-project export</a>: one consistent snapshot of your schema and data. For what we back up, see <a href="/faq#backups" class="text-amber-ink hover:underline">automatic backups</a>.',
+  },
+  {
+    id: 'pgcrypto',
+    category: 'Getting started',
+    question: 'Can I use pgcrypto?',
+    answer:
+      'Yes, on every Free and Pro project and on every path: SQL editor, migrations, data API and RPC, SDK SQL, edge functions and scheduled jobs. Call its functions by their plain name, for example <code class="text-amber-ink">digest()</code>, <code class="text-amber-ink">hmac()</code>, <code class="text-amber-ink">gen_random_bytes()</code>, <code class="text-amber-ink">crypt()</code> with <code class="text-amber-ink">gen_salt(\'bf\', 10)</code>, or <code class="text-amber-ink">pgp_sym_encrypt()</code>. If you qualify a call, write <code class="text-amber-ink">ext_pgcrypto.digest(…)</code>. <code class="text-amber-ink">gen_random_uuid()</code> and <code class="text-amber-ink">sha256()</code> are built into PostgreSQL and need nothing. Details: <a href="https://console.eurobase.app/docs/database#extensions" class="text-amber-ink hover:underline">Postgres extensions</a>.',
+  },
 ]
 
 /** Ordered category list for the on-page render — matches the order
