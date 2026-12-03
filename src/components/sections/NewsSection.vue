@@ -15,9 +15,9 @@ function formatDate(dateStr: string) {
 </script>
 
 <template>
-  <!-- Sits on the same mist ground as SolutionSection directly below,
-       so the two read as one continuous band under the white hero. -->
-  <section id="news" aria-labelledby="heading-news" class="pt-16 pb-4 bg-mist">
+  <!-- Sits on the same mist ground as PricingSection directly above,
+       so the two read as one continuous band; hence the small top padding. -->
+  <section id="news" aria-labelledby="heading-news" class="pt-4 pb-24 bg-mist">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeading
         id="heading-news"
