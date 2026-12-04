@@ -140,9 +140,9 @@ export const comparisons: Record<string, ComparisonData> = {
         description:
           'Supabase Pro is $25/mo per organization with usage-based overages on database, storage, and bandwidth. Eurobase Pro is €25/mo per project with fixed caps at Pro-tier levels; overage is a signal to upgrade to Team rather than a surprise line item.',
         bullets: [
-          'Free tier — Supabase: 50k MAU, 500 MB DB, 1 GB storage, 5 GB bandwidth, 200 realtime, pause after 7 days idle. Eurobase: 5k MAU, 512 MB DB, 512 MB storage, 2 GB bandwidth, 50 realtime, pause after 30 days idle. Every feature included; the tighter caps trade for a longer idle window and every-tier GDPR primitives.',
-          'Paid tier — Supabase Pro: $25/mo per org, usage-based over 100k MAU / 8 GB DB / 100 GB storage / 250 GB bandwidth. Eurobase Pro: €25/mo per project, fixed 100k MAU / 100 GB storage / 250 GB bandwidth / 10k realtime.',
-          'Team tier — Supabase Team: $599/mo per org (SSO, log retention). Eurobase Team: €149/mo per project, or €199/mo with high availability coming soon (dedicated PostgreSQL 16 on 2 vCPU / 4 GB RAM / 50 GB SSD, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon). Coming soon.',
+          'Free tier — Supabase: 50k MAU, 500 MB DB, 1 GB storage, 5 GB bandwidth, 200 realtime, pause after 7 days idle. Eurobase: 5k MAU, 500 MB DB, 512 MB storage, 2 GB bandwidth, 50 realtime, pause after 30 days idle. Every feature included; the tighter caps trade for a longer idle window and every-tier GDPR primitives.',
+          'Paid tier — Supabase Pro: $25/mo per org, usage-based over 100k MAU / 8 GB DB / 100 GB storage / 250 GB bandwidth. Eurobase Pro: €25/mo per project, fixed 100k MAU / 5 GB DB / 50 GB storage / 100 GB bandwidth / 10k realtime.',
+          'Team tier — Supabase Team: $599/mo per org (SSO, log retention). Eurobase Team: €149/mo per project, or €199/mo with high availability coming soon (dedicated PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database, 500 GB file storage, 1 TB bandwidth, 1M MAU, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon). Coming soon.',
           'Billing entity — Supabase: Supabase Inc. (Delaware). Eurobase: Eurobase OÜ (Estonia). Some EU procurement teams treat this as a hard requirement for VAT-reverse-charge simplicity.',
         ],
         paragraphs: [
@@ -216,7 +216,7 @@ export const comparisons: Record<string, ComparisonData> = {
       {
         question: 'How much does Supabase cost compared to Eurobase?',
         answer:
-          'Supabase Pro is $25/mo per organization with usage-based overages on database size, storage, and bandwidth. Eurobase Pro is €25/mo per project with fixed Pro-tier caps (100k MAU, 100 GB storage, 250 GB bandwidth, 10k realtime connections). Supabase Team is $599/mo per org; Eurobase Team is €149/mo per project, or €199/mo with high availability (coming soon, includes dedicated Postgres + SSO + RBAC). The Free tier compares roughly: Supabase 50k MAU / 500 MB DB with 7-day pause; Eurobase 5k MAU / 512 MB DB with 30-day pause plus every-tier GDPR primitives included free.',
+          'Supabase Pro is $25/mo per organization with usage-based overages on database size, storage, and bandwidth. Eurobase Pro is €25/mo per project with fixed Pro-tier caps (100k MAU, 5 GB DB, 50 GB storage, 100 GB bandwidth, 10k realtime connections). Supabase Team is $599/mo per org; Eurobase Team is €149/mo per project, or €199/mo with high availability (coming soon, includes dedicated Postgres + SSO + RBAC). The Free tier compares roughly: Supabase 50k MAU / 500 MB DB with 7-day pause; Eurobase 5k MAU / 500 MB DB with 30-day pause plus every-tier GDPR primitives included free.',
       },
       {
         question: 'Can I migrate from Supabase to Eurobase?',
@@ -326,9 +326,9 @@ export const comparisons: Record<string, ComparisonData> = {
         description:
           'Firebase Spark (free) covers small apps but caps hard at daily reads/writes and free Cloud Functions invocations. Firebase Blaze (pay-as-you-go) has no fixed monthly base and charges per Firestore read/write/delete plus storage, bandwidth, function invocations, and outbound network — which is where the horror-story bills come from. Eurobase Pro is €25/mo per project with fixed caps; overage is a signal to upgrade to Team rather than a surprise line item.',
         bullets: [
-          'Free tier — Firebase Spark: 50k Firestore reads/day, 20k writes/day, 1 GB storage, 10 GB bandwidth. Eurobase: 5k MAU, 512 MB DB, 512 MB storage, 2 GB bandwidth, 50 realtime, every-tier GDPR primitives included.',
-          'Paid tier — Firebase Blaze: pay-per-read/write/storage/bandwidth/invocation, no fixed base. Eurobase Pro: €25/mo per project, fixed 100k MAU / 100 GB storage / 250 GB bandwidth / 10k realtime.',
-          'Team / enterprise — Firebase: no fixed enterprise tier; you scale via GCP support contracts. Eurobase Team: €149/mo per project, or €199/mo with high availability coming soon (dedicated PostgreSQL 16 on 2 vCPU / 4 GB RAM / 50 GB SSD, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon). Coming soon.',
+          'Free tier — Firebase Spark: 50k Firestore reads/day, 20k writes/day, 1 GB storage, 10 GB bandwidth. Eurobase: 5k MAU, 500 MB DB, 512 MB storage, 2 GB bandwidth, 50 realtime, every-tier GDPR primitives included.',
+          'Paid tier — Firebase Blaze: pay-per-read/write/storage/bandwidth/invocation, no fixed base. Eurobase Pro: €25/mo per project, fixed 100k MAU / 5 GB DB / 50 GB storage / 100 GB bandwidth / 10k realtime.',
+          'Team / enterprise — Firebase: no fixed enterprise tier; you scale via GCP support contracts. Eurobase Team: €149/mo per project, or €199/mo with high availability coming soon (dedicated PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database, 500 GB file storage, 1 TB bandwidth, 1M MAU, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon). Coming soon.',
           'Billing entity — Firebase: Google Ireland Limited or Google LLC depending on region. Eurobase: Eurobase OÜ (Estonia). Some EU procurement teams treat this as a hard requirement for VAT-reverse-charge simplicity.',
         ],
         paragraphs: [
@@ -408,7 +408,7 @@ export const comparisons: Record<string, ComparisonData> = {
       {
         question: 'How much does Firebase cost compared to Eurobase?',
         answer:
-          "Firebase Spark (free) covers small apps but caps at daily read/write and function-invocation quotas. Firebase Blaze is pay-as-you-go: per Firestore read/write/delete, storage GB-month, bandwidth GB, function invocations, and outbound network — which is where the horror-story bills come from. Eurobase Pro is €25/mo per project with fixed Pro-tier caps (100k MAU, 100 GB storage, 250 GB bandwidth). If you run 10 near-idle side projects, Firebase is cheaper. If you have one read-heavy app burning €400/mo on Blaze, Eurobase Pro is a step down.",
+          "Firebase Spark (free) covers small apps but caps at daily read/write and function-invocation quotas. Firebase Blaze is pay-as-you-go: per Firestore read/write/delete, storage GB-month, bandwidth GB, function invocations, and outbound network — which is where the horror-story bills come from. Eurobase Pro is €25/mo per project with fixed Pro-tier caps (100k MAU, 5 GB DB, 50 GB storage, 100 GB bandwidth). If you run 10 near-idle side projects, Firebase is cheaper. If you have one read-heavy app burning €400/mo on Blaze, Eurobase Pro is a step down.",
       },
       {
         question: 'Can I migrate from Firebase to Eurobase?',
@@ -512,9 +512,9 @@ export const comparisons: Record<string, ComparisonData> = {
           'Appwrite repriced Appwrite Cloud in September 2025 — Pro is now $25/mo per project (the previous $15 rate applied per team member, not per organization) with usage-based overages. Eurobase Pro is €25/mo per project with fixed caps. Self-hosted Appwrite is still free plus the operational cost of running the stack.',
         bullets: [
           'Self-hosted — Appwrite: BSD-3-Clause, run it yourself (Docker Compose, MariaDB + Redis + optional components). Eurobase: source is public on GitHub under BUSL-1.1 with an Additional Use Grant permitting self-hosting for your own apps and internal tools (backend converts to Apache 2.0 four years after each commit; SDK + MCP server are MIT). We do not offer a supported self-host distribution today, but the code is not a black box.',
-          'Free tier — Appwrite Cloud: generous limits (250 concurrent realtime connections, 5 GB bandwidth) alongside functions, storage, and MAU caps. Eurobase: 5k MAU, 512 MB DB, 512 MB storage, 2 GB bandwidth, 50 realtime connections, pause after 30 days idle.',
-          'Paid tier — Appwrite Pro: $25/mo per project with usage-based overages. Eurobase Pro: €25/mo per project with fixed caps (100k MAU, 100 GB storage, 250 GB bandwidth, 10k realtime).',
-          'Enterprise / Team tier — Appwrite Scale is a custom-priced tier for higher usage and support. Eurobase Team: €149/mo per project, or €199/mo with high availability coming soon (dedicated Postgres, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon — invite-only beta today).',
+          'Free tier — Appwrite Cloud: generous limits (250 concurrent realtime connections, 5 GB bandwidth) alongside functions, storage, and MAU caps. Eurobase: 5k MAU, 500 MB DB, 512 MB storage, 2 GB bandwidth, 50 realtime connections, pause after 30 days idle.',
+          'Paid tier — Appwrite Pro: $25/mo per project with usage-based overages. Eurobase Pro: €25/mo per project with fixed caps (100k MAU, 5 GB DB, 50 GB storage, 100 GB bandwidth, 10k realtime).',
+          'Enterprise / Team tier — Appwrite Scale is a custom-priced tier for higher usage and support. Eurobase Team: €149/mo per project, or €199/mo with high availability coming soon (dedicated Postgres with a 100 GB database, 500 GB file storage, 1 TB bandwidth, 1M MAU, daily backups + on-demand snapshots, SSO, RBAC, audit trail; SOC 2 Type II coming soon — invite-only beta today).',
           'Billing entity — Appwrite Cloud: Appwrite Code Ltd (Israel). Eurobase: Eurobase OÜ (Estonia). Both count per project post-Sep 2025.',
         ],
       },
