@@ -402,7 +402,7 @@ export const pricing = {
     {
       name: 'Pro',
       price: '€25/mo',
-      description: 'For commercial use — production apps, side businesses, agency work, internal tools. 100,000 monthly active users, 100 GB storage, 250 GB bandwidth, 10,000 realtime connections. BYO SMTP, priority support. Never pauses. Priced per project.',
+      description: 'For commercial use — production apps, side businesses, agency work, internal tools. 100,000 monthly active users, 5 GB database, 50 GB storage, 100 GB bandwidth, 10,000 realtime connections. BYO SMTP, priority email support, email usage alerts. Never pauses. Priced per project; no limit on how many Pro projects you run.',
       icon: '\u26A1',
       highlighted: true,
     },
@@ -411,7 +411,7 @@ export const pricing = {
     {
       name: 'Pro+',
       price: '€49/mo',
-      description: 'Everything in Pro, on your own dedicated Postgres (2 vCPU / 2 GB RAM, France) instead of the shared cluster. Direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups + on-demand snapshots, and self-serve Postgres extensions from a supported list (pgvector, PostGIS and more). Priced per project. For production apps that need their own database, without the SSO and organisation features of Team.',
+      description: 'Everything in Pro, on your own dedicated Postgres (2 vCPU / 2 GB RAM, France) instead of the shared cluster, with more room: 250,000 monthly active users, 25 GB database, 200 GB storage, 500 GB bandwidth, 25,000 realtime connections. Direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups + on-demand snapshots, and self-serve Postgres extensions from a supported list (pgvector, PostGIS and more). Priced per project. For production apps that need their own database, without the SSO and organisation features of Team.',
       icon: '\uD83D\uDDC4\uFE0F',
       highlighted: false,
       comingSoon: true,
@@ -421,7 +421,7 @@ export const pricing = {
       price: '€149/mo',
       // HA is priced but not provisionable yet (euroback#1055).
       priceNote: '€199/mo with high availability (coming soon)',
-      description: 'Dedicated Postgres for production (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 50 GB Scaleway Block Storage 5k IOPS, France) with direct DATABASE_URL and an optional high-availability standby. 7-day retention on daily scheduled backups + on-demand snapshots + 1 restore/month included. SSO (OIDC) with org-level SSO-only switch, organisations + email-notified invites, org-level admin / member roles, priority support. Priced per project; Free, Pro and Team projects can share one org. Per-project RBAC, consolidated org invoicing and SAML SSO coming soon. For teams shipping regulated SMB software.',
+      description: 'Dedicated Postgres for production (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database on Scaleway Block Storage 5k IOPS, France) with direct DATABASE_URL. 1,000,000 monthly active users, 500 GB storage, 1 TB bandwidth, 50,000 realtime connections; a high-availability standby is coming soon. 7-day retention on daily scheduled backups + on-demand snapshots + 1 restore/month included. SSO (OIDC) with org-level SSO-only switch, organisations + email-notified invites, org-level admin / member roles, priority support (also as tickets from the console), signed DPA / AVV with TOMs on request. Priced per project; Free, Pro and Team projects can share one org. Consolidated org invoicing and SAML SSO coming soon. For teams shipping regulated SMB software.',
       icon: '\uD83C\uDFE2',
       highlighted: false,
       closedBeta: true,
@@ -447,13 +447,26 @@ export const pricing = {
     tiers: ['Free', 'Pro', 'Pro+', 'Team'] as const,
     categories: [
       {
+        title: 'Limits per project',
+        rows: [
+          { feature: 'Monthly active users', values: ['5,000', '100,000', '250,000', '1,000,000'] },
+          { feature: 'Database', values: ['500 MB (shared)', '5 GB (shared)', '25 GB (dedicated)', '100 GB (dedicated)'] },
+          { feature: 'File storage', values: ['512 MB', '50 GB', '200 GB', '500 GB'] },
+          { feature: 'Bandwidth per month', values: ['2 GB', '100 GB', '500 GB', '1 TB'] },
+          { feature: 'Realtime connections', values: ['50', '10,000', '25,000', '50,000'] },
+        ],
+      },
+      {
         title: 'Core platform',
         rows: [
           { feature: 'Postgres, Auth, Storage, Realtime, Functions', values: ['\u2713', '\u2713', '\u2713', '\u2713'] },
           { feature: 'DSAR export (Article 15 + 20)', values: ['\u2713', '\u2713', '\u2713', '\u2713'] },
           { feature: 'Article 30 RoPA + hash-chained audit log', values: ['\u2713', '\u2713', '\u2713', '\u2713'] },
-          { feature: 'Audit-log retention', values: ['90 days', '90 days', '90 days', '90 days'] },
-          { feature: 'BYO SMTP, priority support', values: [undefined, '\u2713', '\u2713', '\u2713'] },
+          { feature: 'Audit-log retention', values: ['90 days', '90 days', '90 days', '1 year'] },
+          { feature: 'Project members with roles (admin / developer / viewer)', values: ['\u2713', '\u2713', '\u2713', '\u2713'] },
+          { feature: 'Projects per account', values: ['2', 'Unlimited (+ up to 10 Free)', 'Unlimited (+ up to 10 Free)', 'Unlimited (+ up to 10 Free)'] },
+          { feature: 'BYO SMTP, priority email support', values: [undefined, '\u2713', '\u2713', '\u2713'] },
+          { feature: 'Support tickets from the console', values: [undefined, undefined, undefined, '\u2713'] },
           { feature: 'Email usage alerts (80% / 90% / 100% of quota)', values: [undefined, '\u2713', '\u2713', '\u2713'] },
           { feature: 'Slack / webhook quota alerts', values: [undefined, 'Coming soon', 'Coming soon', 'Coming soon'] },
         ],
@@ -481,7 +494,7 @@ export const pricing = {
           { feature: 'Mix Team / Pro / Free projects under one org', values: [undefined, undefined, undefined, '\u2713'] },
           { feature: 'Consolidated per-org invoicing', values: [undefined, undefined, undefined, 'Coming soon'] },
           { feature: 'SSO (SAML)', values: [undefined, undefined, undefined, 'Coming soon'] },
-          { feature: 'Per-project RBAC (Owner / Admin / Developer / Read-only)', values: [undefined, undefined, undefined, 'Coming soon'] },
+          { feature: 'Signed DPA / AVV with TOMs (on request)', values: [undefined, undefined, undefined, '\u2713'] },
           { feature: 'SOC 2 Type II', values: [undefined, undefined, undefined, 'Coming soon'] },
         ],
       },
@@ -1147,9 +1160,9 @@ Overages don't blackout your users. If you cross 100 GB storage or 250 GB egress
 
 ## Team — €149/mo per project
 
-*Updated 2026-12: Team is priced per project, not per organisation as this post first said. A high-availability option at €199/mo per project is coming soon.*
+*Updated 2026-12: Team is priced per project, not per organisation as this post first said. A high-availability option at €199/mo per project is coming soon. Pro's limits are 50 GB storage and 100 GB bandwidth (not 100 GB / 250 GB as first written), and plan quotas are alerted on (80 / 90 / 100 %), not enforced — there is no grace window or write block.*
 
-€149/mo per project buys a dedicated Postgres (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 50 GB Scaleway Block Storage 5k IOPS, France) with a direct \`DATABASE_URL\` for [Payload](https://payloadcms.com) / [Prisma](https://www.prisma.io) / [Drizzle](https://orm.drizzle.team) stacks, plus SSO (OIDC — Google Workspace, Microsoft Entra ID, Okta, Authentik, or any OIDC IdP), organisations + invites, org-level roles and priority support. Other projects in the same org keep their own per-project rate: **€25/mo Pro** (shared cluster — plenty for internal tooling up to 100 k MAU) or **€0 Free** (staging, scratch).
+€149/mo per project buys a dedicated Postgres (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database on Scaleway Block Storage 5k IOPS, France) with a direct \`DATABASE_URL\` for [Payload](https://payloadcms.com) / [Prisma](https://www.prisma.io) / [Drizzle](https://orm.drizzle.team) stacks, plus SSO (OIDC — Google Workspace, Microsoft Entra ID, Okta, Authentik, or any OIDC IdP), organisations + invites, org-level roles and priority support. Other projects in the same org keep their own per-project rate: **€25/mo Pro** (shared cluster — plenty for internal tooling up to 100 k MAU) or **€0 Free** (staging, scratch).
 
 **Data guarantees.** Scaleway RDB native scheduled backups (daily, 7-day retention), plus on-demand snapshots the customer can take before risky migrations. **1 restore per calendar month is included** — from either a scheduled backup or an on-demand snapshot, either counts against the same cap. Additional restores are a support conversation until we roll out usage-based billing.
 

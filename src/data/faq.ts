@@ -147,7 +147,7 @@ export const faq: FaqEntry[] = [
     category: 'Product & pricing',
     question: 'How much does Eurobase cost?',
     answer:
-      'Free for personal projects, learning, and development — non-commercial use only (5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections, every feature). €25/mo per project on Pro for commercial use (100,000 MAU, 100 GB storage, 250 GB bandwidth, 10,000 realtime cxns, BYO SMTP, quota alerts, never pauses). Pro+ with a dedicated Postgres (2 vCPU / 2 GB RAM), direct database URL and self-serve extensions is coming soon at €49/mo per project. A Team tier with dedicated Postgres per project is €149/mo per project, or €199/mo with high availability (coming soon).',
+      'Free for personal projects, learning, and development — non-commercial use only (5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections, every feature). €25/mo per project on Pro for commercial use (100,000 MAU, 5 GB database, 50 GB storage, 100 GB bandwidth, 10,000 realtime cxns, BYO SMTP, quota alerts, never pauses; no limit on the number of Pro projects). Pro+ with a dedicated Postgres (2 vCPU / 2 GB RAM), direct database URL and self-serve extensions is coming soon at €49/mo per project. A Team tier with dedicated Postgres per project is €149/mo per project, or €199/mo with high availability (coming soon).',
   },
   {
     id: 'dedicated-postgres',
@@ -217,7 +217,7 @@ export const faq: FaqEntry[] = [
     category: 'Product & pricing',
     question: 'What happens if I exceed the Pro-tier storage or bandwidth caps?',
     answer:
-      'No overnight blackout — that is a business-risk pattern paying customers can\'t manage, and one of the clearest pieces of feedback from beta users. The Pro-tier overage policy for public beta: (1) email alerts at 75% and 100% of the storage / bandwidth caps. (2) A 14-day soft-grace window where writes continue and the console shows the overage banner — enough time to upgrade to Team, buy an add-on capacity block, or optimise. (3) Only after the grace window does the affected module hard-block writes — and even then <strong>reads always continue</strong>. Team tier (dedicated Postgres per project + elastic storage tier) removes the caps entirely and is the recommended path for photo/video-heavy or streaming workloads. We do <strong>not</strong> meter per-GB overage on Pro — no surprise line items.',
+      'No overnight blackout — that is a business-risk pattern paying customers can\'t manage. Today the storage, bandwidth, database-size and monthly-active-user numbers of each plan are not hard limits: nothing is blocked or switched off when a project goes over them. On Pro and above the project owner gets an email at 80%, 90% and 100% of each quota, and we get in touch if a project stays well above its plan, so you can move it to a larger plan or optimise. We do <strong>not</strong> meter per-GB overage — no surprise line items.',
   },
   {
     id: 'realtime-connections',
@@ -238,7 +238,7 @@ export const faq: FaqEntry[] = [
     category: 'Product & pricing',
     question: 'What SLA do you commit to per tier?',
     answer:
-      'Free: no commitment. Pro: 99.5%/month, support response within 24h business hours. Team: 99.9%/month, response within 4h. No automatic downtime credits today — honest reflection of team size at launch. Credits land with the Team tier opening.',
+      'Free: no commitment. Pro: 99.5% monthly availability and priority email support (no fixed response time yet) — see the <a href="https://console.eurobase.app/legal/sla" class="text-amber-ink hover:underline">SLA</a>. Team is in closed beta and covered by best-effort support until it reaches general availability. No automatic downtime credits today — an honest reflection of our size.',
   },
   {
     id: 'continuity',
