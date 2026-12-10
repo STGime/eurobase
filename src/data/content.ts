@@ -110,6 +110,27 @@ export const news = {
   items: [
     {
       tag: 'Product update',
+      date: '2026-12-10',
+      title: "What's new in Eurobase: what we shipped since November",
+      paragraphs: [
+        'Auth emails now go out in each user\'s language, Free projects can have 50 edge functions, pgcrypto works in every project, and realtime keeps lists in sync when rows are deleted. Your own mail server works on every submission port, and paid projects have no limit.',
+        'Most of it works today without changing anything. The blog post has a short example for each feature, and a look at Pro+, which comes next.',
+      ],
+      stepsTitle: 'Highlights',
+      steps: [
+        'Auth emails in your users\' language',
+        '50 edge functions on Free, 60 s on every paid plan',
+        'pgcrypto in every project, no setup',
+        'Realtime DELETE events reach the row\'s owner',
+        'Custom SMTP on ports 465, 587 and 2525',
+        'No limit on paid projects',
+      ],
+      image: '/news-whats-new-december-2026.jpg',
+      imageAlt: "What's new in Eurobase, shipped since November: emails in your users' language, 50 edge functions on Free, pgcrypto in every project, realtime deletes, your own mail server, and more.",
+      primaryLink: { label: 'Read what\'s new', href: '/blog/whats-new-in-eurobase-december-2026' },
+    },
+    {
+      tag: 'Product update',
       date: '2026-11-16',
       title: "What's new in Eurobase: ten things we shipped since October",
       paragraphs: [
@@ -554,6 +575,117 @@ export const blog = {
   headline: 'From the blog',
   description: 'Thoughts on European data sovereignty, cloud infrastructure, and building for developers.',
   posts: [
+    {
+      slug: 'whats-new-in-eurobase-december-2026',
+      title: "What's new in Eurobase: what we shipped since November",
+      excerpt: 'Auth emails in your users\' language, 50 edge functions on Free and 60 seconds on every paid plan, service-role writes from functions, pgcrypto in every project, realtime deletes, custom SMTP on every submission port, unlimited paid projects and SDK 0.15, each with a short example, plus a first look at Pro+.',
+      date: '2026-12-10',
+      author: 'Stefan Gimeson',
+      readTime: '5 min read',
+      image: '/blog-whats-new-december-2026.jpg',
+      content: `The weather in my part of the world makes you want to never leave the house again, so it's a good time to build something. Since our [November update](/blog/whats-new-in-eurobase-november-2026) we shipped a set of features, most of them asked for by people building on Eurobase. Here are the ones that matter most, a few smaller things, and a look at the plan that comes next.
+
+Everything below is live. Where a feature needs a newer SDK, we say so. Run \`npm install @eurobase/sdk@latest\` to get version 0.15, which has all of them.
+
+## 1. Auth emails in your users' language
+
+Sign-in links, email confirmations and password resets now go out in each user's language. Supported today: English, German, French, Dutch, Swedish, Spanish and Norwegian. Other languages fall back to your project's default.
+
+Set it once on the client, and the SDK sends the device's language with sign-up and the other auth emails (SDK 0.14 or newer):
+
+\`\`\`ts
+const eb = createClient({ url, apiKey, locale: 'auto' })
+
+// or per call
+await eb.auth.signUp({ email, password, locale: 'de' })
+\`\`\`
+
+At sign-up the language is stored with the user, so their later emails use it too. You can see and change it on the console's **Users** page, or from your server with \`auth.admin.updateUserById(id, { locale: 'fr' })\`. Without a \`locale\`, nothing changes: your project's default language applies.
+
+## 2. More room for edge functions
+
+- **Free projects can have 50 functions** instead of 3. Pro projects can have 500, and Team as many as they need.
+- **60 seconds on every paid plan**, also when the function is called over HTTP. Free keeps 10 seconds.
+- **Writes the user may not make.** A function called by a signed-in user runs its SQL as that user, so your row-level security applies. Some writes the user must never make directly, such as a credit balance or a subscription. For those, check the request first, then use \`ctx.db.asService()\`:
+
+\`\`\`ts
+import type { EdgeHandler } from '@eurobase/sdk/functions'
+
+const handler: EdgeHandler = async (req, ctx) => {
+  // as the signed-in user: RLS applies
+  const { offerId } = await req.json()
+  const rows = await ctx.db.sql('SELECT price FROM offers WHERE id = $1', [offerId])
+
+  // as the service role, for this one statement
+  await ctx.db.asService().sql(
+    'UPDATE credits SET balance = balance - $1 WHERE user_id = $2',
+    [rows[0].price, ctx.user.id],
+  )
+  return Response.json({ ok: true })
+}
+export default handler
+\`\`\`
+
+It's off by default. Switch it on per function with \`eurobase edge-functions deploy my-function --allow-service-role\`.
+
+Database errors in functions now also carry the Postgres error code (\`err.code\`, for example \`"23505"\` for a duplicate key), so you can tell a conflict from a real failure.
+
+## 3. pgcrypto in every project
+
+Hashing, random bytes and encryption functions from pgcrypto work in every project, by their plain names, in the SQL editor, database functions, migrations, cron jobs and edge functions:
+
+\`\`\`sql
+SELECT crypt('my password', gen_salt('bf'));   -- bcrypt hash
+SELECT encode(digest('hello', 'sha256'), 'hex');
+SELECT gen_random_bytes(16);
+\`\`\`
+
+No setup needed. If your project has its own function with the same name, yours still wins.
+
+## 4. Realtime: deletes reach the row's owner
+
+When a row is deleted through the data API, the user it belonged to now gets the DELETE event, just like they already got INSERT and UPDATE. Lists stay in sync on every device without a reload. The event carries only the row's id.
+
+## 5. Your own mail server, on any submission port
+
+Custom SMTP (Pro and up) works on ports 465, 587 and 2525. The console now offers those three ports in a list and sets the matching encryption for you. Finally.
+
+## 6. No limit on paid projects
+
+Create as many paid projects as you need. While you pay for one, you can also keep up to 10 Free projects next to it. If you stop paying, your Free projects stay; you just can't add new ones beyond the Free limit.
+
+## 7. SDK 0.15: primary keys and unique columns
+
+\`eb.db.schema.createTable()\` now creates real constraints for \`primary_key: true\`, and there's a new \`unique: true\` for single columns:
+
+\`\`\`ts
+await eb.db.schema.createTable('posts', {
+  columns: [
+    { name: 'id', type: 'uuid', primary_key: true, default_value: 'gen_random_uuid()' },
+    { name: 'slug', type: 'text', unique: true },
+    { name: 'title', type: 'text' },
+  ],
+})
+\`\`\`
+
+Tables created through the SDK before 6 December didn't get their primary key. If you made tables that way, add one in a migration or the console's table editor.
+
+## And smaller things
+
+- A **Service only** RLS preset in the console (only your secret key can read or write the table), and tables on **Read only** now show their preset as active.
+- The schema API reports whether each trigger is enabled and which tables force row-level security.
+- A redirect from an edge function now reaches the caller as a redirect.
+- \`auth.signOut()\` (SDK 0.14.1) tells you when the server couldn't confirm the sign-out.
+- New docs on how your SQL runs (transactions, search path, time limits) and on refresh-token lifetime and rotation.
+- Signing up for Eurobase now uses a self-hosted proof-of-work check instead of a third-party CAPTCHA, so no data goes to another provider.
+
+## Coming soon: Pro+
+
+Pro+ is Pro with a PostgreSQL database of its own instead of a place on the shared one: 25 GB of database, 200 GB of file storage and the same Eurobase features, for €49 a month. We'll let you know as soon as you can pick it in the console.
+
+Thank you to everyone who sent questions and bug reports. Keep them coming at [contact@eurobase.app](mailto:contact@eurobase.app).`,
+      references: [],
+    },
     {
       slug: 'whats-new-in-eurobase-november-2026',
       title: "What's new in Eurobase: ten things we shipped since October",
