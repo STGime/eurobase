@@ -132,6 +132,7 @@ export const news = {
     {
       tag: 'Product update',
       date: '2026-11-16',
+      archived: true,
       title: "What's new in Eurobase: ten things we shipped since October",
       paragraphs: [
         'The last five weeks were busy. Your app can now call database functions straight from the SDK, check user tokens on its own server, and let users sign in with a passkey. Scheduled jobs run in your timezone, and your AI assistant can deploy edge functions for you.',
