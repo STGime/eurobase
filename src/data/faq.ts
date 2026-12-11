@@ -222,7 +222,7 @@ export const faq: FaqEntry[] = [
   {
     id: 'realtime-connections',
     category: 'Product & pricing',
-    question: 'How is the "10,up to 000 realtime connections" cap counted?',
+    question: 'How is the "10,000 realtime connections" cap counted?',
     answer:
       'Active concurrent WebSocket connections. No hard limit on messages/second or connection duration today, but soft fair-use at ~100 msg/s per connection and ~1M msg/s per project — raiseable on request. Practical connection duration is bounded by TCP keepalive + our load-balancer idle timeout (600 s).',
   },
