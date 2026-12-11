@@ -147,7 +147,7 @@ export const faq: FaqEntry[] = [
     category: 'Product & pricing',
     question: 'How much does Eurobase cost?',
     answer:
-      'Free for personal projects, learning, and development — non-commercial use only (5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections, every feature). €25/mo per project on Pro for commercial use (100,000 MAU, 5 GB database, 50 GB storage, 100 GB bandwidth, 10,000 realtime cxns, BYO SMTP, quota alerts, never pauses; no limit on the number of Pro projects). Pro+ with a dedicated Postgres (2 vCPU / 2 GB RAM), direct database URL and self-serve extensions is coming soon at €49/mo per project. A Team tier with dedicated Postgres per project is €149/mo per project, or €199/mo with high availability (coming soon).',
+      'Free for personal projects, learning, and development — non-commercial use only (5,000 monthly active users, 512 MB storage, 2 GB bandwidth, up to 50 realtime connections, every feature). €25/mo per project on Pro for commercial use (100,000 MAU, 5 GB database, 50 GB storage, 100 GB bandwidth, up to 10,000 realtime connections, BYO SMTP, quota alerts, never pauses; no limit on the number of Pro projects). Pro+ with a dedicated Postgres (2 vCPU / 2 GB RAM), direct database URL and self-serve extensions is coming soon at €49/mo per project. A Team tier with dedicated Postgres per project is €149/mo per project, or €199/mo with high availability (coming soon).',
   },
   {
     id: 'dedicated-postgres',

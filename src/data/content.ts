@@ -417,14 +417,14 @@ export const pricing = {
     {
       name: 'Free',
       price: 'Free',
-      description: 'For personal projects, learning, and development — non-commercial use only. 5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections. All auth methods and every feature included. Projects auto-pause after 30 days idle — a single request wakes them.',
+      description: 'For personal projects, learning, and development — non-commercial use only. 5,000 monthly active users, 512 MB storage, 2 GB bandwidth, up to 50 realtime connections. All auth methods and every feature included. Projects auto-pause after 30 days idle — a single request wakes them.',
       icon: '\uD83D\uDE80',
       highlighted: false,
     },
     {
       name: 'Pro',
       price: '€25/mo',
-      description: 'For commercial use — production apps, side businesses, agency work, internal tools. 100,000 monthly active users, 5 GB database, 50 GB storage, 100 GB bandwidth, 10,000 realtime connections. BYO SMTP, priority email support, email usage alerts. Never pauses. Priced per project; no limit on how many Pro projects you run.',
+      description: 'For commercial use — production apps, side businesses, agency work, internal tools. 100,000 monthly active users, 5 GB database, 50 GB storage, 100 GB bandwidth, up to 10,000 realtime connections. BYO SMTP, priority email support, email usage alerts. Never pauses. Priced per project; no limit on how many Pro projects you run.',
       icon: '\u26A1',
       highlighted: true,
     },
@@ -433,7 +433,7 @@ export const pricing = {
     {
       name: 'Pro+',
       price: '€49/mo',
-      description: 'Everything in Pro, on your own dedicated Postgres (2 vCPU / 2 GB RAM, France) instead of the shared cluster, with more room: 250,000 monthly active users, 25 GB database, 200 GB storage, 500 GB bandwidth, 25,000 realtime connections. Direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups + on-demand snapshots, and self-serve Postgres extensions from a supported list (pgvector, PostGIS and more). Priced per project. For production apps that need their own database, without the SSO and organisation features of Team.',
+      description: 'Everything in Pro, on your own dedicated Postgres (2 vCPU / 2 GB RAM, France) instead of the shared cluster, with more room: 250,000 monthly active users, 25 GB database, 200 GB storage, 500 GB bandwidth, up to 25,000 realtime connections. Direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups + on-demand snapshots, and self-serve Postgres extensions from a supported list (pgvector, PostGIS and more). Priced per project. For production apps that need their own database, without the SSO and organisation features of Team.',
       icon: '\uD83D\uDDC4\uFE0F',
       highlighted: false,
       comingSoon: true,
@@ -443,7 +443,7 @@ export const pricing = {
       price: '€149/mo',
       // HA is priced but not provisionable yet (euroback#1055).
       priceNote: '€199/mo with high availability (coming soon)',
-      description: 'Dedicated Postgres for production (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database on Scaleway Block Storage 5k IOPS, France) with direct DATABASE_URL. 1,000,000 monthly active users, 500 GB storage, 1 TB bandwidth, 50,000 realtime connections; a high-availability standby is coming soon. 7-day retention on daily scheduled backups + on-demand snapshots + 1 restore/month included. SSO (OIDC) with org-level SSO-only switch, organisations + email-notified invites, org-level admin / member roles, priority support (also as tickets from the console), signed DPA / AVV with TOMs on request. Priced per project; Free, Pro and Team projects can share one org. Consolidated org invoicing and SAML SSO coming soon. For teams shipping regulated SMB software.',
+      description: 'Dedicated Postgres for production (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database on Scaleway Block Storage 5k IOPS, France) with direct DATABASE_URL. 1,000,000 monthly active users, 500 GB storage, 1 TB bandwidth, up to 50,000 realtime connections; a high-availability standby is coming soon. 7-day retention on daily scheduled backups + on-demand snapshots + 1 restore/month included. SSO (OIDC) with org-level SSO-only switch, organisations + email-notified invites, org-level admin / member roles, priority support (also as tickets from the console), signed DPA / AVV with TOMs on request. Priced per project; Free, Pro and Team projects can share one org. Consolidated org invoicing and SAML SSO coming soon. For teams shipping regulated SMB software.',
       icon: '\uD83C\uDFE2',
       highlighted: false,
       closedBeta: true,
@@ -475,7 +475,7 @@ export const pricing = {
           { feature: 'Database', values: ['500 MB (shared)', '5 GB (shared)', '25 GB (dedicated)', '100 GB (dedicated)'] },
           { feature: 'File storage', values: ['512 MB', '50 GB', '200 GB', '500 GB'] },
           { feature: 'Bandwidth per month', values: ['2 GB', '100 GB', '500 GB', '1 TB'] },
-          { feature: 'Realtime connections', values: ['50', '10,000', '25,000', '50,000'] },
+          { feature: 'Realtime connections (up to)', values: ['50', '10,000', '25,000', '50,000'] },
         ],
       },
       {
@@ -1285,7 +1285,7 @@ No credit card. No feature paywall. The four numeric caps + the non-commercial-u
 
 ## Pro — €25 per project per month
 
-100,000 MAU, 100 GB storage, 250 GB egress, 10,000 realtime connections. BYO SMTP, priority support, never pauses. €25 per month, per project, billed in EUR. Priced per project rather than per organisation because our closed-beta customers overwhelmingly told us that was cleaner — one bill per production surface, no shared-pool fights inside a company.
+100,000 MAU, 100 GB storage, 250 GB egress, up to 10,000 realtime connections. BYO SMTP, priority support, never pauses. €25 per month, per project, billed in EUR. Priced per project rather than per organisation because our closed-beta customers overwhelmingly told us that was cleaner — one bill per production surface, no shared-pool fights inside a company.
 
 Payments through [Mollie](https://mollie.com) (Dutch, EU-headquartered, already in our sub-processor registry). SEPA direct debit, iDEAL, Bancontact, Sofort, plus the usual card set. Invoices land in the console the moment they clear.
 
