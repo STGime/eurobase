@@ -47,6 +47,11 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/DsarFeaturePage.vue'),
   },
   {
+    path: '/dedicated-postgres',
+    name: 'dedicated-postgres',
+    component: () => import('@/pages/DedicatedPostgresPage.vue'),
+  },
+  {
     path: '/integrations/lovable',
     name: 'integration-lovable',
     component: () => import('@/pages/LovableIntegrationPage.vue'),

@@ -136,6 +136,16 @@ const config: UserConfig = {
         `<meta property="og:type" content="${meta.ogType}" />`,
       )
 
+      // Page structured data, so crawlers that don't run JS see it. The
+      // page's own client-side copy checks for this marker.
+      if (meta.jsonLd) {
+        const json = JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')
+        html = html.replace(
+          /<\/head>/i,
+          `<script type="application/ld+json" data-route-ld="true">${json}</script></head>`,
+        )
+      }
+
       return html
     },
   },

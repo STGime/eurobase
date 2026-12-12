@@ -15,6 +15,8 @@
 import { blog } from '../data/content'
 import { comparisons } from '../data/comparisons'
 import { vendors as sovereigntyVendors, getVendor as getSovereigntyVendor } from '../data/sovereignty'
+import { dedicatedPostgres } from '../data/dedicatedPostgres'
+import { dedicatedPostgresJsonLd } from './dedicatedPostgresJsonLd'
 
 const SITE_ORIGIN = 'https://eurobase.app'
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`
@@ -36,6 +38,8 @@ export interface RouteMeta {
   ogDescription: string
   ogImage: string
   ogType: 'website' | 'article'
+  // Structured data written into the pre-rendered page's <head>.
+  jsonLd?: object
 }
 
 // Static-route metadata. Homepage (/) is served by index.html's
@@ -43,6 +47,14 @@ export interface RouteMeta {
 // values render unchanged. Legal-boilerplate pages (privacy/terms/
 // legal) inherit the shell too until they get their own copy.
 const staticRouteMeta: Record<string, Omit<RouteMeta, 'canonical' | 'ogType'>> = {
+  [dedicatedPostgres.path]: {
+    title: dedicatedPostgres.title,
+    description: dedicatedPostgres.description,
+    ogTitle: dedicatedPostgres.title,
+    ogDescription: dedicatedPostgres.description,
+    ogImage: DEFAULT_OG_IMAGE,
+    jsonLd: dedicatedPostgresJsonLd(),
+  },
   '/integrations/lovable': {
     title: 'Lovable with an EU backend: connect Lovable to Eurobase',
     description:
