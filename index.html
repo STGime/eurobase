@@ -21,7 +21,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://eurobase.app/" />
     <meta property="og:title" content="Eurobase — The Sovereign, GDPR-Native BaaS for Europe" />
-    <meta property="og:description" content="Firebase / Supabase EU region is not GDPR-safe — US-owned means CLOUD Act reach, and your DPA is theater until the vendor leaves US jurisdiction. Eurobase: EU company, EU-hosted, EU-native payments. Migrate off Supabase or Firebase in an afternoon. Free, €25/mo Pro. Pro+ with dedicated Postgres coming soon at €49/mo." />
+    <meta property="og:description" content="Firebase / Supabase EU region is not GDPR-safe — US-owned means CLOUD Act reach, and your DPA is theater until the vendor leaves US jurisdiction. Eurobase: EU company, EU-hosted, EU-native payments. Migrate off Supabase or Firebase in an afternoon. Free, €25/mo Pro. Pro+ with dedicated Postgres coming soon at €59/mo." />
     <meta property="og:image" content="https://eurobase.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -67,9 +67,9 @@
           "@type": "Offer",
           "name": "Pro+",
           "priceCurrency": "EUR",
-          "price": "49",
+          "price": "59",
           "availability": "https://schema.org/PreOrder",
-          "description": "€49/mo per project (coming soon). Everything in Pro on a dedicated PostgreSQL instance (2 vCPU / 2 GB RAM, France), direct DATABASE_URL, daily backups + on-demand snapshots, self-serve Postgres extensions from a supported list."
+          "description": "€59/mo per project (coming soon). Everything in Pro on a dedicated PostgreSQL instance (2 vCPU / 2 GB RAM, France), direct DATABASE_URL, daily backups, self-serve Postgres extensions from a supported list."
         },
         {
           "@type": "Offer",
@@ -280,7 +280,7 @@
           "name": "Is Eurobase free to use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The Free tier includes 5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections, and every feature — no credit card required. Projects auto-pause after 30 days idle and wake on the first request. Pro is €25/mo per project (no pausing, custom email templates, BYO SMTP, quota alerts, 100,000 MAU). Pro+ with a dedicated Postgres (2 vCPU / 2 GB RAM), direct database URL and self-serve extensions is coming soon at €49/mo per project. A Team tier with dedicated PostgreSQL 16 (2 vCPU / 4 GB RAM / 50 GB SSD, France) is €149/mo per project, or €199/mo with high availability (coming soon)."
+            "text": "Yes. The Free tier includes 5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections, and every feature — no credit card required. Projects auto-pause after 30 days idle and wake on the first request. Pro is €25/mo per project (no pausing, custom email templates, BYO SMTP, quota alerts, 100,000 MAU). Pro+ with a dedicated Postgres (2 vCPU / 2 GB RAM), direct database URL and self-serve extensions is coming soon at €59/mo per project. A Team tier with dedicated PostgreSQL 16 (2 vCPU / 4 GB RAM / 50 GB SSD, France) is €149/mo per project, or €199/mo with high availability (coming soon)."
           }
         },
         {
@@ -376,7 +376,7 @@
           "name": "Can I get my own dedicated Postgres database on Eurobase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, on two plans. Pro+ (coming soon, €49/mo per project) runs your project on its own Postgres instance (2 vCPU / 2 GB RAM, France) with a direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups, on-demand snapshots and self-serve extensions from a supported list. Team (€149/mo per project, invite-only today) has a larger instance (2 vCPU / 4 GB RAM), SSO and organisations, with a high-availability option at €199/mo coming soon. Free and Pro projects share a Postgres cluster."
+            "text": "Yes, on two plans. Pro+ (coming soon, €59/mo per project) runs your project on its own Postgres instance (2 vCPU / 2 GB RAM, France) with a direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups and self-serve extensions from a supported list. Team (€149/mo per project, invite-only today) has a larger instance (2 vCPU / 4 GB RAM), SSO and organisations, with a high-availability option at €199/mo coming soon. Free and Pro projects share a Postgres cluster."
           }
         },
         {
@@ -384,7 +384,7 @@
           "name": "Are automatic backups included?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Free and Pro projects share a pooled Postgres cluster (Scaleway Managed Database, France) with cluster-level snapshots (daily, 7-day retention). Restores go through support. Pro+ (coming soon) and Team get dedicated Postgres per project. Team includes daily scheduled backups (7-day retention) plus customer-triggered on-demand snapshots and 1 self-service restore per calendar month — from either source, either counts against the same cap. On every tier, `eurobase db dump` produces a standard pg_dump you can export anywhere at any time — the first-line reversibility guarantee independent of us."
+            "text": "Free and Pro projects share a pooled Postgres cluster (Scaleway Managed Database, France) with cluster-level snapshots (daily, 7-day retention). Restores go through support. Pro+ (coming soon) and Team get dedicated Postgres per project. Team includes daily scheduled backups (7-day retention) and 1 self-service restore per calendar month. On every tier, `eurobase db dump` produces a standard pg_dump you can export anywhere at any time — the first-line reversibility guarantee independent of us."
           }
         },
         {
@@ -792,7 +792,7 @@
         <ul>
           <li><strong>Free</strong> — 5,000 MAU, 512 MB storage, 2 GB bandwidth, 50 realtime connections, every feature. Projects auto-pause after 30 days idle. No credit card required.</li>
           <li><strong>Pro (€25/mo per project)</strong> — 100,000 MAU, 100 GB storage, 250 GB bandwidth, 10,000 realtime connections. BYO SMTP, quota alerts, priority support. Never pauses.</li>
-          <li><strong>Pro+ (€49/mo per project — coming soon)</strong> — Everything in Pro on a dedicated PostgreSQL instance (2 vCPU / 2 GB RAM, France), direct DATABASE_URL, daily backups + on-demand snapshots, self-serve Postgres extensions from a supported list.</li>
+          <li><strong>Pro+ (€59/mo per project — coming soon)</strong> — Everything in Pro on a dedicated PostgreSQL instance (2 vCPU / 2 GB RAM, France), direct DATABASE_URL, daily backups, self-serve Postgres extensions from a supported list.</li>
           <li><strong>Team (€149/mo per project, €199/mo with high availability — coming soon)</strong> — Dedicated PostgreSQL 16 per project (2 vCPU / 4 GB RAM / 50 GB SSD, France), daily backups + on-demand snapshots (7-day retention) with 1 restore/month included, SSO, RBAC, audit trail. SOC 2 Type II coming soon.</li>
         </ul>
         <p>Closed-beta testers get founder-friendly pricing locked in when the Pro tier opens.</p>
