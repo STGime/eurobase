@@ -16,6 +16,14 @@
             <span class="text-xs bg-white/10 text-text-light px-2 py-1 rounded">EU-Native</span>
             <span class="text-xs bg-accent-gold/20 text-accent-gold px-2 py-1 rounded">GDPR-Ready</span>
           </div>
+          <a
+            href="https://europeantechmap.eu/company/eurobase?utm_source=badge&utm_medium=embed&utm_campaign=vendor_badge&utm_content=free"
+            target="_blank"
+            rel="noopener"
+            class="mt-4 inline-block"
+          >
+            <img src="https://europeantechmap.eu/badge/eurobase.svg" alt="Listed on European Tech Map" width="160" />
+          </a>
         </div>
 
         <div>
