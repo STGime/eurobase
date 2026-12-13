@@ -1381,6 +1381,8 @@ Overages don't blackout your users. If you cross 100 GB storage or 250 GB egress
 
 *Updated 2026-12: Team is priced per project, not per organisation as this post first said. A high-availability option at €199/mo per project is coming soon. Pro's limits are 50 GB storage and 100 GB bandwidth (not 100 GB / 250 GB as first written), and plan quotas are alerted on (80 / 90 / 100 %), not enforced — there is no grace window or write block.*
 
+*Correction 2026-12-13: \`eurobase db dump\` prints your schema, not your data, and the CLI has no one-command export. The full export of a project (the schema as SQL, every table as JSON or CSV) is in the console on every plan, and Pro+ and Team projects also get a direct database connection for \`pg_dump\`.*
+
 €149/mo per project buys a dedicated Postgres (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database on Scaleway Block Storage 5k IOPS, France) with a direct \`DATABASE_URL\` for [Payload](https://payloadcms.com) / [Prisma](https://www.prisma.io) / [Drizzle](https://orm.drizzle.team) stacks, plus SSO (OIDC — Google Workspace, Microsoft Entra ID, Okta, Authentik, or any OIDC IdP), organisations + invites, org-level roles and priority support. Other projects in the same org keep their own per-project rate: **€25/mo Pro** (shared cluster — plenty for internal tooling up to 100 k MAU) or **€0 Free** (staging, scratch).
 
 **Data guarantees.** Scaleway RDB native scheduled backups (daily, 7-day retention), plus on-demand snapshots the customer can take before risky migrations. **1 restore per calendar month is included** — from either a scheduled backup or an on-demand snapshot, either counts against the same cap. Additional restores are a support conversation until we roll out usage-based billing.
