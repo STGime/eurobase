@@ -385,7 +385,7 @@
           "name": "Are automatic backups included?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Free and Pro projects share a pooled Postgres cluster (Scaleway Managed Database, France) with cluster-level snapshots (daily, 7-day retention). Restores go through support. Pro+ and Team get dedicated Postgres per project. Team includes daily scheduled backups (7-day retention) plus customer-triggered on-demand snapshots and 1 self-service restore per calendar month — from either source, either counts against the same cap. On every tier, `eurobase db dump` produces a standard pg_dump you can export anywhere at any time — the first-line reversibility guarantee independent of us."
+            "text": "Free and Pro projects share a pooled Postgres cluster (Scaleway Managed Database, France) with cluster-level snapshots (daily, 7-day retention). Restores go through support. Pro+ and Team get dedicated Postgres per project. Team includes daily scheduled backups (7-day retention) plus customer-triggered on-demand snapshots and 1 self-service restore per calendar month — from either source, either counts against the same cap. On every tier, the compliance export gives you every table as JSON or CSV in a ZIP, and `eurobase db dump` prints the schema. Pro+ and Team projects also get a direct DATABASE_URL for a real pg_dump. That reversibility is the first-line guarantee independent of us."
           }
         },
         {

@@ -651,7 +651,7 @@ Stay on **Pro** (€25/mo) if the shared cluster's 5 GB database and the SDK and
 
 ## Moving an existing project
 
-Pro+ is for new projects today. Moving an existing Free or Pro project onto its own database is on the way. Until then, you can copy your data across with the export in the console or with \`pg_dump\`.
+Pro+ is for new projects today. Moving an existing Free or Pro project onto its own database is on the way. Until then, export the old project from the console (the schema as SQL, every table as JSON or CSV) and load it into the new database over its direct connection.
 
 ## Pricing
 

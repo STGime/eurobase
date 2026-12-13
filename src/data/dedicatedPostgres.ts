@@ -91,7 +91,7 @@ export const dedicatedPostgres = {
     },
     {
       q: 'Can I move an existing Pro project to Pro+?',
-      a: 'Pro+ is for new projects today. Moving an existing project is on the way; until then you can copy your data across with the export or pg_dump.',
+      a: 'Pro+ is for new projects today. Moving an existing project is on the way; until then you can export the old project from the console (the schema as SQL, every table as JSON or CSV) and load it into the new database over its direct connection.',
     },
   ],
 } as const
