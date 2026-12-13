@@ -109,8 +109,31 @@ export const news = {
   description: 'New features and integrations, as they ship.',
   items: [
     {
+      tag: 'Now available',
+      date: '2026-12-13',
+      title: 'Pro+ is here: your own PostgreSQL database in the EU for €59/mo',
+      paragraphs: [
+        'Pro+ gives a project a PostgreSQL 16 instance of its own instead of a place on the shared cluster. It runs in Paris, is encrypted at rest from the start, and comes with the whole Eurobase backend around it.',
+        'Pick Pro+ when you create a new project in the console. The database is ready a few minutes after payment, with a direct connection URL for Prisma, Drizzle, psql and anything else that speaks Postgres.',
+      ],
+      stepsTitle: 'What you get',
+      steps: [
+        'PostgreSQL 16 on 2 vCPU / 2 GB RAM, 25 GB for your data',
+        'A direct connection URL, owner and read-only',
+        'Daily backups, snapshots and one restore a month',
+        'Encrypted at rest, hosted in Paris',
+        'Self-serve extensions such as pgvector and PostGIS',
+        '250,000 monthly active users, 200 GB file storage',
+      ],
+      image: '/news-pro-plus-available.jpg',
+      imageAlt: 'Pro+ is here: your own PostgreSQL in the EU for €59 a month. Dedicated PostgreSQL 16, direct connection URL, daily backups and snapshots, encrypted at rest, hosted in Paris.',
+      primaryLink: { label: 'Read the announcement', href: '/blog/pro-plus-dedicated-postgres-now-available' },
+      secondaryLink: { label: 'See what Pro+ includes', href: '/dedicated-postgres' },
+    },
+    {
       tag: 'Product update',
       date: '2026-12-10',
+      archived: true,
       title: "What's new in Eurobase: what we shipped since November",
       paragraphs: [
         'Auth emails now go out in each user\'s language, Free projects can have 50 edge functions, pgcrypto works in every project, and realtime keeps lists in sync when rows are deleted. Your own mail server works on every submission port, and paid projects have no limit.',
@@ -575,6 +598,69 @@ export const blog = {
   description: 'Thoughts on European data sovereignty, cloud infrastructure, and building for developers.',
   posts: [
     {
+      slug: 'pro-plus-dedicated-postgres-now-available',
+      title: 'Pro+ is here: your own PostgreSQL database in the EU for €59/mo',
+      excerpt: 'Pro+ gives a project its own PostgreSQL 16 instance in Paris: 25 GB, encrypted at rest, daily backups and snapshots, a direct connection URL and self-serve extensions, with the whole Eurobase backend around it. €59 a month per project.',
+      date: '2026-12-13',
+      author: 'Stefan Gimeson',
+      readTime: '3 min read',
+      image: '/blog-pro-plus-available.jpg',
+      content: `Pro+ is available today. It gives your project a PostgreSQL database of its own, not a place on a shared cluster, for €59 a month per project. Everything else you know from Eurobase comes with it: auth, file storage, edge functions, cron jobs, realtime and the GDPR tooling.
+
+We built it because many of you asked for the same two things: room to grow beyond the shared cluster's limits, and a direct connection for tools that want raw Postgres. Pro+ answers both without the SSO and organisation features of Team, at a price that works for a single production app.
+
+## What you get
+
+- **A whole instance.** PostgreSQL 16 on 2 vCPU and 2 GB RAM, with 25 GB for your data. No other customer's queries run on it.
+- **A direct connection.** A connection URL over TLS with full owner access, plus a separate read-only login for reporting tools.
+- **Backups you control.** Daily automatic backups kept for 7 days, snapshots you take yourself before a risky change, and one restore per month included.
+- **Encrypted at rest.** The database volume and the project's file storage are encrypted from the moment they are created.
+- **Extensions on your terms.** Create the supported extensions you need yourself, such as pgvector and PostGIS.
+- **More room for the backend.** 250,000 monthly active users, 200 GB of file storage, 500 GB of bandwidth a month and up to 25,000 realtime connections.
+
+Your database, its backups and your files are stored in Paris, France, and Eurobase is an EU company working with EU providers, payments included.
+
+## How to start
+
+1. In the console, go to **Projects → New project** and pick **Pro+**.
+2. Pay by card or PayPal. The project is created when the payment goes through.
+3. A few minutes later the database is ready. Open **Project → Database → Connection** for the connection URLs.
+
+Then connect the way you already do:
+
+\`\`\`bash
+psql "postgres://…@…:…/rdb?sslmode=require"
+\`\`\`
+
+\`\`\`ts
+// Prisma, Drizzle, Payload or Directus: put the URL in DATABASE_URL
+DATABASE_URL="postgres://…@…:…/rdb?sslmode=require"
+\`\`\`
+
+And add an extension when you need one:
+
+\`\`\`sql
+CREATE EXTENSION IF NOT EXISTS vector;
+\`\`\`
+
+The SDK works exactly as on every other plan, so an app built on Free or Pro runs on Pro+ without code changes.
+
+## Pro or Pro+?
+
+Stay on **Pro** (€25/mo) if the shared cluster's 5 GB database and the SDK and REST API are all you need. Choose **Pro+** (€59/mo) when you want your own instance, more room, a direct Postgres URL or per-project backups and restores. The [Pro+ page](/dedicated-postgres) has the full comparison.
+
+## Moving an existing project
+
+Pro+ is for new projects today. Moving an existing Free or Pro project onto its own database is on the way. Until then, you can copy your data across with the export in the console or with \`pg_dump\`.
+
+## Pricing
+
+€59 a month per project covers the instance, its storage and backups, file storage, bandwidth and the whole backend. There is no separate compute bill and no add-on for backups. Cancel at any time: your project runs until the end of the paid month, and you then have 30 days to copy your data.
+
+Questions or something missing? Write to [contact@eurobase.app](mailto:contact@eurobase.app). We read every message.`,
+      references: [],
+    },
+    {
       slug: 'whats-new-in-eurobase-december-2026',
       title: "What's new in Eurobase: what we shipped since November",
       excerpt: 'Auth emails in your users\' language, 50 edge functions on Free and 60 seconds on every paid plan, service-role writes from functions, pgcrypto in every project, realtime deletes, custom SMTP on every submission port, unlimited paid projects and SDK 0.15, each with a short example, plus a first look at Pro+.',
@@ -681,6 +767,8 @@ Tables created through the SDK before 6 December didn't get their primary key. I
 ## Coming soon: Pro+
 
 Pro+ is Pro with a PostgreSQL database of its own instead of a place on the shared one: 25 GB of database, 200 GB of file storage and the same Eurobase features, for €59 a month. We'll let you know as soon as you can pick it in the console.
+
+*Update 2026-12-13: Pro+ is now available. [Read the announcement](/blog/pro-plus-dedicated-postgres-now-available).*
 
 Thank you to everyone who sent questions and bug reports. Keep them coming at [contact@eurobase.app](mailto:contact@eurobase.app).`,
       references: [],
