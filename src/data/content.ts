@@ -437,6 +437,7 @@ export const pricing = {
       icon: '\uD83D\uDDC4\uFE0F',
       highlighted: false,
       comingSoon: true,
+      learnMore: { href: '/dedicated-postgres', label: 'Your own database, in detail' },
     },
     {
       name: 'Team',

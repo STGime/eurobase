@@ -31,6 +31,7 @@
           <ul class="space-y-2">
             <li><a href="/#solution" class="text-text-muted text-sm hover:text-text-white transition-colors">Features</a></li>
             <li><a href="/#pricing" class="text-text-muted text-sm hover:text-text-white transition-colors">Pricing</a></li>
+            <li><RouterLink to="/dedicated-postgres" class="text-text-muted text-sm hover:text-text-white transition-colors">Dedicated PostgreSQL (Pro+)</RouterLink></li>
             <li><a href="https://console.eurobase.app/docs" class="text-text-muted text-sm hover:text-text-white transition-colors">Documentation</a></li>
             <li><RouterLink to="/integrations/lovable" class="text-text-muted text-sm hover:text-text-white transition-colors">Lovable integration</RouterLink></li>
             <li><RouterLink to="/sovereignty-check" class="text-text-muted text-sm hover:text-text-white transition-colors">Sovereignty check (CLOUD Act exposure)</RouterLink></li>

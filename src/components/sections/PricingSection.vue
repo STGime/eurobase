@@ -82,6 +82,11 @@ function cellText(value: string | undefined): string {
               <p v-if="'priceNote' in tier && tier.priceNote" class="text-slate text-xs mt-1">{{ tier.priceNote }}</p>
             </div>
             <p class="text-slate text-sm leading-relaxed">{{ tier.description }}</p>
+            <RouterLink
+              v-if="'learnMore' in tier && tier.learnMore"
+              :to="tier.learnMore.href"
+              class="mt-4 text-amber-ink text-sm font-medium hover:underline"
+            >{{ tier.learnMore.label }} &rarr;</RouterLink>
           </div>
         </div>
       </div>
