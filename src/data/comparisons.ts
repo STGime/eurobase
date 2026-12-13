@@ -357,7 +357,7 @@ export const comparisons: Record<string, ComparisonData> = {
       { feature: 'Infrastructure', eurobase: 'Scaleway, France (EU-owned)', competitor: 'Google Cloud (US-owned)', highlight: true },
       { feature: 'Corporate parent', eurobase: 'Estonian OÜ', competitor: 'US corporation (Google LLC, Delaware)', highlight: true },
       { feature: 'CLOUD Act exposure', eurobase: 'None', competitor: 'Yes — US jurisdiction applies globally', highlight: true },
-      { feature: 'Data portability', eurobase: 'pg_dump, standard SQL export', competitor: 'Firestore export (proprietary format)', highlight: true },
+      { feature: 'Data portability', eurobase: 'Export of every table (JSON or CSV) plus the schema as SQL on every plan; pg_dump over a direct connection on Pro+ and Team', competitor: 'Firestore export (proprietary format)', highlight: true },
       { feature: 'Auth methods', eurobase: 'Email/password, magic link, phone SMS, OAuth (6 providers)', competitor: 'Email, OAuth, phone, anonymous' },
       { feature: 'Row-level security', eurobase: 'PostgreSQL RLS with preset policy shape', competitor: 'Firestore security rules (proprietary DSL)' },
       { feature: 'Realtime', eurobase: 'Postgres logical replication + WebSockets with row-filter', competitor: 'Firestore listeners (per-document push)' },
