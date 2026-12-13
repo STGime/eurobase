@@ -168,7 +168,7 @@ export const comparisons: Record<string, ComparisonData> = {
       // Supabase — the differentiator is the days count and the
       // sub-second wake path, not the presence/absence of pause.
       { feature: 'Free-tier idle pause', eurobase: 'After 30 days idle; single request wakes it (~30 s). Never on Pro.', competitor: 'After 7 days idle. Never on Pro.', highlight: true },
-      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €49/mo per project (dedicated Postgres) coming soon. Team tier €149/mo per project (dedicated Postgres), €199/mo with high availability, coming soon.', competitor: '$25/mo per organization (Pro) + usage-based overages', highlight: true },
+      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €59/mo per project (dedicated Postgres) coming soon. Team tier €149/mo per project (dedicated Postgres), €199/mo with high availability, coming soon.', competitor: '$25/mo per organization (Pro) + usage-based overages', highlight: true },
       { feature: 'Cron jobs', eurobase: 'Built-in scheduler with execution log', competitor: 'pg_cron extension' },
       { feature: 'Webhooks', eurobase: 'Built-in with HMAC signing + retries', competitor: 'Database webhooks (newer)' },
       { feature: 'CLI', eurobase: '50+ commands (projects, DB, storage, vault, functions, migrations, cron, webhooks)', competitor: 'CLI available' },
@@ -534,7 +534,7 @@ export const comparisons: Record<string, ComparisonData> = {
       { feature: 'First-party mobile SDKs', eurobase: 'JS/TS today (Flutter / React Native / native iOS / native Android can call the REST endpoints; direct postgres:// wire access is Team only today and not intended for mobile clients).', competitor: 'Flutter, React Native, Android, iOS, Apple platforms — first-class', highlight: true },
       { feature: 'Vault / Secrets', eurobase: 'AES-256-GCM, per-tenant key, built-in with audit log', competitor: 'Environment variables per function' },
       { feature: 'Free-tier idle pause', eurobase: 'After 30 days idle; single request wakes it (~30 s). Never on Pro.', competitor: 'No idle pause on Appwrite Cloud Free — different constraint model (usage caps).' },
-      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €49/mo per project (dedicated Postgres) coming soon. Team €149/mo per project (dedicated Postgres, invite-only beta today); €199/mo with high availability coming soon.', competitor: '$25/mo per project (Pro, post-Sep 2025) + usage-based overages. Scale is custom-priced.', highlight: true },
+      { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €59/mo per project (dedicated Postgres) coming soon. Team €149/mo per project (dedicated Postgres, invite-only beta today); €199/mo with high availability coming soon.', competitor: '$25/mo per project (Pro, post-Sep 2025) + usage-based overages. Scale is custom-priced.', highlight: true },
       { feature: 'Cron jobs', eurobase: 'Built-in scheduler with execution log', competitor: 'Function schedules (cron expression on functions)' },
       { feature: 'Webhooks', eurobase: 'Built-in with HMAC signing + retries', competitor: 'Webhooks for events on collections + auth' },
       { feature: 'CLI', eurobase: '50+ commands (projects, DB, storage, vault, functions, migrations, cron, webhooks)', competitor: 'CLI available' },

@@ -432,7 +432,7 @@ export const pricing = {
     // not final, so the copy names only the locked decisions.
     {
       name: 'Pro+',
-      price: '€49/mo',
+      price: '€59/mo',
       description: 'Everything in Pro, on your own dedicated Postgres (2 vCPU / 2 GB RAM, France) instead of the shared cluster, with more room: 250,000 monthly active users, 25 GB database, 200 GB storage, 500 GB bandwidth, up to 25,000 realtime connections. Direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups + on-demand snapshots, and self-serve Postgres extensions from a supported list (pgvector, PostGIS and more). Priced per project. For production apps that need their own database, without the SSO and organisation features of Team.',
       icon: '\uD83D\uDDC4\uFE0F',
       highlighted: false,
@@ -682,7 +682,7 @@ Tables created through the SDK before 6 December didn't get their primary key. I
 
 ## Coming soon: Pro+
 
-Pro+ is Pro with a PostgreSQL database of its own instead of a place on the shared one: 25 GB of database, 200 GB of file storage and the same Eurobase features, for €49 a month. We'll let you know as soon as you can pick it in the console.
+Pro+ is Pro with a PostgreSQL database of its own instead of a place on the shared one: 25 GB of database, 200 GB of file storage and the same Eurobase features, for €59 a month. We'll let you know as soon as you can pick it in the console.
 
 Thank you to everyone who sent questions and bug reports. Keep them coming at [contact@eurobase.app](mailto:contact@eurobase.app).`,
       references: [],
