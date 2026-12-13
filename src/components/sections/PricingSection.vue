@@ -160,7 +160,7 @@ function cellText(value: string | undefined): string {
       </div>
 
       <div class="text-center mt-12">
-        <p class="text-slate text-sm mb-6">Free tier, no credit card required. Upgrade to Pro or Pro+ any time from the console.</p>
+        <p class="text-slate text-sm mb-6">Free tier, no credit card required. Upgrade to Pro any time from the console, or start a new Pro+ project with its own database.</p>
         <a
           href="https://console.eurobase.app/login?signup=1"
           target="_blank"
