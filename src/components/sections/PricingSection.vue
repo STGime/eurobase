@@ -54,9 +54,6 @@ function cellText(value: string | undefined): string {
           :class="[
             tier.highlighted ? 'bg-paper ring-2 ring-amber shadow-xl shadow-amber/20' : 'bg-paper border border-line shadow-sm']"
         >
-          <div v-if="tier.highlighted" class="bg-amber text-ink text-xs font-semibold text-center py-1.5">
-            Recommended
-          </div>
           <!-- Coming-soon badge — mirrors the pattern used on the
                SolutionSection's "Supabase Migration" card so it reads
                visually the same across the site. -->
