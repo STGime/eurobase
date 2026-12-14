@@ -18,6 +18,9 @@ export function dedicatedPostgresJsonLd() {
         name: 'Eurobase Pro+ — dedicated PostgreSQL',
         description: dp.description,
         url,
+        // Required for Google's merchant listings: without it the product
+        // isn't eligible for rich results.
+        image: [`${SITE_ORIGIN}/blog-pro-plus-available.jpg`, `${SITE_ORIGIN}/og-image.png`],
         brand: { '@type': 'Brand', name: 'Eurobase' },
         category: 'Managed PostgreSQL database',
         offers: {

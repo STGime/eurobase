@@ -52,7 +52,7 @@ const staticRouteMeta: Record<string, Omit<RouteMeta, 'canonical' | 'ogType'>> =
     description: dedicatedPostgres.description,
     ogTitle: dedicatedPostgres.title,
     ogDescription: dedicatedPostgres.description,
-    ogImage: DEFAULT_OG_IMAGE,
+    ogImage: `${SITE_ORIGIN}/blog-pro-plus-available.jpg`,
     jsonLd: dedicatedPostgresJsonLd(),
   },
   '/integrations/lovable': {
