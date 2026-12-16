@@ -201,6 +201,28 @@ export const news = {
   ] as NewsItem[],
 }
 
+// Customer quotes. Each sentence is copied word for word from the
+// customer's own message and approved by them for this page: never
+// reword, shorten or translate these.
+export const testimonials = {
+  subtitle: 'From people building on Eurobase',
+  headline: 'What our builders say',
+  quotes: [
+    {
+      lead: 'I chose Eurobase because I wanted a European alternative that aligned with my priorities regarding data privacy, security and digital sovereignty.',
+      body: "What I particularly appreciate about Eurobase is the accessibility of your team, your responsiveness, your openness to feedback and your genuine willingness to improve the platform based on real users' needs.",
+      name: 'Hélène L.',
+      context: 'VRAIE VIE App · Estonia',
+    },
+    {
+      lead: 'I chose Eurobase because I wanted a European backend platform for Innebandy360, combining authentication, PostgreSQL, access control and backend functionality without having to manage my own server infrastructure.',
+      body: 'For other developers, I would highlight the combination of European hosting, integrated backend services and responsive technical support.',
+      name: 'Göran N.',
+      context: 'Innebandy360 · Sweden',
+    },
+  ],
+} as const
+
 export const solution = {
   headline: 'Meet Eurobase',
   description: 'Eurobase is a fully European-operated backend platform designed to give developers everything they need to build modern applications — without infrastructure complexity and without exposure to non-European jurisdiction.',

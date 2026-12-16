@@ -11,6 +11,7 @@ import EnterpriseSection from '@/components/sections/EnterpriseSection.vue'
 import MarketSection from '@/components/sections/MarketSection.vue'
 import HowItWorksSection from '@/components/sections/HowItWorksSection.vue'
 import PricingSection from '@/components/sections/PricingSection.vue'
+import TestimonialsSection from '@/components/sections/TestimonialsSection.vue'
 import BlogSection from '@/components/sections/BlogSection.vue'
 import CtaSection from '@/components/sections/CtaSection.vue'
 
@@ -44,6 +45,7 @@ onMounted(() => {
          Problem section stays in the flow one down for the "why this
          matters" beat after the reader sees the surface. -->
     <SolutionSection />
+    <TestimonialsSection />
     <PricingSection section-id="pricing-overview" class="pt-8" />
     <NewsSection />
     <ProblemSection />
