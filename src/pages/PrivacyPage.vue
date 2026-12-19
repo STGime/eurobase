@@ -45,6 +45,9 @@ import { legalStrings as ls } from '@/data/legalStrings'
             <li>Referral source and page visit history</li>
             <li>Date and time of access</li>
           </ul>
+          <p class="mt-3">
+            The Website's font is loaded from Bunny Fonts, run by BunnyWay d.o.o. (Slovenia, EU). To deliver it, your browser connects to their servers, which receive your IP address and browser details. According to BunnyWay, Bunny Fonts doesn't track visitors and keeps no logs.
+          </p>
 
           <h3 class="text-ink font-semibold mt-4 mb-2">3.2 Signup</h3>
           <p>When you create an account, we collect:</p>
