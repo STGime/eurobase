@@ -82,6 +82,24 @@ const staticRouteMeta: Record<string, Omit<RouteMeta, 'canonical' | 'ogType'>> =
       "Eurobase security model, coordinated vulnerability disclosure policy, and compliance documents: BSI C5 roadmap, ISO 27001 SoA, IT-Grundschutz self-declaration, NIS-2 and AI Act positioning.",
     ogImage: DEFAULT_OG_IMAGE,
   },
+  '/legal': {
+    title: 'Legal notice (company details) — Eurobase',
+    description:
+      'Company details of Eurobase OÜ, the provider of eurobase.app: registered address, commercial register entry and contact, as required by Estonian law.',
+    ogTitle: 'Legal notice (company details) — Eurobase',
+    ogDescription:
+      'Company details of Eurobase OÜ, the provider of eurobase.app: registered address, commercial register entry and contact, as required by Estonian law.',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  '/privacy': {
+    title: 'Website privacy policy — Eurobase',
+    description:
+      'How Eurobase OÜ handles personal data of visitors to eurobase.app: what is collected, why, how long it is kept, and your rights under the GDPR.',
+    ogTitle: 'Website privacy policy — Eurobase',
+    ogDescription:
+      'How Eurobase OÜ handles personal data of visitors to eurobase.app: what is collected, why, how long it is kept, and your rights under the GDPR.',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
   '/abuse': {
     title: 'Report abuse — Eurobase',
     description:
@@ -233,7 +251,7 @@ export function getRouteMeta(routePath: string): RouteMeta | null {
     }
   }
 
-  // Unknown route (e.g. /privacy) — return a canonical pointing at
+  // Unknown route (e.g. /some-page) — return a canonical pointing at
   // itself so at minimum the URL variant issue is fixed, but keep the
   // shell's title/description (client-side pages don't override those
   // today either).
