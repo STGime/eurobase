@@ -72,10 +72,10 @@ export const problem = {
   conclusion: 'Europe deserves both — on day one, on Free tier, on one SDK.',
 
   references: [
-    { id: 1, text: 'Synergy Research Group — European cloud market share tracker (US hyperscalers dominate; European providers ~15% combined)', url: 'https://www.srgresearch.com/articles/european-cloud-providers-continue-to-grow-market-share-in-their-own-region' },
+    { id: 1, text: 'Synergy Research Group — European cloud market share tracker (US hyperscalers dominate; European providers ~15% combined)', url: 'https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15' },
     { id: 2, text: 'U.S. Department of Justice — CLOUD Act overview (18 U.S.C. §2523; extraterritorial reach for US-headquartered providers)', url: 'https://www.justice.gov/criminal-oia/cloud-act-resources' },
     { id: 3, text: 'AP News / heise — Karim Khan Microsoft mailbox disabled after US sanctions (May 2025); ICC dropped Microsoft 365 in Oct 2025', url: 'https://apnews.com/article/icc-microsoft-karim-khan-us-sanctions-6ea6e1d1c8ff0a2cee02c6cbb0c4a2a2' },
-    { id: 4, text: 'Public Sénat / next.ink — Microsoft France concedes under oath (June 2025) that EU data cannot be guaranteed beyond US reach', url: 'https://next.ink/brief_article/microsoft-france-reconnait-devant-le-senat-ne-pas-pouvoir-garantir-la-souverainete-des-donnees/' },
+    { id: 4, text: 'French Senate — Microsoft France concedes under oath (10 June 2025) that EU data cannot be guaranteed beyond US reach', url: 'https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html' },
     { id: 5, text: 'CJEU — Schrems II ruling (Case C-311/18, 16 July 2020) invalidating the EU-US Privacy Shield; second Schrems challenge on file against the 2023 DPF', url: 'https://curia.europa.eu/juris/liste.jsf?num=C-311/18' },
     { id: 6, text: 'Eurobase blog — "The $1,524 GDPR Tax": how much a DIY Article 15 export actually costs (Gartner + DataGrail breakdown of the 8-12 hour engineering + legal review estimate)', url: '/blog/compliance-tab-dsar-ropa-audit-log' },
     { id: 7, text: 'Eurobase — Supabase / Firebase comparison pages (feature-by-feature parity, EU-hosting caveats, sovereignty story)', url: '/vs/supabase' },
@@ -1068,7 +1068,7 @@ Here is what the CTO's checklist actually looks like, on a stack that isn't Euro
 8. **Log the export in the audit trail.** Who exported the data? When? From which IP? If a regulator ever asks whether Marco's team has appropriate access controls, this is the evidence.
 9. **Send it.** Secure channel, not personal email.
 
-Industry surveys put the average cost of one DSAR at [around $1,500](https://iapp.org/news/a/the-cost-of-dsar-fulfillment-is-going-up) — 8-12 hours of engineering time, plus a bit of legal review. Volume is up **246%** in the two years to 2024. Marco's five-person team can absorb one a quarter. Five a month is a full engineer's week gone every quarter.
+Industry surveys put the average cost of one DSAR at [around $1,500](https://www.techradar.com/pro/the-hidden-costs-of-data-subject-access-requests-dsars-on-privacy) — 8-12 hours of engineering time, plus a bit of legal review. Volume is up **246%** in the two years to 2024. Marco's five-person team can absorb one a quarter. Five a month is a full engineer's week gone every quarter.
 
 ## The Eurobase workflow (30 seconds, one click)
 
@@ -1419,7 +1419,7 @@ Eurobase is operated by Eurobase OÜ, an Estonian private limited company. All i
 
 - **Team tier general availability** — closed beta continues; price and provisioning surface being validated against real customers before opening broadly.
 - **@supabase/supabase-js wire-compatibility shim** — customer feedback is that a drop-in shim would remove the last migration friction; on the roadmap, no firm date.
-- **BSI C5 and ISO 27001 certification** — self-attestation exists today ([Grundschutz](https://console.eurobase.app/security), NIS-2 positioning, BSI C5 roadmap), formal audits are the multi-quarter follow-up.
+- **BSI C5 and ISO 27001 certification** — self-attestation exists today ([Grundschutz](https://eurobase.app/security), NIS-2 positioning, BSI C5 roadmap), formal audits are the multi-quarter follow-up.
 - **SDK expansion** — TypeScript SDK is the primary today (browsers, Node, Deno, Bun, edge runtimes). Go SDK ships alongside the CLI for CI use. Python SDK is on the shortlist.
 
 ## What to expect from us as a young company
@@ -1535,7 +1535,7 @@ The answer, for Supabase specifically, is no — and it is important to understa
 
 The last twelve words are load-bearing. A Supabase project deployed to \`eu-central-1\` on AWS is physically stored in Frankfurt. That does not change who controls it or which laws bind the operator. **FISA §702** adds a bulk-collection layer with a gag order that legally prevents the provider from telling you it happened.
 
-We are not the first to point this out. In April 2025 [Microsoft's French leadership testified under oath to the French Senate](https://www.senat.fr/compte-rendu-commissions/commission-d-enquete-commande-publique.html) that they *cannot guarantee* EU customer data stays out of the reach of the US CLOUD Act. Microsoft — a company deeply invested in EU cloud revenue, offering the "Bleu" sovereign-cloud joint venture in France for exactly this reason — was the most honest of the hyperscalers about it. Everyone else's position, by omission, is the same.
+We are not the first to point this out. In June 2025 [Microsoft's French leadership testified under oath to the French Senate](https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html) that they *cannot guarantee* EU customer data stays out of the reach of the US CLOUD Act. Microsoft — a company deeply invested in EU cloud revenue, offering the "Bleu" sovereign-cloud joint venture in France for exactly this reason — was the most honest of the hyperscalers about it. Everyone else's position, by omission, is the same.
 
 And in June 2026 the US government forced Anthropic to switch off two commercial AI models worldwide with a single export-control directive. Not throttled, not geo-blocked — [gone, globally, from one administrative decision in one jurisdiction](/blog/ai-kill-switch-eu-sovereignty). If a US regulator can turn off an AI model your product depends on with a signature, they can compel disclosure of a Postgres database with the same signature. The pattern is the same; the model shutdown just made it visible.
 
@@ -1571,7 +1571,7 @@ The best sovereignty posture is not "everyone must migrate." It is "any team tha
 If the answer to *"could your current provider refuse a US warrant tomorrow?"* was "no", and that answer sits uncomfortably with your board, [we are on hello@eurobase.app](mailto:hello@eurobase.app). If you want the assess command against your own project first, that works too.`,
       references: [
         { label: 'U.S. Congress — CLOUD Act (H.R. 4943, 2018)', url: 'https://www.congress.gov/bill/115th-congress/house-bill/4943' },
-        { label: 'Sénat — Audition de Microsoft France sur la souveraineté numérique (April 2025)', url: 'https://www.senat.fr/compte-rendu-commissions/commission-d-enquete-commande-publique.html' },
+        { label: 'Sénat — Audition de Microsoft France sur la souveraineté numérique (10 June 2025)', url: 'https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html' },
         { label: 'EUR-Lex — GDPR (Regulation 2016/679, Art. 15, 20, 30, 33)', url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj' },
         { label: 'CJEU — Schrems II (C-311/18)', url: 'https://curia.europa.eu/juris/liste.jsf?num=C-311/18' },
         { label: 'heise online — US government forces shutdown of Anthropic\'s AI Fable 5 and Mythos 5', url: 'https://www.heise.de/en/news/US-government-forces-shutdown-of-Anthropic-s-AI-Fable-5-and-Mythos-5-11331146.html' },
@@ -1612,7 +1612,7 @@ But EU-region hosting does not change who *controls* the infrastructure. AWS is 
 
 The words "regardless of whether … located within or outside of the United States" are not decorative. A US court can order Supabase Inc. (or AWS) to hand over data physically stored in Frankfurt, and neither has legal standing to refuse on the basis of location alone. **FISA §702** adds a bulk-collection layer on top for foreign-intelligence purposes, with a gag order that prevents the provider from telling you it happened.
 
-This is not hypothetical. In April 2025, [Microsoft's French leadership testified under oath](https://www.senat.fr/compte-rendu-commissions/commission-d-enquete-commande-publique.html) to the French Senate that they *cannot guarantee* EU data stays out of the reach of US authorities under the CLOUD Act. Microsoft — which offers the "Bleu" sovereign-cloud partnership in France precisely because they know this — was the most honest of the hyperscalers about it. AWS's position, by omission, is the same.
+This is not hypothetical. In June 2025, [Microsoft's French leadership testified under oath](https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html) to the French Senate that they *cannot guarantee* EU data stays out of the reach of US authorities under the CLOUD Act. Microsoft — which offers the "Bleu" sovereign-cloud partnership in France precisely because they know this — was the most honest of the hyperscalers about it. AWS's position, by omission, is the same.
 
 ## The three things the DPA cannot fix
 
@@ -1669,7 +1669,7 @@ If you want to see the exact DPA + RoPA output for a real Eurobase project, [sig
         { label: 'EUR-Lex — GDPR (Regulation 2016/679, Art. 15, 20, 30)', url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj' },
         { label: 'U.S. Congress — CLOUD Act (H.R. 4943)', url: 'https://www.congress.gov/bill/115th-congress/house-bill/4943' },
         { label: 'CJEU — Schrems II (C-311/18)', url: 'https://curia.europa.eu/juris/liste.jsf?num=C-311/18' },
-        { label: 'Sénat — Audition de Microsoft France sur la souveraineté numérique', url: 'https://www.senat.fr/compte-rendu-commissions/commission-d-enquete-commande-publique.html' },
+        { label: 'Sénat — Audition de Microsoft France sur la souveraineté numérique (10 June 2025)', url: 'https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html' },
         { label: 'IDC — European sovereign cloud adoption trends', url: 'https://www.idc.com/getdoc.jsp?containerId=prEUR152263925' },
         { label: 'Supabase DPA (data processing agreement)', url: 'https://supabase.com/legal/dpa' },
       ],
@@ -1726,7 +1726,7 @@ If you're a developer, founder, or CTO who's been quietly dreading what your DSA
         { label: 'PrivacyEngine — Worldwide DSAR Statistics (aggregate view)', url: 'https://www.privacyengine.io/worldwide-dsar-statistics/' },
         { label: 'EUR-Lex — GDPR (Regulation 2016/679, Art. 15, 20, 30)', url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj' },
         { label: 'U.S. Congress — CLOUD Act (H.R. 4943)', url: 'https://www.congress.gov/bill/115th-congress/house-bill/4943' },
-        { label: 'Sénat — Audition de Microsoft France sur la souveraineté numérique', url: 'https://www.senat.fr/compte-rendu-commissions/commission-d-enquete-commande-publique.html' },
+        { label: 'Sénat — Audition de Microsoft France sur la souveraineté numérique (10 June 2025)', url: 'https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html' },
         { label: 'IDC — European sovereign cloud adoption trends', url: 'https://www.idc.com/getdoc.jsp?containerId=prEUR152263925' },
       ],
     },
@@ -2248,7 +2248,7 @@ If you're a beta tester and you spot something we missed: every email Eurobase s
 We're building this in the open. That includes the parts that are uncomfortable to write about.`,
       references: [
         { label: 'Eurobase — Public issue tracker', url: 'https://github.com/STGime/euroback/issues' },
-        { label: 'GitHub — Private security advisories', url: 'https://docs.github.com/en/code-security/security-advisories/repository-security-advisories' },
+        { label: 'GitHub — Private security advisories', url: 'https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/about-repository-security-advisories' },
         { label: 'PostgreSQL — Row Security Policies', url: 'https://www.postgresql.org/docs/current/ddl-rowsecurity.html' },
       ],
     },
