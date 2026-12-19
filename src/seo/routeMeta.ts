@@ -251,7 +251,7 @@ export function getRouteMeta(routePath: string): RouteMeta | null {
     }
   }
 
-  // Unknown route (e.g. /privacy) — return a canonical pointing at
+  // Unknown route (e.g. /some-page) — return a canonical pointing at
   // itself so at minimum the URL variant issue is fixed, but keep the
   // shell's title/description (client-side pages don't override those
   // today either).
