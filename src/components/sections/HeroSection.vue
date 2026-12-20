@@ -40,10 +40,11 @@ import HeroGlobe from '@/components/HeroGlobe.vue'
             {{ hero.tagline }}
           </p>
           <div class="flex flex-col sm:flex-row gap-4">
+            <!-- Same tab: the primary conversion should keep the visitor in
+                 one flow, not spawn a second tab that splits attention and
+                 breaks funnel continuity into the console. -->
             <a
               href="https://console.eurobase.app/login?signup=1"
-              target="_blank"
-              rel="noopener"
               class="inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 cursor-pointer bg-amber text-ink hover:bg-amber-hover shadow-lg shadow-amber/30"
             >
               {{ hero.primaryCta }}
