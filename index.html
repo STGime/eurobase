@@ -739,6 +739,19 @@
     <!-- Bunny Fonts (EU, no visitor tracking), as the console: Google Fonts would send every visitor's IP to Google. -->
     <link rel="preconnect" href="https://fonts.bunny.net" />
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
+
+    <!-- Analytics: self-hosted Plausible Community Edition (our own box, EU).
+         Cookieless and first-party — no consent banner, no personal data to a
+         third party, nothing leaves our infrastructure. The outbound-links
+         variant records clicks on the "Sign up free" CTA (→ console.eurobase.app)
+         as a goal, so we can see the landing → signup-start conversion.
+         NOTE: deploy Plausible CE at https://plausible.eurobase.app first; until
+         then this script 404s harmlessly and tracks nothing. -->
+    <script
+      defer
+      data-domain="eurobase.app"
+      src="https://plausible.eurobase.app/js/script.outbound-links.js"
+    ></script>
   </head>
   <body class="bg-paper text-ink antialiased">
     <div id="app"></div>
