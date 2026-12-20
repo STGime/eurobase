@@ -45,7 +45,6 @@ onMounted(() => {
          Problem section stays in the flow one down for the "why this
          matters" beat after the reader sees the surface. -->
     <SolutionSection />
-    <TestimonialsSection />
     <PricingSection section-id="pricing-overview" class="pt-8" />
     <NewsSection />
     <ProblemSection />
@@ -57,6 +56,13 @@ onMounted(() => {
     <HowItWorksSection />
     <PricingSection />
     <BlogSection />
+    <!-- Social proof moved out of slot 2 (right after the hero) to just
+         before the final CTA. Initials-only quotes are weak proof for a
+         developer audience to lead with, and social proof converts best
+         immediately before the ask. Verifiable proof a dev trusts (real
+         code, SDK, docs, open source) already lives higher up in
+         SolutionSection / DeveloperSection. -->
+    <TestimonialsSection />
     <CtaSection />
   </main>
 </template>
