@@ -1430,7 +1430,7 @@ export const rawVendors: Vendor[] = [
     "one_line_reason": "Estonian OÜ, EU-hosted on Scaleway (France), EU payments via Mollie (Netherlands). No US entity, no US processor, no data transfer requiring SCCs or TIA.\n",
     "sources": [
       "https://eurobase.app/security",
-      "https://eurobase.app/legal/dpa",
+      "https://console.eurobase.app/legal/dpa",
       "https://eurobase.app/pricing"
     ],
     "last_reviewed": "2026-09-11",
