@@ -6,7 +6,7 @@ import { onMounted, reactive } from 'vue'
 // pre-rendered, so the fallback below is what the HTML carries; the live
 // versions replace it in the browser.
 export const FALLBACK_SDK_VERSION = '0.15.0'
-export const FALLBACK_CLI_VERSION = '0.7.2'
+export const FALLBACK_CLI_VERSION = '0.8.0'
 
 const API_URL =
   (import.meta.env.VITE_RELEASES_API as string | undefined) ||
