@@ -2350,7 +2350,7 @@ I want to give you the honest answer, because that's the only kind that earns tr
 
 Eurobase's MCP server is architecturally different from Supabase's. Ours is a Node/TypeScript HTTP proxy in front of the platform API; it doesn't connect to the database directly. Authentication is a platform JWT scoped to projects the developer is a member of. The HTTP middleware enforces project membership before any SQL reaches the engine.
 
-That means **cross-tenant exfiltration is structurally impossible**. A developer's MCP session cannot pivot from project A to project B. This is genuinely better than Supabase's single-deployment exposure.
+That means **an MCP session can't reach another project's data**: the platform API only serves projects the developer is a member of, so a session for project A can't pivot to project B. This is genuinely better than Supabase's single-deployment exposure.
 
 But within a single project, the practical outcome was the same: when the developer's \`runSQL\` lands at the platform SQL handler, the engine sets \`app.end_user_role='service'\` to satisfy our RLS policies. Three tables had policies that trusted exactly that GUC:
 
