@@ -1232,7 +1232,7 @@ Google Cloud Firestore (Firebase's underlying database) offers a europe-west mul
 
 ### Which is cheapest?
 
-For prototypes and hobby projects: **PocketBase** on a €4–€8/mo VPS is unbeatable. For personal projects, learning, and development (non-commercial): **Eurobase Free** covers 5,000 MAU, 500 MB Postgres, email, magic-link and social sign-in, edge functions, vault, cron, and the compliance stack — sub-second cold start after a 30-day idle pause. If you need commercial deployment, **Eurobase Pro at €25/mo per project** (or **self-hosted Nhost** on a €20–€50/mo Hetzner box, ops burden yours). For real production traffic: managed pricing lands in a similar range across Eurobase (€25/project/mo Pro), Nhost, and Appwrite Cloud — pick on jurisdiction and feature fit, not price.
+For prototypes and hobby projects: **PocketBase** on a €4–€8/mo VPS is unbeatable. For personal projects, learning, and development (non-commercial): **Eurobase Free** covers 5,000 MAU, 500 MB Postgres, email, magic-link and social sign-in, edge functions, vault, cron, and the compliance stack — the first request after a 30-day idle pause takes about 30 seconds. If you need commercial deployment, **Eurobase Pro at €25/mo per project** (or **self-hosted Nhost** on a €20–€50/mo Hetzner box, ops burden yours). For real production traffic: managed pricing lands in a similar range across Eurobase (€25/project/mo Pro), Nhost, and Appwrite Cloud — pick on jurisdiction and feature fit, not price.
 
 ### Can I migrate from Supabase?
 
@@ -1387,7 +1387,7 @@ Today the door opens to everyone. Sign up at [console.eurobase.app](https://cons
 
 *Updated 2026-09: Free is now scoped to non-commercial use. Personal projects, learning, coursework, homelab experiments, open-source side projects, and development / staging environments all remain fine on Free. Commercial use — production apps with paying users, revenue-generating side businesses, client / agency work, internal tools of a commercial entity — needs Pro or higher, effective 2 October 2026 per Terms Section 8 / 12.*
 
-Free is Free for as long as your project stays inside its caps and stays non-commercial. 5,000 monthly active tenant users, 512 MB Postgres, 2 GB egress, 50 concurrent realtime WebSockets, all six auth methods, edge functions, vault, cron, webhooks, and the entire compliance stack (DSAR export, Article 30 record, hash-chained audit log, sub-processor registry). Projects auto-pause after 30 days without a request and a single request wakes them in under a second.
+Free is Free for as long as your project stays inside its caps and stays non-commercial. 5,000 monthly active tenant users, 512 MB Postgres, 2 GB egress, 50 concurrent realtime WebSockets, all six auth methods, edge functions, vault, cron, webhooks, and the entire compliance stack (DSAR export, Article 30 record, hash-chained audit log, sub-processor registry). Projects auto-pause after 30 days without a request and a single request wakes them in about 30 seconds. *(Corrected 2026-12-27: this post first said "under a second".)*
 
 No credit card. No feature paywall. The four numeric caps + the non-commercial-use restriction are what separate Free from Pro; every binary product switch is on either way.
 
@@ -1426,9 +1426,11 @@ Eurobase is operated by Eurobase OÜ, an Estonian private limited company. All i
 
 An honest one for the "should I bet production on this" question.
 
-We are a small team. Bootstrapped. Six-to-twelve-month runway. If you want a large vendor to bet a €5m migration on, we are not that vendor and won't pretend to be. If you want a European alternative to Firebase or Supabase that stores your bytes under EU jurisdiction, has a working DSAR button, and lets you \`eurobase db dump\` to a standard Postgres file at any time so migrating away is a hostname change — that's what we're building and today's what you can try.
+We are a small team. Bootstrapped. Six-to-twelve-month runway. If you want a large vendor to bet a €5m migration on, we are not that vendor and won't pretend to be. If you want a European alternative to Firebase or Supabase that stores your bytes under EU jurisdiction, has a working DSAR button, and lets you export your schema as SQL and your tables as JSON or CSV at any time so you can move to another Postgres host — that's what we're building and today's what you can try.
 
-The reversibility story is deliberate: standard formats (Postgres, S3-compatible object storage), a one-command CLI export, and a commitment to open-source the platform code at v1 (targeted end of 2026). If we fail, you migrate to Scaleway direct in a weekend with the export CLI. That's the real safety net, not our reassurances.
+The reversibility story is deliberate: standard formats (Postgres, S3-compatible object storage), a project export (schema as SQL, tables as JSON or CSV), and a commitment to open-source the platform code at v1 (targeted end of 2026). If we fail, you take that export and your storage files to Scaleway direct or any other Postgres host. That's the real safety net, not our reassurances.
+
+*Corrected 2026-12-27: this post first described a CLI export and a full \`eurobase db dump\`. The CLI prints only the schema; the full export runs through the API on every plan, with tables over 100,000 rows cut off.*
 
 ## Start
 
