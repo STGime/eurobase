@@ -69,6 +69,13 @@ export const faq: FaqEntry[] = [
       'Contracting entity: <strong>Eurobase OÜ</strong>, Estonian private limited company, registry code 17557586, Ahtri 12, Tallinn 15551. Not VAT-registered under Estonian VAT Act §19 (below the €40k threshold). <strong>No parent company, no subsidiaries, no non-EU entity.</strong> Sole shareholder is the founder. Every sub-processor in the RoPA is EU-headquartered.',
   },
   {
+    id: 'not-eurobase-dev',
+    category: 'Sovereignty & compliance',
+    question: 'Is Eurobase (eurobase.app) related to eurobase.dev?',
+    answer:
+      'No. Eurobase is the backend-as-a-service at eurobase.app, operated by Eurobase OÜ in Tallinn, Estonia (registry code 17557586). eurobase.dev is a separate service with a similar name, and the two are not affiliated. Our official SDK is the npm package <code class="text-amber-ink">@eurobase/sdk</code>, our CLI is installed from Homebrew (<code class="text-amber-ink">stgime/tap/eurobase</code>), and our MCP server runs at <code class="text-amber-ink">mcp.eurobase.app</code>. The npm package called <code class="text-amber-ink">eurobase</code> is not ours.',
+  },
+  {
     id: 'dpa',
     category: 'Sovereignty & compliance',
     question: 'Do you provide a signed DPA (Auftragsverarbeitungsvertrag) and an up-to-date sub-processor list?',
@@ -140,14 +147,14 @@ export const faq: FaqEntry[] = [
     category: 'Product & pricing',
     question: 'What features does Eurobase include?',
     answer:
-      'Auth (6 methods: email/password, magic link, phone SMS OTP, 6 OAuth providers), managed PostgreSQL 16 with Row-Level Security, S3-compatible object storage, WebSocket realtime with row-filter, Deno edge functions, AES-256 vault, cron scheduler, webhooks with HMAC signing + retries, MCP server, and a 50+ command CLI. Compliance (DSAR export, RoPA, audit log) is built into every project.',
+      'Auth (6 methods: email/password, magic link, phone SMS OTP on Pro and above, 5 OAuth providers), managed PostgreSQL 16 with Row-Level Security, S3-compatible object storage, WebSocket realtime with row-filter, Deno edge functions, AES-256 vault, cron scheduler, webhooks with HMAC signing + retries, MCP server, and a 50+ command CLI. Compliance (DSAR export, RoPA, audit log) is built into every project.',
   },
   {
     id: 'pricing',
     category: 'Product & pricing',
     question: 'How much does Eurobase cost?',
     answer:
-      'Free for personal projects, learning, and development — non-commercial use only (5,000 monthly active users, 512 MB storage, 2 GB bandwidth, up to 50 realtime connections, every feature). €25/mo per project on Pro for commercial use (100,000 MAU, 5 GB database, 50 GB storage, 100 GB bandwidth, up to 10,000 realtime connections, BYO SMTP, quota alerts, never pauses; no limit on the number of Pro projects). Pro+ is €59/mo per project with a dedicated Postgres (2 vCPU / 2 GB RAM), a direct database URL and self-serve extensions. A Team tier with dedicated Postgres per project is €149/mo per project, or €199/mo with high availability (coming soon).',
+      'Free for personal projects, learning, and development — non-commercial use only (5,000 monthly active users, 500 MB database, 512 MB storage, 2 GB bandwidth, up to 50 realtime connections, 2 projects per account — or 10 while you also have a paid project). €25/mo per project on Pro for commercial use (100,000 MAU, 5 GB database, 50 GB storage, 100 GB bandwidth, up to 10,000 realtime connections, BYO SMTP, quota alerts, never pauses; no limit on the number of Pro projects). Pro+ is €59/mo per project with a dedicated Postgres (2 vCPU / 2 GB RAM), a direct database URL and self-serve extensions. A Team tier with dedicated Postgres per project is €149/mo per project, or €199/mo with high availability (coming soon).',
   },
   {
     id: 'dedicated-postgres',
@@ -182,7 +189,7 @@ export const faq: FaqEntry[] = [
     category: 'Product & pricing',
     question: 'Which authentication methods are supported?',
     answer:
-      'Email/password, magic-link email, phone SMS OTP, and six OAuth providers (Google, GitHub, LinkedIn, Apple, Microsoft, Discord). SAML is on the roadmap for the Team tier. All methods are on every tier — no paid gating for basic auth.',
+      'Email/password, magic-link email, phone SMS OTP, and five OAuth providers (Google, GitHub, LinkedIn, Apple, Microsoft). SAML is on the roadmap for the Team tier. Email/password, magic link and OAuth are on every tier; phone SMS needs Pro or above, because every message has a cost.',
   },
   {
     id: 'auth-email-limits',

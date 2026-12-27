@@ -160,7 +160,7 @@ onBeforeUnmount(() => {
         Frequently asked questions
       </h1>
       <p class="text-xl text-amber-ink max-w-2xl">
-        Sovereignty, GDPR, migrations, pricing, the closed beta — the answers most visitors ask before signing up.
+        Sovereignty, GDPR, migrations, pricing, getting started — the answers most visitors ask before signing up.
       </p>
     </section>
 

@@ -227,7 +227,7 @@ export const solution = {
   headline: 'Meet Eurobase',
   description: 'Eurobase is a fully European-operated backend platform designed to give developers everything they need to build modern applications — without infrastructure complexity and without exposure to non-European jurisdiction.',
   features: [
-    { name: 'Authentication', icon: '\uD83D\uDD10', color: '#F9A825', description: '6 methods: email/password, magic links, OAuth (Google, GitHub, LinkedIn, Apple), phone SMS OTP' },
+    { name: 'Authentication', icon: '\uD83D\uDD10', color: '#F9A825', description: '6 methods: email/password, magic links, OAuth (Google, GitHub, LinkedIn, Apple, Microsoft), phone SMS OTP on Pro and above' },
     { name: 'Managed PostgreSQL', icon: '\uD83D\uDDC4\uFE0F', color: '#1E88E5', description: 'REST API, SQL editor, row-level security, schema management, full-text search' },
     { name: 'Object Storage', icon: '\uD83D\uDCE6', color: '#43A047', description: 'S3-compatible with signed URLs, metadata, and folder navigation' },
     { name: 'Realtime', icon: '\uD83E\uDDE9', color: '#8E24AA', description: 'WebSocket subscriptions with INSERT/UPDATE/DELETE events and server-side row filtering' },
@@ -312,7 +312,7 @@ export const dsar = {
       { name: 'Firebase', status: 'No DSAR primitive', detail: 'DIY Cloud Function across Firestore collections + Auth + Storage', supported: false },
       { name: 'Supabase', status: 'No DSAR endpoint', detail: 'Hand-roll across auth.users and every public table', supported: false },
       { name: 'AWS Amplify', status: 'No DSAR primitive', detail: 'DIY across DynamoDB / Cognito / S3 buckets', supported: false },
-      { name: 'Eurobase', status: 'One click. Every project. Every tier.', detail: 'Per-user export + full-project zip + audit trail — out of the box', supported: true },
+      { name: 'Eurobase', status: 'One click on Pro and above. API on Free.', detail: 'Per-user export + full-project zip + audit trail — out of the box', supported: true },
     ],
   },
   solution: {
@@ -462,7 +462,7 @@ export const pricing = {
     {
       name: 'Free',
       price: 'Free',
-      description: 'For personal projects, learning, and development — non-commercial use only. 5,000 monthly active users, 512 MB storage, 2 GB bandwidth, up to 50 realtime connections. All auth methods and every feature included. Projects auto-pause after 30 days idle — a single request wakes them.',
+      description: 'For personal projects, learning, and development — non-commercial use only. 5,000 monthly active users, 500 MB database, 512 MB storage, 2 GB bandwidth, up to 50 realtime connections, 2 projects per account. Email, magic-link and social sign-in included; SMS sign-in is on Pro and above. Projects auto-pause after 30 days idle — a single request wakes them.',
       icon: '\uD83D\uDE80',
       highlighted: false,
     },
@@ -1164,11 +1164,11 @@ Read left-to-right: only **Eurobase** hits all three sovereign axes (EU HQ, EU-o
 
 ### Eurobase
 
-**Corporate:** Eurobase OÜ, Estonia. **Managed on:** Scaleway (Paris, France). **Open-source:** No (proprietary, planned partial open-source). **What you get:** Postgres, six auth methods, S3-compatible storage, Deno-based edge functions with TypeScript, encrypted vault, realtime WebSockets, cron and webhooks, and a compliance tab with one-click DSAR export, auto-generated Article 30 RoPA, and hash-chained audit log.
+**Corporate:** Eurobase OÜ, Estonia. **Managed on:** Scaleway (Paris, France). **Open-source:** Partly. The source is public: SDK and MCP server under MIT, backend under BUSL-1.1 (each version becomes Apache 2.0 after four years). **What you get:** Postgres, six auth methods, S3-compatible storage, Deno-based edge functions with TypeScript, encrypted vault, realtime WebSockets, cron and webhooks, and a compliance tab with one-click DSAR export, auto-generated Article 30 RoPA, and hash-chained audit log.
 
 **Where it wins:** the only product in this list that is EU-headquartered *and* runs on EU-owned infra *and* is fully managed. No AWS/GCP/Azure/Cloudflare anywhere in the critical path. GDPR primitives (DSAR, RoPA, audit trail, sub-processor registry) are first-class product surfaces, not a "contact sales for compliance" pack. The pricing is €0/€25/€149 per project per month for Free/Pro/Team-tier — no seat-based multiplier.
 
-**Where it does not:** proprietary today, so you cannot self-host it. Newer product than Nhost or Appwrite, so the ecosystem of framework adapters and community content is smaller. Full BYOK against a customer-controlled KMS is on the roadmap for Team-tier, not shipped today (current default is per-tenant AES-256-GCM keys held in Scaleway KMS).
+**Where it does not:** the backend is source-available rather than open source, and there is no supported self-host distribution yet, although the licence lets you self-host for your own applications. Newer product than Nhost or Appwrite, so the ecosystem of framework adapters and community content is smaller. Full BYOK against a customer-controlled KMS is on the roadmap for Team-tier, not shipped today (current default is per-tenant AES-256-GCM keys held in Scaleway KMS).
 
 **Full disclosure:** I am the founder of Eurobase. This whole post exists because customers keep asking us "what should I compare you against?" and the fair answer is a real comparison, not marketing copy.
 
@@ -1232,7 +1232,7 @@ Google Cloud Firestore (Firebase's underlying database) offers a europe-west mul
 
 ### Which is cheapest?
 
-For prototypes and hobby projects: **PocketBase** on a €4–€8/mo VPS is unbeatable. For personal projects, learning, and development (non-commercial): **Eurobase Free** covers 5,000 MAU, 512 MB Postgres, all six auth methods, edge functions, vault, cron, and the compliance stack — sub-second cold start after a 30-day idle pause. If you need commercial deployment, **Eurobase Pro at €25/mo per project** (or **self-hosted Nhost** on a €20–€50/mo Hetzner box, ops burden yours). For real production traffic: managed pricing lands in a similar range across Eurobase (€25/project/mo Pro), Nhost, and Appwrite Cloud — pick on jurisdiction and feature fit, not price.
+For prototypes and hobby projects: **PocketBase** on a €4–€8/mo VPS is unbeatable. For personal projects, learning, and development (non-commercial): **Eurobase Free** covers 5,000 MAU, 500 MB Postgres, email, magic-link and social sign-in, edge functions, vault, cron, and the compliance stack — sub-second cold start after a 30-day idle pause. If you need commercial deployment, **Eurobase Pro at €25/mo per project** (or **self-hosted Nhost** on a €20–€50/mo Hetzner box, ops burden yours). For real production traffic: managed pricing lands in a similar range across Eurobase (€25/project/mo Pro), Nhost, and Appwrite Cloud — pick on jurisdiction and feature fit, not price.
 
 ### Can I migrate from Supabase?
 
