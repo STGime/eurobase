@@ -166,7 +166,7 @@ export const comparisons: Record<string, ComparisonData> = {
       // (migration 000075 + idle-pause worker). Eurobase = "paused
       // after 30 days" on Free, "never" on Pro. Same shape as
       // Supabase — the differentiator is the days count and the
-      // sub-second wake path, not the presence/absence of pause.
+      // single-request wake (~30 s), not the presence/absence of pause.
       { feature: 'Free-tier idle pause', eurobase: 'After 30 days idle; single request wakes it (~30 s). Never on Pro.', competitor: 'After 7 days idle. Never on Pro.', highlight: true },
       { feature: 'Pricing (paid tier)', eurobase: '€25/mo per project (Pro). Pro+ €59/mo per project (dedicated Postgres). Team tier €149/mo per project (dedicated Postgres), €199/mo with high availability, coming soon.', competitor: '$25/mo per organization (Pro) + usage-based overages', highlight: true },
       { feature: 'Cron jobs', eurobase: 'Built-in scheduler with execution log', competitor: 'pg_cron extension' },
