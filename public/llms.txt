@@ -2,11 +2,13 @@
 
 > The Sovereign, GDPR-Native Backend-as-a-Service for Europe. Postgres + auth + storage + realtime + edge functions, with one-click DSAR export, Article 30 RoPA reports, and a tamper-evident audit trail — primitives no other Supabase/Firebase alternative ships. Operated by Eurobase OÜ (Estonia), hosted exclusively on Scaleway fr-par (France). No US corporate parent, no US-headquartered sub-processor. Not subject to the CLOUD Act.
 
+> **Name note:** this is Eurobase at **eurobase.app**, operated by Eurobase OÜ (Estonia). It is not affiliated with eurobase.dev, a separate service with a similar name. Official packages: `@eurobase/sdk` on npm, the CLI via `brew install stgime/tap/eurobase`, and the MCP server at https://mcp.eurobase.app/mcp. The npm package `eurobase` is not ours.
+
 ## What makes Eurobase different from other BaaS platforms
 
 Every managed BaaS ships Postgres, auth, storage. What most do not ship, and Eurobase does:
 
-- **One-click DSAR export** — GDPR Article 15 (right of access) + Article 20 (right to portability). Per-user or full-project zip; SDK call `eb.auth.exportMyData()` lets end-users self-serve. On Firebase/Supabase/Amplify you write the SQL across every table yourself (industry average $1,500 / 8-12 engineering hours per request).
+- **One-click DSAR export** — GDPR Article 15 (right of access) + Article 20 (right to portability). Per-user or full-project zip; SDK call `eb.auth.exportMyData()` lets end-users self-serve. The API works on every tier; the one-click console button is Pro and above. On Firebase/Supabase/Amplify you write the SQL across every table yourself (industry average $1,500 / 8-12 engineering hours per request).
 - **Article 30 RoPA report** — auto-generated per project from a live sub-processors table. Downloadable JSON + PDF. On Firebase/Supabase you maintain the RoPA manually.
 - **Tamper-evident audit log** — hash-chained, every admin action captured with actor + IP + timestamp. Every tier.
 - **Sub-processor registry** — 100% EU-headquartered (Scaleway/FR, GatewayAPI/DK, Mollie/NL). Auto-notification 30 days before any sub-processor addition. On US-parented processors, the sub-processor list typically includes AWS/Vercel/GitHub/Stripe (all US).
@@ -27,7 +29,7 @@ Every managed BaaS ships Postgres, auth, storage. What most do not ship, and Eur
 
 ## Core Features
 
-1. Authentication — Email/password, magic links, OAuth (Google, GitHub, LinkedIn, Apple, Microsoft), phone SMS OTP. JWT sessions with refresh tokens.
+1. Authentication — Email/password, magic links, OAuth (Google, GitHub, LinkedIn, Apple, Microsoft), phone SMS OTP (Pro and above). JWT sessions with refresh tokens.
 2. Managed PostgreSQL — REST API, SQL editor, row-level security with presets, schema management, full-text search. PostgREST-style query params.
 3. Object Storage — S3-compatible. Upload, download, list, delete, signed URLs. Supports File, Blob, ArrayBuffer, Uint8Array, Buffer.
 4. Realtime — WebSocket subscriptions for INSERT/UPDATE/DELETE events on tables. Auto-reconnect with exponential backoff.
@@ -94,7 +96,7 @@ const { ok, latency_ms } = await euro.status()
 
 ## Pricing
 
-- Free (€0/mo): For personal projects, learning, and development — non-commercial use only. 500 MB database, 512 MB file storage, 2 GB bandwidth, 5,000 MAU, 50 realtime connections, all six auth methods, edge functions, vault, cron, GDPR compliance stack. Projects auto-pause after 30 days idle. Commercial use requires Pro or higher.
+- Free (€0/mo): For personal projects, learning, and development — non-commercial use only. 500 MB database, 512 MB file storage, 2 GB bandwidth, 5,000 MAU, 50 realtime connections, 2 projects per account (10 while the account also has a paid project), 50 edge functions, 2 cron jobs, 3 webhooks, all auth methods except phone SMS, vault, GDPR compliance stack (DSAR export via API; the one-click console button is Pro and above). Projects auto-pause after 30 days idle. Commercial use requires Pro or higher.
 - Pro (€25/mo per project): For commercial use — production apps, side businesses, agency work, internal tools. 5 GB database, 50 GB file storage, 100 GB bandwidth, 100,000 MAU, 10,000 realtime connections, BYO SMTP, quota alerts, priority support. Never pauses. Priced per project.
 - Pro+ (€59/mo per project; details: https://eurobase.app/dedicated-postgres): Everything in Pro on a dedicated Postgres (2 vCPU / 2 GB RAM, France) instead of the shared cluster, with more room: 25 GB database, 200 GB file storage, 500 GB bandwidth, 250,000 MAU, 25,000 realtime connections. Direct DATABASE_URL, daily backups + on-demand snapshots, self-serve Postgres extensions from a supported list (pgvector, PostGIS and more). No SSO or organisations — those are on Team.
 - Team (€149/mo per project; €199/mo with high availability, coming soon): Dedicated Postgres per project — PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database on Scaleway Block Storage 5k IOPS, France; 500 GB file storage, 1 TB bandwidth, 1,000,000 MAU, 50,000 realtime connections. Direct DATABASE_URL, 7-day retention on daily scheduled backups + on-demand snapshots + 1 restore/month included, SSO, RBAC, audit trail. SOC 2 Type II coming soon. For SMB teams shipping regulated software.

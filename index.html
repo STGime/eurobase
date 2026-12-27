@@ -43,6 +43,7 @@
       "@id": "https://eurobase.app/#software",
       "name": "Eurobase",
       "alternateName": ["Eurobase BaaS", "Eurobase Backend Platform"],
+      "disambiguatingDescription": "The backend-as-a-service at eurobase.app, operated by Eurobase OÜ (Estonia). Not affiliated with eurobase.dev or the npm package 'eurobase'.",
       "description": "Eurobase is the first EU-native backend-as-a-service platform with one-click GDPR DSAR exports — Article 15 + 20 built into every project, audit-trailed, EU-only. Plus 6 auth methods, managed PostgreSQL, object storage, realtime subscriptions, edge functions, encrypted vault, cron jobs, webhooks, CLI — all on 100% EU infrastructure. Sign up in a minute — no credit card.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Web",
@@ -53,7 +54,7 @@
           "name": "Free",
           "priceCurrency": "EUR",
           "price": "0",
-          "description": "5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections. Every feature included. Projects auto-pause after 30 days idle; a single request wakes them. No credit card required."
+          "description": "For non-commercial use. 5,000 monthly active users, 500 MB database, 512 MB storage, 2 GB bandwidth, 50 realtime connections, 2 projects per account. Projects auto-pause after 30 days idle; a single request wakes them. No credit card required."
         },
         {
           "@type": "Offer",
@@ -61,7 +62,7 @@
           "priceCurrency": "EUR",
           "price": "25",
           "priceValidUntil": "2027-09-01",
-          "description": "€25/mo per project. 100,000 monthly active users, 100 GB storage, 250 GB bandwidth, 10,000 realtime connections. BYO SMTP, quota alerts, priority support. Never pauses."
+          "description": "€25/mo per project. 100,000 monthly active users, 5 GB database, 50 GB storage, 100 GB bandwidth, 10,000 realtime connections. BYO SMTP, quota alerts, priority support. Never pauses."
         },
         {
           "@type": "Offer",
@@ -78,16 +79,16 @@
           "priceCurrency": "EUR",
           "price": "149",
           "availability": "https://schema.org/PreOrder",
-          "description": "€149/mo per project, or €199/mo with high availability (coming soon). Dedicated PostgreSQL 16 (2 vCPU / 4 GB RAM / 50 GB SSD, France), daily backups + on-demand snapshots (7-day retention) with 1 restore/month included, SSO, RBAC, audit trail. SOC 2 Type II coming soon. For teams shipping regulated SMB software."
+          "description": "€149/mo per project, or €199/mo with high availability (coming soon). Dedicated PostgreSQL 16 (2 vCPU / 4 GB RAM / 100 GB SSD, France), daily backups + on-demand snapshots (7-day retention) with 1 restore/month included, SSO, RBAC, audit trail. SOC 2 Type II coming soon. For teams shipping regulated SMB software."
         }
       ],
       "featureList": [
-        "Automated DSAR Exports — GDPR Article 15 + 20, one click, every project, every tier",
+        "Automated DSAR Exports — GDPR Article 15 + 20, one click in the console on Pro and above, via API on Free",
         "Article 30 Records-of-Processing (DPA) Report — generated from live project configuration",
         "Tamper-evident Audit Log — append-only, actor + IP stamped, hash-chained",
         "Per-project Sub-processor Registry — flagged for region and CLOUD Act exposure",
         "EU-Sovereign Infrastructure (Scaleway, France) — zero CLOUD Act exposure, Schrems II-safe",
-        "6 Auth Methods: Email, Magic Links, OAuth (Google, GitHub, LinkedIn, Apple), Phone SMS OTP",
+        "6 Auth Methods: Email, Magic Links, OAuth (Google, GitHub, LinkedIn, Apple, Microsoft), Phone SMS OTP (Pro and above)",
         "Managed PostgreSQL with REST API, SQL Editor, and Row-Level Security",
         "Dedicated PostgreSQL with direct DATABASE_URL (Pro+, and Team by invitation)",
         "S3-Compatible Object Storage with Signed URLs",
@@ -119,7 +120,7 @@
         "height": 512
       },
       "image": "https://eurobase.app/og-image.png",
-      "description": "European-owned and operated backend-as-a-service platform with a free tier. The sovereign alternative to Firebase and Supabase for vibe coders, teams, and enterprises who need GDPR compliance and EU data residency. Not affiliated with any other Eurobase entity — Eurobase OÜ is an Estonian private limited company registered 22 July 2026.",
+      "description": "European-owned and operated backend-as-a-service platform with a free tier. The sovereign alternative to Firebase and Supabase for vibe coders, teams, and enterprises who need GDPR compliance and EU data residency. Not affiliated with eurobase.dev or any other Eurobase entity — Eurobase OÜ is an Estonian private limited company registered 22 July 2026.",
       "slogan": "The EU-sovereign backend platform.",
       "sameAs": [
         "https://www.producthunt.com/products/eurobase",
@@ -241,7 +242,7 @@
           "name": "What is Eurobase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Eurobase is a fully EU-native backend-as-a-service platform — a free, GDPR-native European alternative to Firebase and Supabase. It provides 6 authentication methods (email, magic links, OAuth with Google/GitHub/LinkedIn/Apple, and phone SMS OTP), managed PostgreSQL, object storage, realtime subscriptions, Deno edge functions, encrypted vault, cron jobs, webhooks, a CLI with 50+ commands, and audit logging — all hosted exclusively on European infrastructure under EU jurisdiction."
+            "text": "Eurobase is a fully EU-native backend-as-a-service platform — a free, GDPR-native European alternative to Firebase and Supabase. It provides 6 authentication methods (email, magic links, OAuth with Google/GitHub/LinkedIn/Apple/Microsoft, and phone SMS OTP on Pro and above), managed PostgreSQL, object storage, realtime subscriptions, Deno edge functions, encrypted vault, cron jobs, webhooks, a CLI with 50+ commands, and audit logging — all hosted exclusively on European infrastructure under EU jurisdiction."
           }
         },
         {
@@ -265,7 +266,7 @@
           "name": "Do Firebase or Supabase offer built-in DSAR exports?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Neither Firebase nor Supabase ships a built-in DSAR (Data Subject Access Request) primitive. On Firebase you write a custom Cloud Function that walks every Firestore collection plus Auth and Storage. On Supabase you hand-roll SQL across auth.users and every public table. On AWS Amplify you stitch DynamoDB, Cognito, and S3 buckets together yourself. Eurobase is the only EU-native BaaS that ships GDPR Article 15 + Article 20 exports as a one-click platform feature, available on every project and every tier — free included. We won't paywall a legal obligation."
+            "text": "No. Neither Firebase nor Supabase ships a built-in DSAR (Data Subject Access Request) primitive. On Firebase you write a custom Cloud Function that walks every Firestore collection plus Auth and Storage. On Supabase you hand-roll SQL across auth.users and every public table. On AWS Amplify you stitch DynamoDB, Cognito, and S3 buckets together yourself. Eurobase is the only EU-native BaaS that ships GDPR Article 15 + Article 20 exports as a platform feature: one click in the console on Pro and above, and through the API on every tier, free included. We won't paywall a legal obligation."
           }
         },
         {
@@ -281,7 +282,7 @@
           "name": "Is Eurobase free to use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The Free tier includes 5,000 monthly active users, 512 MB storage, 2 GB bandwidth, 50 realtime connections, and every feature — no credit card required. Projects auto-pause after 30 days idle and wake on the first request. Pro is €25/mo per project (no pausing, custom email templates, BYO SMTP, quota alerts, 100,000 MAU). Pro+ is €59/mo per project with a dedicated Postgres (2 vCPU / 2 GB RAM), a direct database URL and self-serve extensions. A Team tier with dedicated PostgreSQL 16 (2 vCPU / 4 GB RAM / 50 GB SSD, France) is €149/mo per project, or €199/mo with high availability (coming soon)."
+            "text": "Yes. The Free tier includes 5,000 monthly active users, a 500 MB database, 512 MB storage, 2 GB bandwidth, 50 realtime connections and 2 projects per account, for non-commercial use — no credit card required. Projects auto-pause after 30 days idle and wake on the first request. Pro is €25/mo per project (no pausing, custom email templates, BYO SMTP, quota alerts, 100,000 MAU). Pro+ is €59/mo per project with a dedicated Postgres (2 vCPU / 2 GB RAM), a direct database URL and self-serve extensions. A Team tier with dedicated PostgreSQL 16 (2 vCPU / 4 GB RAM / 100 GB SSD, France) is €149/mo per project, or €199/mo with high availability (coming soon)."
           }
         },
         {
@@ -418,6 +419,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Contracting entity: Eurobase OÜ, Estonian private limited company, registry code 17557586, Ahtri 12, Tallinn 15551. Not VAT-registered under Estonian VAT Act §19. No parent company, no subsidiaries, no non-EU entity. Sole shareholder is the founder. Every sub-processor in the RoPA is EU-headquartered."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Eurobase (eurobase.app) related to eurobase.dev?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Eurobase is the backend-as-a-service at eurobase.app, operated by Eurobase OÜ in Tallinn, Estonia (registry code 17557586). eurobase.dev is a separate service with a similar name, and the two are not affiliated. Our official SDK is the npm package @eurobase/sdk, our CLI is installed from Homebrew (stgime/tap/eurobase), and our MCP server runs at mcp.eurobase.app. The npm package called \"eurobase\" is not ours."
           }
         },
         {
@@ -768,12 +777,12 @@
         <p>Modern applications depend on backend platforms for authentication, databases, storage, and serverless logic. Today, most of these platforms are operated by non-European companies and subject to foreign jurisdiction. Developers face a frustrating trade-off: choose world-class developer experience, or choose legal certainty and data sovereignty. Europe deserves both.</p>
 
         <h2 style="color:#0A1929;margin-top:40px;">Automated DSAR — One Click, Audit-Trailed, EU-Only</h2>
-        <p>When a user emails "what do you have on me?" (GDPR Article 15) or asks for their data on the way out (Article 20), Eurobase turns the answer into a one-click console export. <strong>Firebase, Supabase and AWS Amplify do not ship a built-in DSAR primitive</strong> — you write the SQL across every table, you build the middleware, you keep the audit trail. The average DIY DSAR runs about $1,500 to fulfil (8–12 hours of engineering) and request volume is up 246% in two years. Eurobase ships it as a first-class platform feature on every tier, free included. Per-user export plus full-project zip, hash-chained audit log with actor + IP, signed download links that expire after 7 days, all bytes staying on Scaleway in France. <a href="/features/dsar" style="color:#A66800;">Read the DSAR feature page</a>.</p>
+        <p>When a user emails "what do you have on me?" (GDPR Article 15) or asks for their data on the way out (Article 20), Eurobase turns the answer into a one-click console export. <strong>Firebase, Supabase and AWS Amplify do not ship a built-in DSAR primitive</strong> — you write the SQL across every table, you build the middleware, you keep the audit trail. The average DIY DSAR runs about $1,500 to fulfil (8–12 hours of engineering) and request volume is up 246% in two years. Eurobase ships it as a first-class platform feature: one click on Pro and above, via the API on Free. Per-user export plus full-project zip, hash-chained audit log with actor + IP, signed download links that expire after 7 days, all bytes staying on Scaleway in France. <a href="/features/dsar" style="color:#A66800;">Read the DSAR feature page</a>.</p>
 
         <h2 style="color:#0A1929;margin-top:40px;">Meet Eurobase — The Complete EU-Native Backend Platform</h2>
         <p>Eurobase is a fully European-operated backend-as-a-service platform with 10 core features:</p>
         <ul>
-          <li><strong>Authentication</strong> — 6 methods: email/password, magic links, OAuth (Google, GitHub, LinkedIn, Apple), phone SMS OTP</li>
+          <li><strong>Authentication</strong> — 6 methods: email/password, magic links, OAuth (Google, GitHub, LinkedIn, Apple, Microsoft), phone SMS OTP on Pro and above</li>
           <li><strong>Managed PostgreSQL</strong> — REST API, SQL editor, row-level security, schema management, full-text search</li>
           <li><strong>Object Storage</strong> — S3-compatible with signed URLs, metadata, and folder navigation</li>
           <li><strong>Realtime</strong> — WebSocket subscriptions with INSERT/UPDATE/DELETE events and server-side row filtering</li>
@@ -788,7 +797,7 @@
 
         <h2 style="color:#0A1929;margin-top:40px;">Why Choose Eurobase Over Firebase or Supabase?</h2>
         <ul>
-          <li><strong>Free Tier</strong> — 5,000 MAU, 512 MB storage, 2 GB bandwidth, 50 realtime cxns, every feature. No credit card required.</li>
+          <li><strong>Free Tier</strong> — 5,000 MAU, 500 MB database, 512 MB storage, 2 GB bandwidth, 50 realtime cxns, 2 projects. No credit card required.</li>
           <li><strong>100% EU Infrastructure</strong> — EU-hosted on Scaleway (France). No CLOUD Act exposure. Schrems II-safe.</li>
           <li><strong>Zero-DevOps</strong> — Postgres, Auth, Storage, Functions, Cron, Vault — production-ready in seconds.</li>
           <li><strong>GDPR-Native</strong> — Audit logging, automated DPA reports, GDPR data export, sub-processor registry.</li>
@@ -804,15 +813,15 @@
 
         <h2 style="color:#0A1929;margin-top:40px;">Pricing — free to start, predictable as you grow</h2>
         <ul>
-          <li><strong>Free</strong> — 5,000 MAU, 512 MB storage, 2 GB bandwidth, 50 realtime connections, every feature. Projects auto-pause after 30 days idle. No credit card required.</li>
-          <li><strong>Pro (€25/mo per project)</strong> — 100,000 MAU, 100 GB storage, 250 GB bandwidth, 10,000 realtime connections. BYO SMTP, quota alerts, priority support. Never pauses.</li>
+          <li><strong>Free</strong> — 5,000 MAU, 500 MB database, 512 MB storage, 2 GB bandwidth, 50 realtime connections, 2 projects per account. Non-commercial use. Projects auto-pause after 30 days idle. No credit card required.</li>
+          <li><strong>Pro (€25/mo per project)</strong> — 100,000 MAU, 5 GB database, 50 GB storage, 100 GB bandwidth, 10,000 realtime connections. BYO SMTP, quota alerts, priority support. Never pauses.</li>
           <li><strong>Pro+ (€59/mo per project)</strong> — Everything in Pro on a dedicated PostgreSQL instance (2 vCPU / 2 GB RAM, France), direct DATABASE_URL, daily backups + on-demand snapshots, self-serve Postgres extensions from a supported list.</li>
-          <li><strong>Team (€149/mo per project, €199/mo with high availability — coming soon)</strong> — Dedicated PostgreSQL 16 per project (2 vCPU / 4 GB RAM / 50 GB SSD, France), daily backups + on-demand snapshots (7-day retention) with 1 restore/month included, SSO, RBAC, audit trail. SOC 2 Type II coming soon.</li>
+          <li><strong>Team (€149/mo per project, €199/mo with high availability — coming soon)</strong> — Dedicated PostgreSQL 16 per project (2 vCPU / 4 GB RAM / 100 GB SSD, France), daily backups + on-demand snapshots (7-day retention) with 1 restore/month included, SSO, RBAC, audit trail. SOC 2 Type II coming soon.</li>
         </ul>
         <p>Closed-beta testers get founder-friendly pricing locked in when the Pro tier opens.</p>
 
         <h2 style="color:#0A1929;margin-top:40px;">The Vision — Building Europe's Developer Cloud</h2>
-        <p><strong>Now (Closed Beta):</strong> Complete backend platform with real users — Auth, Database, Storage, Realtime with row filtering, Edge Functions, Schedules, Vault, Cron, Webhooks, Audit Log, GDPR self-serve export, MCP server, CLI, 4-role team collaboration, Console Dashboard.</p>
+        <p><strong>Now (Public Beta):</strong> Complete backend platform with real users — Auth, Database, Storage, Realtime with row filtering, Edge Functions, Schedules, Vault, Cron, Webhooks, Audit Log, GDPR self-serve export, MCP server, CLI, 4-role team collaboration, Console Dashboard.</p>
         <p><strong>Summer 2026:</strong> Public early access — free tier opens, Mollie billing for Pro, SDK v1, documentation polish.</p>
         <p><strong>2026–2027:</strong> Database branches (Neon-style copy-on-write), GraphQL API, image transforms, custom domains, self-hosting.</p>
         <p><strong>2027+:</strong> ISO 27001 certification, on-premise deployments, European vector storage and sovereign AI pipelines.</p>
