@@ -480,26 +480,73 @@ export const howItWorks = {
 export const pricing = {
   headline: 'Free to start, predictable as you grow',
   description: 'Free for personal projects, learning, and development. €25/mo per project for commercial use. €59/mo for Pro+ with your own dedicated Postgres. Team tier for the SMB stack. No surprises, no bait-and-switch.',
+  // Each card: a tagline, four headline limits (2×2 tiles), the
+  // features as an icon list, and a small note. Icon names are the keys
+  // in components/ui/PlanIcon.vue.
   tiers: [
     {
       name: 'Free',
       price: 'Free',
-      description: 'For personal projects, learning, and development — non-commercial use only. 5,000 monthly active users, 500 MB database, 512 MB storage, 2 GB bandwidth, up to 50 realtime connections, 2 projects per account. Email, magic-link and social sign-in included; SMS sign-in is on Pro and above. Projects auto-pause after 30 days idle — a single request wakes them.',
-      icon: '\uD83D\uDE80',
+      tagline: 'For personal projects, learning and development',
+      limits: [
+        { icon: 'users', value: '5,000', label: 'monthly active users' },
+        { icon: 'database', value: '500 MB', label: 'database' },
+        { icon: 'storage', value: '512 MB', label: 'file storage' },
+        { icon: 'bandwidth', value: '2 GB', label: 'bandwidth' },
+      ],
+      featuresTitle: 'What you get',
+      features: [
+        { icon: 'key', text: 'Email, magic-link and social sign-in' },
+        { icon: 'realtime', text: 'Up to 50 realtime connections' },
+        { icon: 'layers', text: '2 projects per account' },
+      ],
+      note: 'Non-commercial use only. SMS sign-in is on Pro and above. Projects pause after 30 days idle; a single request wakes them.',
       highlighted: false,
     },
     {
       name: 'Pro',
       price: '€25/mo',
-      description: 'For commercial use — production apps, side businesses, agency work, internal tools. 100,000 monthly active users, 5 GB database, 50 GB storage, 100 GB bandwidth, up to 10,000 realtime connections. BYO SMTP, priority email support, email usage alerts. Never pauses. Priced per project; no limit on how many Pro projects you run.',
-      icon: '\u26A1',
-      highlighted: true,
+      tagline: 'For commercial use: apps, side businesses, client work',
+      limits: [
+        { icon: 'users', value: '100,000', label: 'monthly active users' },
+        { icon: 'database', value: '5 GB', label: 'database' },
+        { icon: 'storage', value: '50 GB', label: 'file storage' },
+        { icon: 'bandwidth', value: '100 GB', label: 'bandwidth' },
+      ],
+      featuresTitle: 'Everything in Free, plus',
+      features: [
+        { icon: 'realtime', text: 'Up to 10,000 realtime connections' },
+        { icon: 'key', text: 'SMS sign-in' },
+        { icon: 'mail', text: 'Your own SMTP server' },
+        { icon: 'support', text: 'Priority email support' },
+        { icon: 'bell', text: 'Email usage alerts' },
+        { icon: 'power', text: 'Never pauses' },
+        { icon: 'layers', text: 'As many Pro projects as you need' },
+      ],
+      note: 'Priced per project.',
+      highlighted: false,
     },
     {
       name: 'Pro+',
       price: '€59/mo',
-      description: 'Everything in Pro, on your own dedicated Postgres (2 vCPU / 2 GB RAM, France) instead of the shared cluster, with more room: 250,000 monthly active users, 25 GB database, 200 GB storage, 500 GB bandwidth, up to 25,000 realtime connections. Direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql, daily backups + on-demand snapshots, and self-serve Postgres extensions from a supported list (pgvector, PostGIS and more). Priced per project. For production apps that need their own database, without the SSO and organisation features of Team.',
-      icon: '\uD83D\uDDC4\uFE0F',
+      tagline: 'Everything in Pro, on a Postgres database of your own',
+      limits: [
+        { icon: 'users', value: '250,000', label: 'monthly active users' },
+        { icon: 'database', value: '25 GB', label: 'database' },
+        { icon: 'storage', value: '200 GB', label: 'file storage' },
+        { icon: 'bandwidth', value: '500 GB', label: 'bandwidth' },
+      ],
+      featuresTitle: 'Everything in Pro, plus',
+      features: [
+        { icon: 'server', text: 'Dedicated Postgres, 2 vCPU / 2 GB RAM' },
+        { icon: 'terminal', text: 'Direct DATABASE_URL for Prisma, Drizzle, Payload, Directus and psql' },
+        { icon: 'backup', text: 'Daily backups and on-demand snapshots' },
+        { icon: 'puzzle', text: 'Self-serve extensions such as pgvector and PostGIS' },
+        { icon: 'realtime', text: 'Up to 25,000 realtime connections' },
+        { icon: 'lock', text: 'Encrypted at rest' },
+        { icon: 'pin', text: 'Hosted in France' },
+      ],
+      note: 'Priced per project. For production apps that need their own database, without the SSO and organisation features of Team.',
       highlighted: false,
       learnMore: { href: '/dedicated-postgres', label: 'Your own database, in detail' },
     },
@@ -507,9 +554,27 @@ export const pricing = {
       name: 'Team',
       price: '€149/mo',
       // HA is priced but not provisionable yet (euroback#1055).
-      priceNote: '€199/mo with high availability (coming soon)',
-      description: 'Dedicated Postgres for production (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database on Scaleway Block Storage 5k IOPS, France) with direct DATABASE_URL. 1,000,000 monthly active users, 500 GB storage, 1 TB bandwidth, up to 50,000 realtime connections; a high-availability standby is coming soon. 7-day retention on daily scheduled backups + on-demand snapshots + 1 restore/month included. SSO (OIDC) with org-level SSO-only switch, organisations + email-notified invites, org-level admin / member roles, priority support (also as tickets from the console), signed DPA / AVV with TOMs on request. Priced per project; Free, Pro and Team projects can share one org. Consolidated org invoicing and SAML SSO coming soon. For teams shipping regulated SMB software.',
-      icon: '\uD83C\uDFE2',
+      priceNote: '€199/mo with high availability, coming soon',
+      tagline: 'For teams shipping regulated SMB software',
+      limits: [
+        { icon: 'users', value: '1,000,000', label: 'monthly active users' },
+        { icon: 'database', value: '100 GB', label: 'database' },
+        { icon: 'storage', value: '500 GB', label: 'file storage' },
+        { icon: 'bandwidth', value: '1 TB', label: 'bandwidth' },
+      ],
+      featuresTitle: 'Everything in Pro, plus',
+      features: [
+        { icon: 'server', text: 'Dedicated PostgreSQL 16, 2 vCPU / 4 GB RAM, block storage with 5,000 IOPS' },
+        { icon: 'terminal', text: 'Direct DATABASE_URL' },
+        { icon: 'backup', text: 'Daily backups kept 7 days, on-demand snapshots, 1 restore a month' },
+        { icon: 'shield', text: 'SSO (OIDC), with an SSO-only switch for the organisation' },
+        { icon: 'org', text: 'Organisations with email invites and admin / member roles' },
+        { icon: 'support', text: 'Priority support, also as tickets from the console' },
+        { icon: 'doc', text: 'Signed DPA / AVV with TOMs on request' },
+        { icon: 'realtime', text: 'Up to 50,000 realtime connections' },
+        { icon: 'lock', text: 'Encrypted at rest, hosted in France' },
+      ],
+      note: 'Priced per project; Free, Pro and Team projects can share one organisation. Coming soon: a high-availability standby, consolidated invoicing and SAML SSO.',
       highlighted: false,
       closedBeta: true,
     },
@@ -1479,7 +1544,7 @@ Overages don't blackout your users. If you cross 100 GB storage or 250 GB egress
 
 *Correction 2026-12-13: \`eurobase db dump\` prints your schema, not your data, and the CLI has no one-command export. The full export of a project (the schema as SQL, every table as JSON or CSV) is in the console on every plan, and Pro+ and Team projects also get a direct database connection for \`pg_dump\`.*
 
-€149/mo per project buys a dedicated Postgres (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database on Scaleway Block Storage 5k IOPS, France) with a direct \`DATABASE_URL\` for [Payload](https://payloadcms.com) / [Prisma](https://www.prisma.io) / [Drizzle](https://orm.drizzle.team) stacks, plus SSO (OIDC — Google Workspace, Microsoft Entra ID, Okta, Authentik, or any OIDC IdP), organisations + invites, org-level roles and priority support. Other projects in the same org keep their own per-project rate: **€25/mo Pro** (shared cluster — plenty for internal tooling up to 100 k MAU) or **€0 Free** (staging, scratch).
+€149/mo per project buys a dedicated Postgres (PostgreSQL 16 on 2 vCPU / 4 GB RAM, 100 GB database on block storage with 5,000 IOPS, France) with a direct \`DATABASE_URL\` for [Payload](https://payloadcms.com) / [Prisma](https://www.prisma.io) / [Drizzle](https://orm.drizzle.team) stacks, plus SSO (OIDC — Google Workspace, Microsoft Entra ID, Okta, Authentik, or any OIDC IdP), organisations + invites, org-level roles and priority support. Other projects in the same org keep their own per-project rate: **€25/mo Pro** (shared cluster — plenty for internal tooling up to 100 k MAU) or **€0 Free** (staging, scratch).
 
 **Data guarantees.** Scaleway RDB native scheduled backups (daily, 7-day retention), plus on-demand snapshots the customer can take before risky migrations. **1 restore per calendar month is included** — from either a scheduled backup or an on-demand snapshot, either counts against the same cap. Additional restores are a support conversation until we roll out usage-based billing.
 
