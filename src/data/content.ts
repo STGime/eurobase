@@ -493,7 +493,7 @@ export const pricing = {
       price: '€25/mo',
       description: 'For commercial use — production apps, side businesses, agency work, internal tools. 100,000 monthly active users, 5 GB database, 50 GB storage, 100 GB bandwidth, up to 10,000 realtime connections. BYO SMTP, priority email support, email usage alerts. Never pauses. Priced per project; no limit on how many Pro projects you run.',
       icon: '\u26A1',
-      highlighted: true,
+      highlighted: false,
     },
     {
       name: 'Pro+',
