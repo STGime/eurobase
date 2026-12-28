@@ -6,9 +6,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://eurobase.app/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://eurobase.app/dedicated-postgres</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://eurobase.app/features/dsar</loc>
@@ -42,13 +48,13 @@
   </url>
   <url>
     <loc>https://eurobase.app/sovereignty-check/vendors</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://eurobase.app/faq</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -72,7 +78,7 @@
   </url>
   <url>
     <loc>https://eurobase.app/privacy</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -84,15 +90,27 @@
   </url>
   <url>
     <loc>https://eurobase.app/llms.txt</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://eurobase.app/llms-full.txt</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://eurobase.app/blog/happy-holidays-from-eurobase-2026</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eurobase.app/blog/pro-plus-dedicated-postgres-now-available</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eurobase.app/blog/whats-new-in-eurobase-december-2026</loc>
@@ -228,31 +246,31 @@
   </url>
   <url>
     <loc>https://eurobase.app/vs/supabase</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://eurobase.app/vs/firebase</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://eurobase.app/vs/appwrite</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://eurobase.app/vs/supabase-gdpr</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://eurobase.app/vs/supabase-dpa</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

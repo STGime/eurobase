@@ -109,8 +109,30 @@ export const news = {
   description: 'New features and integrations, as they ship.',
   items: [
     {
+      tag: 'Happy holidays',
+      date: '2026-12-28',
+      title: 'Happy holidays from Eurobase, and what we shipped in December',
+      paragraphs: [
+        'The year is almost over, and we want to say thank you. Every project you built, every bug report and every question you sent made Eurobase better this year.',
+        'Before the break we shipped a few more things: auth email templates per language, a welcome email, a faster and encrypted shared database, encrypted file storage for new projects, and a way to see how deep your row-level security policies go.',
+      ],
+      stepsTitle: 'Shipped in December',
+      steps: [
+        'Auth email templates per language',
+        'A welcome email for new users',
+        'A faster, encrypted shared database',
+        'Encrypted file storage for new projects',
+        'See how deep your RLS policies go',
+        'Scheduled runs in the invocation log',
+      ],
+      image: '/news-holidays-2026.jpg',
+      imageAlt: 'Happy holidays from Eurobase. Shipped in December: email templates per language, a welcome email, a faster encrypted shared database, encrypted file storage, and RLS depth in the audit.',
+      primaryLink: { label: 'Read the post', href: '/blog/happy-holidays-from-eurobase-2026' },
+    },
+    {
       tag: 'Now available',
       date: '2026-12-13',
+      archived: true,
       title: 'Pro+ is here: your own PostgreSQL database in the EU for €59/mo',
       paragraphs: [
         'Pro+ gives a project a PostgreSQL 16 instance of its own instead of a place on the shared cluster. It runs in Paris, is encrypted at rest from the start, and comes with the whole Eurobase backend around it.',
@@ -619,6 +641,58 @@ export const blog = {
   headline: 'From the blog',
   description: 'Thoughts on European data sovereignty, cloud infrastructure, and building for developers.',
   posts: [
+    {
+      slug: 'happy-holidays-from-eurobase-2026',
+      title: 'Happy holidays from Eurobase, and what we shipped in December',
+      excerpt: 'A thank-you for 2026, and what shipped before the break: auth email templates per language, a welcome email, a faster and encrypted shared database, encrypted file storage for every new project, and an estimate of how deep your row-level security policies go.',
+      date: '2026-12-28',
+      author: 'Stefan Gimeson',
+      readTime: '3 min read',
+      image: '/blog-holidays-2026.jpg',
+      content: `The year is almost over, and before everyone switches off for a few days I want to say thank you. Every project you built, every bug report and every question you sent made Eurobase better this year.
+
+I wish you and your families a merry Christmas, calm and happy holidays, and above all good health. May 2027 bring you good ideas, the time to build them, and apps your users love.
+
+We sent this as an email on 22 December. Here it is for everyone, with a little more detail on what we shipped since our [December update](/blog/whats-new-in-eurobase-december-2026).
+
+## Auth email templates per language
+
+Auth emails already go out in each user's language. Now your own templates can too: in the console, go to **Auth → Email Templates**, pick a language and save a version of the template for it. A user gets the template in their language first, then your template for all languages, then the built-in translation. Custom templates are available on Pro and up.
+
+## A welcome email
+
+Switch on **Send a welcome email** in your project's auth settings, and every new user gets one welcome email once their account is ready: right after sign-up, or when they confirm their address if confirmation is required, and on their first sign-in with a social provider. It uses the **Welcome** template, which you can edit like the others.
+
+Users who are already confirmed when you switch it on don't get one, and nobody gets it twice.
+
+## A faster, encrypted shared database
+
+The maintenance on 10 December went through. The database behind Free and Pro projects now runs on faster storage with more room, on a larger server, encrypted at rest, with the latest PostgreSQL 16 update. Thank you for your patience with the date changes.
+
+## Encrypted file storage for every new project
+
+Every project created from now on gets file storage that is encrypted at rest, on every plan, Free included. Nothing to switch on.
+
+## Row-level security: see how deep your policies go
+
+A policy that reads another table runs that table's policies too, and those can read further tables. Deep chains like that can make a single query very expensive. The RLS audit now shows, for each table, an estimate of how far its nested policies expand, in the console's **RLS & Policies** panel, the API, the MCP server and the CLI:
+
+\`\`\`bash
+eurobase db rls-audit
+\`\`\`
+
+On the shared database, a change that would push a table above the limit is refused, so one project's query can't slow everyone else down. If you hit it, flatten the chain: let a policy check a column on the row, or a small helper function, instead of another table that has its own policies.
+
+## Smaller things
+
+- Scheduled and triggered function runs now appear in the invocation log, next to the HTTP calls.
+- In the CLI, \`eurobase storage url <key>\` gives you a download link, and uploads keep the file's type.
+
+Questions or wishes for next year? Write to [contact@eurobase.app](mailto:contact@eurobase.app). We read every message.
+
+Happy holidays and see you in 2027.`,
+      references: [],
+    },
     {
       slug: 'pro-plus-dedicated-postgres-now-available',
       title: 'Pro+ is here: your own PostgreSQL database in the EU for €59/mo',
