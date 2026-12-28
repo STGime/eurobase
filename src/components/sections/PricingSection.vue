@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { pricing } from '@/data/content'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
+import PlanIcon from '@/components/ui/PlanIcon.vue'
 
 // The home page renders this section twice; each needs its own id.
 // "#pricing" (nav, footer, /pricing redirect) is the default one.
@@ -72,18 +73,49 @@ function cellText(value: string | undefined): string {
           >
             Closed beta
           </span>
-          <div class="p-6 flex flex-col items-center text-center flex-1">
-            <h3 class="text-ink font-bold text-lg font-heading mb-1">{{ tier.name }}</h3>
-            <div class="mb-4">
-              <span class="text-2xl font-bold font-heading" :class="tier.price === 'Free' ? 'text-amber-ink' : 'text-ink'">{{ tier.price }}</span>
-              <p v-if="'priceNote' in tier && tier.priceNote" class="text-slate text-xs mt-1">{{ tier.priceNote }}</p>
+          <div class="p-6 flex flex-col flex-1">
+            <!-- Header: name, price, tagline -->
+            <div class="text-center">
+              <h3 class="text-ink font-bold text-lg font-heading mb-1">{{ tier.name }}</h3>
+              <span class="text-3xl font-bold font-heading" :class="tier.price === 'Free' ? 'text-amber-ink' : 'text-ink'">{{ tier.price }}</span>
+              <!-- Same height on every card, so the tiles below line up -->
+              <p class="text-slate text-[11px] mt-1 min-h-[1rem] whitespace-nowrap">{{ 'priceNote' in tier ? tier.priceNote : '' }}</p>
+              <p class="text-slate text-sm leading-snug mt-3 min-h-[2.5rem]">{{ tier.tagline }}</p>
             </div>
-            <p class="text-slate text-sm leading-relaxed">{{ tier.description }}</p>
-            <RouterLink
-              v-if="'learnMore' in tier && tier.learnMore"
-              :to="tier.learnMore.href"
-              class="mt-4 text-amber-ink text-sm font-medium hover:underline"
-            >{{ tier.learnMore.label }} &rarr;</RouterLink>
+
+            <!-- Headline limits, 2×2 -->
+            <dl class="grid grid-cols-2 gap-2 mt-5">
+              <div
+                v-for="l in tier.limits"
+                :key="l.label"
+                class="rounded-md bg-mist px-3 py-2.5"
+              >
+                <PlanIcon :name="l.icon" class="w-4 h-4 text-amber-ink mb-1" />
+                <dd class="text-ink font-heading font-bold text-base leading-tight">{{ l.value }}</dd>
+                <dt class="text-slate text-[11px] leading-tight">{{ l.label }}</dt>
+              </div>
+            </dl>
+
+            <!-- Features -->
+            <p class="text-ink text-xs font-semibold uppercase tracking-wide mt-6 mb-3">{{ tier.featuresTitle }}</p>
+            <ul class="space-y-2.5">
+              <li v-for="f in tier.features" :key="f.text" class="flex gap-2.5 text-sm text-ink leading-snug">
+                <span class="flex-none w-6 h-6 rounded-full bg-amber/15 text-amber-ink flex items-center justify-center">
+                  <PlanIcon :name="f.icon" class="w-3.5 h-3.5" />
+                </span>
+                <span class="pt-0.5">{{ f.text }}</span>
+              </li>
+            </ul>
+
+            <!-- Note + link, pinned to the bottom so the cards line up -->
+            <div class="mt-auto pt-5">
+              <p class="text-slate text-xs leading-relaxed border-t border-line pt-4">{{ tier.note }}</p>
+              <RouterLink
+                v-if="'learnMore' in tier && tier.learnMore"
+                :to="tier.learnMore.href"
+                class="inline-block mt-3 text-amber-ink text-sm font-medium hover:underline"
+              >{{ tier.learnMore.label }} &rarr;</RouterLink>
+            </div>
           </div>
         </div>
       </div>
