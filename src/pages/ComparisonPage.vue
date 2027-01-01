@@ -45,7 +45,7 @@ watchEffect(() => {
   if (!c) return
 
   const url = `${SITE_ORIGIN}/vs/${c.slug}`
-  const image = `${SITE_ORIGIN}/og-image.png`
+  const image = `${SITE_ORIGIN}/og-image-2027.png`
   const title = c.metaTitle
   const description = c.metaDescription
 

@@ -56,11 +56,11 @@ watchEffect(() => {
   if (!p) return
 
   const url = `${SITE_ORIGIN}/blog/${p.slug}`
-  // Fallback: use the branded /og-image.png (1200×630, the site's canonical
+  // Fallback: use the branded /og-image-2027.png (1200×630, the site's canonical
   // share card). Prior fallback was blog-beta-testers.png as a workaround
   // when og-image.png did not yet exist in public/ — that gap was closed
   // when the real branded card shipped.
-  const image = p.image ? `${SITE_ORIGIN}${p.image}` : `${SITE_ORIGIN}/og-image.png`
+  const image = p.image ? `${SITE_ORIGIN}${p.image}` : `${SITE_ORIGIN}/og-image-2027.png`
   const title = `${p.title} | Eurobase Blog`
   const description = p.excerpt
 
@@ -232,7 +232,7 @@ function renderMarkdown(md: string): string {
         v-if="post.youtubeId"
         :youtube-id="post.youtubeId"
         :title="post.title"
-        :poster="post.image ?? '/og-image.png'"
+        :poster="post.image ?? '/og-image-2027.png'"
         class="mb-8"
       />
       <img v-else-if="post.image" :src="post.image" :alt="post.title" class="w-full rounded-lg mb-8" />
