@@ -19,7 +19,7 @@ import { dedicatedPostgres } from '../data/dedicatedPostgres'
 import { dedicatedPostgresJsonLd } from './dedicatedPostgresJsonLd'
 
 const SITE_ORIGIN = 'https://eurobase.app'
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image-2027.png`
 
 // Slice at `max` chars but backtrack to the last word boundary so
 // meta descriptions don't cut mid-word (e.g. `...on the "worst `).

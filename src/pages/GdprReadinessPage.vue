@@ -117,7 +117,7 @@ onMounted(() => {
   const title = 'Free GDPR Backend Readiness Assessment — Eurobase'
   const description =
     'Score your backend on 10 GDPR obligations in 3 minutes: residency, jurisdiction, DSAR, RoPA, audit trail, retention, breach notification, transfers, DPIA, and key sovereignty. Get a per-question diagnosis.'
-  const image = `${SITE_ORIGIN}/og-image.png`
+  const image = `${SITE_ORIGIN}/og-image-2027.png`
 
   const tags: Array<[string, 'name' | 'property', string]> = [
     [description, 'name', 'description'],
